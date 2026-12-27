@@ -135,7 +135,7 @@ Auf YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (auf Rumän
 ### Nur die App, ohne Server
 
 Öffnen Sie `public/liber.html` direkt oder installieren Sie sie von
-<https://liber.chiuta.ro>. Ohne Server funktioniert sie trotzdem: Meldungen
+<https://liber.fediverse.ro>. Ohne Server funktioniert sie trotzdem: Meldungen
 bleiben lokal, der Wochenverlauf wird im Browser aufgebaut, und Sie können sie
 später im Einstellungs-Panel auf einen beliebigen Server zeigen lassen.
 

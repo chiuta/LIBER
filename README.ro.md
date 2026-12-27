@@ -130,7 +130,7 @@ Pe YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md).
 
 ### Doar aplicația, fără server
 
-Deschide direct `public/liber.html` sau instaleaz-o de la <https://liber.chiuta.ro>.
+Deschide direct `public/liber.html` sau instaleaz-o de la <https://liber.fediverse.ro>.
 Fără server funcționează oricum: raportările rămân local, istoricul săptămânal
 se construiește în browser, iar mai târziu o poți îndrepta spre orice server din
 panoul de setări.

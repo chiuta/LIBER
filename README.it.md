@@ -134,7 +134,7 @@ Su YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (in rumeno).
 
 ### Solo l'app, senza server
 
-Apri direttamente `public/liber.html` o installala da <https://liber.chiuta.ro>.
+Apri direttamente `public/liber.html` o installala da <https://liber.fediverse.ro>.
 Senza server funziona comunque: le segnalazioni restano locali, la cronologia
 settimanale si costruisce nel browser e più tardi puoi puntarla a qualsiasi
 server dal pannello impostazioni.

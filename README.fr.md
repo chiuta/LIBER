@@ -140,7 +140,7 @@ Sur YunoHost : [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (en roumai
 ### Seulement l'application, sans serveur
 
 Ouvrez directement `public/liber.html` ou installez-la depuis
-<https://liber.chiuta.ro>. Sans serveur, elle fonctionne quand même : les
+<https://liber.fediverse.ro>. Sans serveur, elle fonctionne quand même : les
 signalements restent locaux, l'historique hebdomadaire se construit dans le
 navigateur, et vous pourrez la pointer plus tard vers n'importe quel serveur
 depuis le panneau des réglages.

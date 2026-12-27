@@ -134,7 +134,7 @@ fájlban. YunoHoston: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md)
 ### Csak az alkalmazás, szerver nélkül
 
 Nyissa meg közvetlenül a `public/liber.html` fájlt, vagy telepítse a
-<https://liber.chiuta.ro> címről. Szerver nélkül is működik: a bejelentések
+<https://liber.fediverse.ro> címről. Szerver nélkül is működik: a bejelentések
 helyben maradnak, a heti előzmények a böngészőben épülnek, és később a
 beállítások panelről bármelyik szerverre átirányíthatja.
 

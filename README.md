@@ -125,7 +125,7 @@ Running on YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md).
 
 ### Only the app, no server
 
-Open `public/liber.html` directly, or install it from <https://liber.chiuta.ro>.
+Open `public/liber.html` directly, or install it from <https://liber.fediverse.ro>.
 Without a server it still works: reports are kept locally, the weekly history is
 built in the browser, and you can point it to any server later from the settings
 panel.

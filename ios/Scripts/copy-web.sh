@@ -7,7 +7,7 @@ SRC="${SRCROOT}/../public"
 DST="${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/www"
 
 if [ ! -f "${SRC}/liber.html" ]; then
-  echo "warning: ${SRC}/liber.html not found — LIBER will load the online version (https://liber.chiuta.ro/app/liber.html) instead"
+  echo "warning: ${SRC}/liber.html not found — LIBER will load the online version (https://liber.fediverse.ro/app/liber.html) instead"
   exit 0
 fi
 

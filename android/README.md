@@ -17,7 +17,7 @@ Native Kotlin wrapper for the **LIBER** web app (`../public/liber.html`): WebVie
 - **`window.LiberNative`** (JavascriptInterface): `isNative()`, `getServerUrl()` / `setServerUrl(url)`, `vibrate(ms)`, `share(text)`, `openNavigation(lat, lon)`, plus `startDetection()` / `stopDetection()` / `isDetectionRunning()`, `getParkedPosition()`, `getDeviceId()`, `getAppVersion()`, `setLastPosition(lat, lon)`.
 - **Detecție pasivă** (`DetectionService`, opt-in, aceeași euristică precum în HTML): mers > 3 m/s ≥ 60 s → oprire < 0,5 m/s ≥ 90 s → notificare „Ai parcat aici?” (Da/Nu; fără răspuns, la 30 s → `POST /api/report {type:"taken", auto:true}`) → pornire > 3 m/s ≥ 30 s → `POST {type:"leaving", auto:true}` pentru locul parcat. Semnal GPS pierdut > 3 min în mers → întrebare fără raportare automată (garaj). Serverul primește doar celula (~50 m) și un hash al unui UUID generat o singură dată.
 - **Widget**: numărul de celule cu scor > 0,5 pe 500 m în jurul ultimei poziții cunoscute (`GET /api/cells?bbox=…`), reîmprospătat la ~15 min (AlarmManager inexact) și la 30 min (sistem).
-- **Server implicit**: `https://liber.chiuta.ro` — se schimbă din aplicație (`setServerUrl`) sau la build: `-PliberServer=http://192.168.1.10:8787` (traficul `http` e permis pentru servere locale).
+- **Server implicit**: `https://liber.fediverse.ro` — se schimbă din aplicație (`setServerUrl`) sau la build: `-PliberServer=http://192.168.1.10:8787` (traficul `http` e permis pentru servere locale).
 
 ## Build local / Local build
 

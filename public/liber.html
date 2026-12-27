@@ -285,7 +285,7 @@ function lsGet(k, d) { try { const v = localStorage.getItem(LS(k)); return v == 
 function lsSet(k, v) { try { localStorage.setItem(LS(k), JSON.stringify(v)); } catch {} }
 const NAT = window.LiberNative || null;   // aplicațiile Android / iOS
 const NAT_ANDROID = !!(NAT && NAT.startDetection), NAT_IOS = !!(NAT && NAT.setPassive);
-const defaultServer = () => NAT_ANDROID ? NAT.getServerUrl() : NAT ? 'https://liber.chiuta.ro' : /^https?:$/.test(location.protocol) ? location.origin : '';
+const defaultServer = () => NAT_ANDROID ? NAT.getServerUrl() : NAT ? 'https://liber.fediverse.ro' : /^https?:$/.test(location.protocol) ? location.origin : '';
 function syncNative(toggle) {
   try {
     const url = (settings.server || '').trim().replace(/\/+$/, '');

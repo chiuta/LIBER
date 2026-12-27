@@ -7,7 +7,7 @@ import Foundation
 final class Reporter {
 
     static let shared = Reporter()
-    static let defaultServer = URL(string: "https://liber.chiuta.ro")!
+    static let defaultServer = URL(string: "https://liber.fediverse.ro")!
 
     private let defaults = UserDefaults.standard
     private let queueKey = "liber.queue"

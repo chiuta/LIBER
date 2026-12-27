@@ -5,7 +5,7 @@ import WebKit
 /// Falls back to the online copy when the bundle does not contain it.
 struct LiberWebView: UIViewRepresentable {
 
-    static let onlineFallback = URL(string: "https://liber.chiuta.ro/app/liber.html")!
+    static let onlineFallback = URL(string: "https://liber.fediverse.ro/app/liber.html")!
 
     func makeCoordinator() -> NativeBridge { NativeBridge() }
 

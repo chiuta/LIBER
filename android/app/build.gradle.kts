@@ -40,7 +40,7 @@ abstract class CopyLiberWebTask : DefaultTask() {
     }
 }
 
-val liberServer: String = (findProperty("liberServer") as String?)?.takeIf { it.isNotBlank() } ?: "https://liber.chiuta.ro"
+val liberServer: String = (findProperty("liberServer") as String?)?.takeIf { it.isNotBlank() } ?: "https://liber.fediverse.ro"
 val liberVersionCode: Int = (findProperty("liberVersionCode") as String?)?.toIntOrNull() ?: 1
 val liberVersionName: String = (findProperty("liberVersionName") as String?)?.takeIf { it.isNotBlank() } ?: "1.0.0"
 

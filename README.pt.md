@@ -132,7 +132,7 @@ No YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (em romeno).
 ### Só a aplicação, sem servidor
 
 Abra diretamente `public/liber.html` ou instale-a a partir de
-<https://liber.chiuta.ro>. Sem servidor funciona na mesma: os avisos ficam
+<https://liber.fediverse.ro>. Sem servidor funciona na mesma: os avisos ficam
 locais, o histórico semanal constrói-se no navegador e mais tarde pode
 apontá-la para qualquer servidor no painel de definições.
 

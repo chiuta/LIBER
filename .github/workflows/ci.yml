@@ -176,9 +176,10 @@ jobs:
             const pkg = require("./package.json");
             require("fs").writeFileSync("_pages/version.json", JSON.stringify({
               app: "LIBER", version: pkg.version, updatedAt: new Date().toISOString(),
-              url: "https://liber.chiuta.ro/liber.html"
+              url: "https://liber.fediverse.ro/liber.html"
             }, null, 2));
           '
+          sed -i "s/Alexandru-Ionuț Chiuță (Alexio)/Alexio/g" _pages/LICENSE _pages/NOTICE
           touch _pages/.nojekyll
           ls -la _pages
 
