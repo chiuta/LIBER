@@ -1,0 +1,5 @@
+/* LIBER — hu — permission texts shown by iOS */
+"CFBundleDisplayName" = "LIBER";
+"NSLocationWhenInUseUsageDescription" = "A LIBER a helyzetedet használja, hogy megmutassa a környékbeli szabad helyeket, és a jelentéseidet a megfelelő térképcellába küldje. A pontos koordináták soha nem hagyják el a telefont.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Az opcionális passzív érzékeléshez a LIBER a háttérben észreveszi, mikor állsz meg és mikor indulsz el, hogy automatikusan jelezze, ha egy hely felszabadult. Bármikor kikapcsolhatod.";
+"NSLocationAlwaysUsageDescription" = "Az opcionális passzív érzékeléshez a LIBER a háttérben észreveszi, mikor állsz meg és mikor indulsz el, hogy automatikusan jelezze, ha egy hely felszabadult. Bármikor kikapcsolhatod.";

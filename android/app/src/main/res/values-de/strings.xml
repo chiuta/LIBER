@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Passive Parkerkennung</string>
+    <string name="channel_events">Park-Rückfragen</string>
+
+    <string name="notif_title">LIBER · passive Erkennung</string>
+    <string name="notif_text_idle">Warte, bis du losfährst…</string>
+    <string name="notif_text_driving">Unterwegs · ich achte auf den Moment des Parkens</string>
+    <string name="notif_text_candidate">Angehalten · hast du geparkt?</string>
+    <string name="notif_text_parked">Geparkt · der Platz wird beim Wegfahren als frei gemeldet</string>
+    <string name="notif_text_gps_off">GPS aus · Standort einschalten, um Parken zu erkennen</string>
+
+    <string name="notif_parked_question">Hast du hier geparkt?</string>
+    <string name="notif_parked_detail">„Belegt“ wird in 30 s automatisch gemeldet.</string>
+    <string name="notif_signal_lost_question">GPS-Signal verloren – hast du geparkt?</string>
+    <string name="notif_signal_lost_detail">Ohne „Ja“ wird nichts gemeldet.</string>
+    <string name="action_yes">Ja</string>
+    <string name="action_no">Nein</string>
+    <string name="action_stop">Beenden</string>
+
+    <string name="perm_location_rationale">LIBER nutzt deinen Standort nur, um die etwa 50 m große Zelle zu bestimmen, in der du dich befindest. Es wird keine Route gespeichert; der Server erhält nur die Zellen-ID.</string>
+    <string name="perm_detection_rationale">Die passive Erkennung braucht den genauen Standort, solange sie läuft, und eine Benachrichtigung, um zu fragen, ob du geparkt hast. Es wird keine Route gespeichert; der Server erhält nur die Zellen-ID.</string>
+
+    <string name="toast_detection_started">Passive Erkennung gestartet.</string>
+    <string name="toast_detection_stopped">Passive Erkennung beendet.</string>
+    <string name="toast_location_required">Für die Erkennung ist der genaue Standort nötig.</string>
+    <string name="toast_no_app">Keine App kann diesen Link öffnen.</string>
+    <string name="share_title">Teilen</string>
+
+    <string name="widget_description">Wahrscheinlich freie Parkplätze im Umkreis von 500 m</string>
+    <string name="widget_free_near">wahrscheinlich freie Plätze im Umkreis von 500 m</string>
+    <string name="widget_no_position">Öffne die App, um eine Position zu erhalten</string>
+    <string name="widget_error">Server nicht erreichbar</string>
+</resources>

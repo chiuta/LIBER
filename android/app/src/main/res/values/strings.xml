@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LIBER</string>
+    <string name="widget_placeholder" translatable="false">—</string>
+
+    <!-- notification channels -->
+    <string name="channel_detection">Passive parking detection</string>
+    <string name="channel_events">Parking questions</string>
+
+    <!-- persistent status notification -->
+    <string name="notif_title">LIBER · passive detection</string>
+    <string name="notif_text_idle">Waiting for you to start driving…</string>
+    <string name="notif_text_driving">Driving · watching for the moment you park</string>
+    <string name="notif_text_candidate">Stopped · did you park?</string>
+    <string name="notif_text_parked">Parked · the spot will be reported free when you leave</string>
+    <string name="notif_text_gps_off">GPS is off · turn on location to detect parking</string>
+
+    <!-- question notification -->
+    <string name="notif_parked_question">Did you park here?</string>
+    <string name="notif_parked_detail">“Occupied” will be reported automatically in 30 s.</string>
+    <string name="notif_signal_lost_question">GPS signal lost – did you park?</string>
+    <string name="notif_signal_lost_detail">Nothing is reported unless you answer “Yes”.</string>
+    <string name="action_yes">Yes</string>
+    <string name="action_no">No</string>
+    <string name="action_stop">Stop</string>
+
+    <!-- permissions -->
+    <string name="perm_location_rationale">LIBER uses your location only to find the ~50 m cell you are in. No route is stored and the server receives only the cell id.</string>
+    <string name="perm_detection_rationale">Passive detection needs precise location while it runs and a notification to ask whether you parked. No route is stored; the server receives only the cell id.</string>
+
+    <!-- toasts -->
+    <string name="toast_detection_started">Passive detection started.</string>
+    <string name="toast_detection_stopped">Passive detection stopped.</string>
+    <string name="toast_location_required">Precise location is required for detection.</string>
+    <string name="toast_no_app">No app found to open this.</string>
+    <string name="share_title">Share</string>
+
+    <!-- widget -->
+    <string name="widget_description">Likely free parking spots within 500 m</string>
+    <string name="widget_free_near">likely free spots within 500 m</string>
+    <string name="widget_no_position">Open the app to get a position</string>
+    <string name="widget_error">Server unavailable</string>
+</resources>

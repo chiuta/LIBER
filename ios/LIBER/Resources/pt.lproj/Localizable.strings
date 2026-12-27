@@ -1,0 +1,7 @@
+/* LIBER — pt — notification texts */
+"notif.parked.title" = "Estacionaste aqui?";
+"notif.parked.body" = "O LIBER reparou que paraste. Confirma para ajudar quem procura um lugar.";
+"notif.action.yes" = "Sim, estacionei";
+"notif.action.no" = "Não";
+"notif.left.title" = "O teu lugar está livre agora";
+"notif.left.body" = "Avisámos o mapa de que saíste. Obrigado!";

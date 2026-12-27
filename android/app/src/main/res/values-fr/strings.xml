@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Détection passive du stationnement</string>
+    <string name="channel_events">Questions de stationnement</string>
+
+    <string name="notif_title">LIBER · détection passive</string>
+    <string name="notif_text_idle">En attente de ton départ…</string>
+    <string name="notif_text_driving">En route · je guette le moment où tu te gares</string>
+    <string name="notif_text_candidate">À l\'arrêt · tu t\'es garé ?</string>
+    <string name="notif_text_parked">Garé · la place sera signalée libre à ton départ</string>
+    <string name="notif_text_gps_off">GPS désactivé · active la localisation pour la détection</string>
+
+    <string name="notif_parked_question">Tu t\'es garé ici ?</string>
+    <string name="notif_parked_detail">« Occupée » sera signalé automatiquement dans 30 s.</string>
+    <string name="notif_signal_lost_question">Signal GPS perdu – tu t\'es garé ?</string>
+    <string name="notif_signal_lost_detail">Rien n\'est signalé sans ta réponse « Oui ».</string>
+    <string name="action_yes">Oui</string>
+    <string name="action_no">Non</string>
+    <string name="action_stop">Arrêter</string>
+
+    <string name="perm_location_rationale">LIBER utilise ta position uniquement pour connaître la cellule d\'environ 50 m où tu te trouves. Aucun trajet n\'est enregistré ; le serveur ne reçoit que l\'identifiant de la cellule.</string>
+    <string name="perm_detection_rationale">La détection passive a besoin de la position précise pendant qu\'elle tourne et d\'une notification pour te demander si tu t\'es garé. Aucun trajet n\'est enregistré ; le serveur ne reçoit que l\'identifiant de la cellule.</string>
+
+    <string name="toast_detection_started">Détection passive démarrée.</string>
+    <string name="toast_detection_stopped">Détection passive arrêtée.</string>
+    <string name="toast_location_required">La position précise est nécessaire pour la détection.</string>
+    <string name="toast_no_app">Aucune application ne peut ouvrir ce lien.</string>
+    <string name="share_title">Partager</string>
+
+    <string name="widget_description">Places probablement libres à 500 m</string>
+    <string name="widget_free_near">places probablement libres à 500 m</string>
+    <string name="widget_no_position">Ouvre l\'application pour obtenir une position</string>
+    <string name="widget_error">Serveur indisponible</string>
+</resources>

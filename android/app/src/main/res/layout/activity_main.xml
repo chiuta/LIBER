@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fitsSystemWindows: pe Android 15 (targetSdk 35) afișarea e edge-to-edge; WebView-ul nu intră sub bara de stare. -->
+<WebView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/web"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/liber_background"
+    android:fitsSystemWindows="true"
+    android:scrollbars="none" />

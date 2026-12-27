@@ -1,0 +1,192 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Teste (Node 24, Ubuntu 26.04)
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Versiuni
+        run: |
+          node --version
+          npm --version
+
+      - name: Verificare sintaxă server
+        run: node --check server/server.js
+
+      - name: Teste unitare
+        run: |
+          if [ -d test ] && ls test/*.js >/dev/null 2>&1; then
+            npm test
+          else
+            echo "::notice::Niciun test în test/ — pasul este sărit."
+          fi
+
+  smoke:
+    name: Test de fum (server în mod demo)
+    runs-on: ubuntu-26.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Pornire server (LIBER_DEMO=1)
+        run: |
+          LIBER_DEMO=1 PORT=8787 nohup node server/server.js > server.log 2>&1 &
+          echo $! > server.pid
+          # așteaptă până răspunde /health (max ~15 s)
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8787/health >/dev/null 2>&1; then
+              echo "Serverul răspunde după $i încercări."
+              break
+            fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8787/health
+
+      - name: Verificare /health
+        run: |
+          curl -fsS http://127.0.0.1:8787/health | tee health.json
+          node -e '
+            const h = JSON.parse(require("fs").readFileSync("health.json","utf8"));
+            if (h.ok !== true) { console.error("health.ok != true"); process.exit(1); }
+          '
+
+      - name: Verificare /api/version
+        run: |
+          curl -fsS http://127.0.0.1:8787/api/version | tee version.json
+          node -e '
+            const v = JSON.parse(require("fs").readFileSync("version.json","utf8"));
+            const pkg = require("./package.json");
+            if (v.app !== "LIBER") { console.error("app != LIBER"); process.exit(1); }
+            if (v.version !== pkg.version) { console.error("version mismatch", v.version, pkg.version); process.exit(1); }
+            if (v.demo !== true) { console.error("demo flag not set"); process.exit(1); }
+          '
+
+      - name: Verificare /api/cells (date demo în jurul Pieței Universității)
+        run: |
+          curl -fsS "http://127.0.0.1:8787/api/cells?bbox=44.42,26.08,44.45,26.12" | tee cells.json
+          node -e '
+            const c = JSON.parse(require("fs").readFileSync("cells.json","utf8"));
+            if (!Array.isArray(c.cells)) { console.error("cells is not an array"); process.exit(1); }
+            if (c.cells.length === 0) { console.error("no demo cells returned"); process.exit(1); }
+            console.log("celule primite:", c.cells.length);
+          '
+
+      - name: Verificare POST /api/report + GET /api/cell/:id
+        run: |
+          curl -fsS -X POST http://127.0.0.1:8787/api/report \
+            -H 'Content-Type: application/json' \
+            -d '{"lat":44.4361,"lon":26.1027,"type":"free","device":"ci-smoke"}' | tee report.json
+          CELL=$(node -e 'const r=JSON.parse(require("fs").readFileSync("report.json","utf8")); if(!r.ok){process.exit(1)}; console.log(r.cell.id)')
+          echo "celula: $CELL"
+          curl -fsS "http://127.0.0.1:8787/api/cell/$CELL" | tee cell.json
+          node -e '
+            const c = JSON.parse(require("fs").readFileSync("cell.json","utf8"));
+            if (!Array.isArray(c.hist) || c.hist.length !== 336) { console.error("hist length != 336"); process.exit(1); }
+          '
+
+      - name: Verificare SSE /api/stream (primește „hello”)
+        run: |
+          timeout 5 curl -sN http://127.0.0.1:8787/api/stream | head -n 5 | tee stream.txt || true
+          grep -q '"ev":"hello"' stream.txt
+
+      - name: Verificare pagina principală
+        run: |
+          if [ -f public/liber.html ]; then
+            curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8787/ | tee root.txt
+            grep -q '^200 text/html' root.txt
+          else
+            echo "::notice::public/liber.html lipsește — pasul este sărit."
+          fi
+
+      - name: Oprire server
+        if: always()
+        run: |
+          if [ -f server.pid ]; then kill "$(cat server.pid)" 2>/dev/null || true; fi
+          echo "--- server.log ---"
+          cat server.log || true
+
+  docker:
+    name: Build imagine Docker
+    runs-on: ubuntu-26.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build
+        run: docker build -t liber:ci .
+      - name: docker run + /health
+        run: |
+          docker run -d --rm --name liber-ci -e LIBER_DEMO=1 -p 8787:8787 liber:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8787/health >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8787/health
+          docker stop liber-ci
+
+  pages:
+    name: Publicare public/ pe GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    needs: [test, smoke]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pregătire site (public/ + README-uri + docs/)
+        run: |
+          rm -rf _pages && mkdir -p _pages
+          cp -r site/. _pages/ && mkdir -p _pages/app && cp -r public/. _pages/app/
+          # aplicația e sub /app/, site-ul de prezentare în rădăcină
+          cp _pages/app/liber.html _pages/app/index.html
+          cp README*.md LICENSE NOTICE CHANGELOG.md _pages/ 2>/dev/null || true
+          cp -r docs _pages/docs 2>/dev/null || true
+          # version.json pentru auto-update în client
+          node -e '
+            const pkg = require("./package.json");
+            require("fs").writeFileSync("_pages/version.json", JSON.stringify({
+              app: "LIBER", version: pkg.version, updatedAt: new Date().toISOString(),
+              url: "https://liber.chiuta.ro/liber.html"
+            }, null, 2));
+          '
+          touch _pages/.nojekyll
+          ls -la _pages
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

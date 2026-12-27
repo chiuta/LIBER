@@ -1,0 +1,46 @@
+# LIBER — docker compose
+#   docker compose up -d            # server normal, date persistente în volumul liber-data
+#   LIBER_DEMO=1 docker compose up  # cu date simulate
+#
+# Pentru producție pune în față un reverse proxy (nginx/Caddy/Traefik) cu
+# buffering dezactivat pentru /api/stream (SSE) — vezi deploy/nginx.conf.
+
+services:
+  liber:
+    build: .
+    image: liber:latest
+    container_name: liber
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      LIBER_DATA: /app/data
+      # dimensiunea celulei în grade (~55 m N-S la București)
+      LIBER_CELL_DEG: "0.0005"
+      # constanta de decădere a raportărilor live, în secunde
+      LIBER_TAU: "300"
+      # după câte secunde un eveniment este uitat complet
+      LIBER_MAX_AGE: "3600"
+      # 1 = date simulate în jurul Pieței Universității
+      LIBER_DEMO: "${LIBER_DEMO:-0}"
+      LIBER_TRUST_PROXY: "${LIBER_TRUST_PROXY:-0}"
+    volumes:
+      - liber-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # oprire curată: serverul salvează datele la SIGTERM
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  liber-data:

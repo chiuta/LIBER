@@ -1,0 +1,37 @@
+# date persistente ale serverului (celule, istoric, dispozitive)
+data/
+*.json.tmp
+
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
+# medii locale
+.env
+.env.*
+!.env.example
+
+# sistem de operare / editoare
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# artefacte de build / arhive
+dist/
+_pages/
+*.zip
+*.tgz
+
+# Android / iOS build output (dacă există wrapper-e native)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.keystore
+ios/build/
+ios/Pods/
+ios/*.xcworkspace/xcuserdata/

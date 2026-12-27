@@ -1,0 +1,66 @@
+# LIBER — unitate systemd
+#
+# Instalare (ca root):
+#   useradd --system --home /opt/liber --shell /usr/sbin/nologin liber
+#   git clone https://github.com/chiuta/LIBER.git /opt/liber
+#   mkdir -p /var/lib/liber && chown liber:liber /var/lib/liber
+#   cp /opt/liber/deploy/liber.env.example /etc/liber.env   # editează după nevoie
+#   cp /opt/liber/deploy/liber.service /etc/systemd/system/liber.service
+#   systemctl daemon-reload && systemctl enable --now liber
+#   systemctl status liber ; journalctl -u liber -f
+#
+# Necesită Node.js ≥ 24 instalat la /usr/bin/node (sau ajustează ExecStart).
+
+[Unit]
+Description=LIBER — real-time map of likely-free parking spots (Node.js server + PWA)
+Documentation=https://github.com/chiuta/LIBER
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=LIBER_TRUST_PROXY=1
+Type=simple
+User=liber
+Group=liber
+WorkingDirectory=/opt/liber
+
+# Variabile de mediu (PORT, HOST, LIBER_DATA, LIBER_CELL_DEG, LIBER_TAU, LIBER_MAX_AGE, LIBER_DEMO)
+EnvironmentFile=-/etc/liber.env
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+Environment=LIBER_DATA=/var/lib/liber
+
+ExecStart=/usr/bin/node /opt/liber/server/server.js
+Restart=on-failure
+RestartSec=3
+
+# oprire curată: serverul salvează datele la SIGTERM
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# întărire (hardening)
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/liber
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+# jurnalizare
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=liber
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,225 @@
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [**Português**](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+
+# LIBER — onde há um lugar de estacionamento livre *agora*?
+
+**Versão: 1.0.0 · Última atualização: 27 de dezembro de 2026**
+
+O LIBER é uma aplicação comunitária que mostra, em tempo real, onde um lugar de
+estacionamento está *provavelmente* livre. Começa por **Bucareste** — a primeira
+cidade — mas nada nela está preso a Bucareste: funciona em qualquer ponto da
+Terra, em qualquer rua, a partir do primeiro aviso.
+
+É composta por duas partes que também funcionam sozinhas:
+
+- **`public/liber.html`** — uma aplicação web progressiva (PWA) num único
+  ficheiro: um mapa, três botões grandes, um detetor passivo opcional, oito
+  línguas, um painel de acessibilidade, atualização automática. Funciona offline
+  e sem qualquer servidor (apenas histórico local), ou liga-se a um servidor
+  LIBER à sua escolha.
+- **`server/server.js`** — um servidor Node.js ≥ 24 **sem dependências** que
+  recolhe avisos anónimos, pontua cada célula do mapa, envia atualizações em
+  direto por Server-Sent Events e guarda um histórico semanal para previsões.
+
+Licença: **Apache-2.0**. Autor: **Alexio**. Trade-free: sem anúncios, sem
+contas, sem rastreio, sem dados à venda.
+
+---
+
+## O problema
+
+Bucareste tem bem mais de um milhão de carros e uma fração disso em lugares de
+estacionamento. Todas as aplicações existentes — a da câmara municipal, as
+privadas, as dos setores — resolvem a mesma coisa: **pagar** um lugar que já
+encontrou. Nenhuma responde à única pergunta que importa numa terça-feira às
+18h30: *onde há um lugar livre agora?* Os contadores de «lugares livres» que
+algumas anunciam cobrem, no máximo, alguns parques com cancela, nunca a rua.
+
+O LIBER responde a essa pergunta da única forma possível sem sensores em cada
+lancil: deixando que quem estaciona e quem parte o digam uns aos outros, e
+recordando como eram esses avisos à mesma hora na semana passada.
+
+## Como funciona
+
+1. **Células.** O mapa é dividido numa grelha de células de `0,0005°` — cerca de
+   **55 m norte–sul × 37 m este–oeste** em Bucareste, ou seja, um lado curto de
+   quarteirão ou 8–10 lugares em fila. O LIBER nunca guarda coordenadas exatas,
+   apenas o id da célula (`<índiceLat>_<índiceLon>`).
+2. **Avisos ativos.** Três botões:
+   - **Vou sair** (`leaving`) — está a caminhar para o carro; o lugar liberta-se
+     dentro de um ou dois minutos.
+   - **Lugar livre aqui** (`free`) — vê um lugar vazio.
+   - **Estacionei** (`taken`) — o lugar está agora ocupado; a aplicação também
+     memoriza onde deixou o carro («Onde estacionei?»).
+   Qualquer pessoa por perto pode **confirmar** ou **desmentir** um aviso, o que
+   alimenta a reputação de quem o enviou.
+3. **Deteção passiva (opt-in).** Se o permitir, a aplicação observa o movimento
+   do telemóvel: condução e depois paragem prolongada → *estacionado*; paragem
+   prolongada e depois afastamento a passo de peão → *lugar libertado*. Os
+   avisos passivos são enviados com `auto: true` e valem 60 % de um aviso
+   manual. Nada sai do telemóvel enquanto não ativar a opção.
+4. **Decaimento exponencial.** Cada aviso tem um peso (`free` +1, `leaving`
+   +0,7, `taken` −1, `confirm` +0,5, `deny` −0,5), multiplicado pela reputação
+   do autor, e desvanece-se segundo `e^(−Δt/τ)` com **τ = 5 minutos**. A
+   *pontuação em direto* de uma célula é a soma dos seus avisos em
+   desvanecimento: verde = provavelmente livre, vermelho = provavelmente
+   ocupada, cinzento = sem dados recentes. Os eventos com mais de uma hora são
+   esquecidos.
+5. **Histórico semanal.** Cada aviso incrementa também um dos 168 compartimentos
+   «hora da semana» (livre ou ocupado) da célula, no fuso `Europe/Bucharest`.
+   Onde não há dados em direto, o mapa mostra a probabilidade histórica para
+   *esta hora deste dia da semana* (estimativa de Laplace), esbatida para
+   indicar que é uma previsão e não uma observação.
+6. **Push em direto.** Os clientes subscrevem `/api/stream` (SSE) para a área
+   visível do mapa e recebem cada novo aviso em poucas centenas de
+   milissegundos.
+
+## Privacidade
+
+- **Sem contas, sem login, sem e-mail, sem número de telemóvel.**
+- **Não são guardadas coordenadas exatas.** O servidor recebe `lat/lon`,
+  converte-as num id de célula e descarta as coordenadas.
+- O cliente gera um id de dispositivo aleatório, guardado apenas no telemóvel;
+  o servidor conserva um **hash SHA-256 truncado**, usado apenas para reputação
+  e supressão de duplicados. Os IP servem para limitar a taxa, em memória, e
+  nunca são escritos em disco.
+- Os hashes de dispositivos não vistos há 90 dias são eliminados. Os eventos em
+  direto são eliminados ao fim de uma hora. O que resta é um histograma semanal
+  por célula — que é o objetivo, e não contém nenhuma pessoa.
+- A deteção passiva está **desligada por defeito** e corre inteiramente no
+  telemóvel.
+- A posição «Onde estacionei?» é guardada apenas no armazenamento local do
+  navegador e nunca é enviada.
+
+## Início rápido
+
+### Executar o servidor
+
+```bash
+git clone https://github.com/chiuta/LIBER.git
+cd LIBER
+npm start                # http://localhost:8787
+```
+
+É tudo. Não há `npm install` porque não há dependências. Requer **Node.js 24
+ou mais recente** (`node --version`).
+
+### Modo demo (dados simulados)
+
+```bash
+npm run demo             # LIBER_DEMO=1 — avisos falsos à volta de Piața Universității
+```
+
+Abra <http://localhost:8787>, aproxime o mapa do centro de Bucareste e veja as
+células mudarem de cor a cada poucos segundos. Nunca use o modo demo em
+produção.
+
+### Docker
+
+```bash
+docker build -t liber .
+docker run -d --name liber -p 8787:8787 -v liber-data:/app/data liber
+# ou
+docker compose up -d
+```
+
+### systemd (servidor próprio)
+
+Veja os comentários no início de [`deploy/liber.service`](deploy/liber.service),
+[`deploy/liber.env.example`](deploy/liber.env.example) e o proxy inverso nginx
+com suporte SSE em [`deploy/nginx.conf`](deploy/nginx.conf).
+No YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (em romeno).
+
+### Só a aplicação, sem servidor
+
+Abra diretamente `public/liber.html` ou instale-a a partir de
+<https://liber.chiuta.ro>. Sem servidor funciona na mesma: os avisos ficam
+locais, o histórico semanal constrói-se no navegador e mais tarde pode
+apontá-la para qualquer servidor no painel de definições.
+
+## Variáveis de ambiente
+
+| Variável          | Predefinição       | Significado                                                       |
+|-------------------|--------------------|-------------------------------------------------------------------|
+| `PORT`            | `8787`             | Porta TCP                                                         |
+| `HOST`            | `0.0.0.0`          | Endereço de escuta (`127.0.0.1` atrás de um proxy inverso)        |
+| `LIBER_DATA`      | `<repo>/data`      | Pasta de `liber-data.json`                                        |
+| `LIBER_PUBLIC`    | `<repo>/public`    | Pasta da aplicação estática                                       |
+| `LIBER_CELL_DEG`  | `0.0005`           | Tamanho da célula em graus                                        |
+| `LIBER_TAU`       | `300`              | Constante de decaimento τ, em segundos                            |
+| `LIBER_MAX_AGE`   | `3600`             | Segundos após os quais um evento em direto é esquecido            |
+| `LIBER_DEMO`      | não definida       | `1` = gera avisos simulados à volta de Piața Universității        |
+| `LIBER_TRUST_PROXY` | unset | `1` = `X-Forwarded-For` (reverse proxy) |
+
+## API
+
+Todas as respostas são JSON com `Access-Control-Allow-Origin: *`. Referência
+completa com exemplos `curl`: [`docs/API.md`](docs/API.md).
+
+| Método | Caminho                  | Finalidade                                                              |
+|--------|--------------------------|-------------------------------------------------------------------------|
+| GET    | `/`                      | A aplicação (`public/liber.html`)                                       |
+| GET    | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
+| GET    | `/api/cells?bbox=s,w,n,e`| Células no retângulo com `score`, `n`, `last`, `pred`, `predN`          |
+| GET    | `/api/cell/:id`          | Uma célula: resumo, limites, últimos 30 eventos, histórico de 336       |
+| POST   | `/api/report`            | `{ cell \| lat,lon, type, device?, auto? }` — type: `free`, `taken`, `leaving`, `confirm`, `deny` |
+| GET    | `/api/stream?bbox=…`     | Server-Sent Events: `hello`, depois um `report` por cada novo aviso     |
+| GET    | `/api/stats`             | Contadores públicos                                                     |
+| GET    | `/api/export`            | Instantâneo anónimo de todas as células com histórico (dados abertos)   |
+| GET    | `/health`                | `{ ok, cells, clients, uptime }`                                        |
+
+Limites: 30 avisos por IP por minuto (HTTP 429), corpo do pedido de 16 KB, área
+do bbox ≤ 0,25 graus², um aviso idêntico do mesmo dispositivo na mesma célula
+em menos de 20 s é ignorado (HTTP 202, `reason: "duplicate"`).
+
+## PWA / offline
+
+`public/` contém o manifesto web e um service worker, por isso a aplicação pode
+ser instalada no ecrã inicial (Android, iOS, desktop) e abre sem rede. Os
+mosaicos do mapa precisam de ligação; tudo o resto — histórico, posição do
+carro, interface — é local. Ao arrancar, a aplicação verifica `version.json` na
+sua origem e recarrega-se quando é publicada uma versão mais recente
+(atualização automática).
+
+## Estrutura do projeto
+
+```
+LIBER/
+├── server/server.js          # todo o servidor, zero dependências
+├── public/liber.html         # toda a aplicação, um único ficheiro
+├── public/manifest.webmanifest, sw.js
+├── deploy/                   # systemd, nginx, notas YunoHost
+├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md
+├── .github/workflows/ci.yml  # Ubuntu 26.04 + Node 24: testes, smoke, Docker, Pages
+├── Dockerfile, docker-compose.yml
+└── README*.md (8 línguas), LICENSE, NOTICE, CHANGELOG.md
+```
+
+## Roteiro
+
+- **Sensores e câmaras municipais.** Um importador para os fluxos de ocupação
+  dos parques com cancela da câmara e dos setores e, onde existam, dos sensores
+  de lancil — o mesmo `/api/report` com um `device` de confiança.
+- **Importação de dados abertos.** Carregar a lista oficial das zonas de
+  estacionamento público pago (zonas de linha azul, tarifas, aplicações de
+  setor) como camada de referência, para saber *como* pagar depois de
+  estacionar.
+- **Federação.** Vários servidores LIBER (um por cidade, um por comunidade) a
+  trocar resumos de células, para que uma única aplicação os mostre a todos.
+- **Widgets nativos.** Widgets de ecrã inicial para Android e iOS com as células
+  provavelmente livres mais próximas, alimentados pela mesma API.
+- **Agregação por troço de rua.** Agrupar as células ao longo de uma rua para
+  uma visão geral mais limpa ao afastar o zoom.
+
+Ideias e pull requests são bem-vindos.
+
+## Licença
+
+Apache License 2.0 — ver [`LICENSE`](LICENSE) e [`NOTICE`](NOTICE).
+Mapa: © colaboradores do OpenStreetMap (ODbL). Biblioteca de mapas: Leaflet (BSD-2-Clause).
+
+## Autor
+
+**Alexio** — parte da coleção *fără frontiere* / trade-free de aplicações num
+único ficheiro em <https://chiuta.ro>.
+
+Se o LIBER lhe poupou uma volta ao quarteirão: <https://buymeacoffee.com/echo.of.the.strings>

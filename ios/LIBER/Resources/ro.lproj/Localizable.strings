@@ -1,0 +1,7 @@
+/* LIBER — ro — notification texts */
+"notif.parked.title" = "Ai parcat aici?";
+"notif.parked.body" = "LIBER a observat că te-ai oprit. Confirmă, ca să ajuți pe cei care caută un loc.";
+"notif.action.yes" = "Da, am parcat";
+"notif.action.no" = "Nu";
+"notif.left.title" = "Locul tău e liber acum";
+"notif.left.body" = "Am anunțat harta că ai plecat. Mulțumim!";

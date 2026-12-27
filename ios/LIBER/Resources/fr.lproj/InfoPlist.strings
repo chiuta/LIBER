@@ -1,0 +1,5 @@
+/* LIBER — fr — permission texts shown by iOS */
+"CFBundleDisplayName" = "LIBER";
+"NSLocationWhenInUseUsageDescription" = "LIBER utilise votre position pour afficher les places libres autour de vous et envoyer vos signalements dans la bonne cellule de la carte. Les coordonnées exactes ne quittent jamais le téléphone.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Pour la détection passive (optionnelle), LIBER remarque en arrière-plan quand vous vous arrêtez et quand vous repartez, afin d'annoncer automatiquement qu'une place s'est libérée. Vous pouvez la désactiver à tout moment.";
+"NSLocationAlwaysUsageDescription" = "Pour la détection passive (optionnelle), LIBER remarque en arrière-plan quand vous vous arrêtez et quand vous repartez, afin d'annoncer automatiquement qu'une place s'est libérée. Vous pouvez la désactiver à tout moment.";

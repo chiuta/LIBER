@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Detecție pasivă a parcării</string>
+    <string name="channel_events">Întrebări despre parcare</string>
+
+    <string name="notif_title">LIBER · detecție pasivă</string>
+    <string name="notif_text_idle">Aștept să pornești la drum…</string>
+    <string name="notif_text_driving">În mers · urmăresc momentul parcării</string>
+    <string name="notif_text_candidate">Oprit · ai parcat?</string>
+    <string name="notif_text_parked">Parcat · locul va fi anunțat liber când pleci</string>
+    <string name="notif_text_gps_off">GPS oprit · pornește locația pentru detecție</string>
+
+    <string name="notif_parked_question">Ai parcat aici?</string>
+    <string name="notif_parked_detail">„Ocupat” se va raporta automat în 30 s.</string>
+    <string name="notif_signal_lost_question">Semnal GPS pierdut – ai parcat?</string>
+    <string name="notif_signal_lost_detail">Nu se raportează nimic dacă nu răspunzi „Da”.</string>
+    <string name="action_yes">Da</string>
+    <string name="action_no">Nu</string>
+    <string name="action_stop">Oprește</string>
+
+    <string name="perm_location_rationale">LIBER folosește locația doar ca să afle în ce celulă de ~50 m te afli. Traseul nu se stochează, iar serverul primește doar id-ul celulei.</string>
+    <string name="perm_detection_rationale">Detecția pasivă are nevoie de locația precisă cât timp rulează și de o notificare prin care te întreabă dacă ai parcat. Traseul nu se stochează; serverul primește doar id-ul celulei.</string>
+
+    <string name="toast_detection_started">Detecția pasivă a pornit.</string>
+    <string name="toast_detection_stopped">Detecția pasivă s-a oprit.</string>
+    <string name="toast_location_required">Detecția are nevoie de locația precisă.</string>
+    <string name="toast_no_app">Nicio aplicație nu poate deschide acest link.</string>
+    <string name="share_title">Trimite</string>
+
+    <string name="widget_description">Locuri de parcare probabil libere pe 500 m</string>
+    <string name="widget_free_near">locuri probabil libere pe 500 m</string>
+    <string name="widget_no_position">Deschide aplicația pentru poziție</string>
+    <string name="widget_error">Server indisponibil</string>
+</resources>

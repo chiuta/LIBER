@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIBER — unde e un loc liber acum</title>
+<meta name="description" content="LIBER — harta în timp real a locurilor de parcare libere din București. Open source, fără cont, construită de comunitate." data-i18n="meta.desc" data-i18n-attr="content">
+<meta name="theme-color" content="#0a0f1c">
+<meta property="og:title" content="LIBER — unde e un loc liber acum" data-i18n="hero.title" data-i18n-attr="content">
+<meta property="og:description" content="LIBER — harta în timp real a locurilor de parcare libere din București." data-i18n="meta.desc" data-i18n-attr="content">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liber.chiuta.ro/">
+<link rel="canonical" href="https://liber.chiuta.ro/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2334d399'/%3E%3Cpath d='M24 18h8v20h10v8H24z' fill='%230a0f1c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0f1c; --bg2:#0e162a; --card:#121b31; --card2:#16213a; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --fg:#e8eef8; --muted:#9fadc3; --dim:#6f7f99;
+  --green:#34d399; --green2:#10b981; --amber:#fbbf24; --red:#f87171; --grey:#64748b;
+  --radius:18px; --max:1120px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html:focus-within{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 15% -10%,rgba(52,211,153,.14),transparent 60%),radial-gradient(700px 400px at 95% 10%,rgba(251,191,36,.08),transparent 60%);}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:#052;padding:.6rem 1rem;border-radius:10px;font-weight:700;z-index:100}
+.skip:focus{left:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,15,28,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.65rem;padding-bottom:.65rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.18em;font-size:1.1rem;color:var(--fg)}
+.brand:hover{text-decoration:none}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 12px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.menu{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+.menu a{color:var(--muted);padding:.35rem .6rem;border-radius:8px;font-size:.92rem}
+.menu a:hover{color:var(--fg);background:rgba(255,255,255,.06);text-decoration:none}
+.lang{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.lang span{font-size:.75rem;color:var(--dim);margin-right:.2rem}
+.lang button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.2rem .55rem;font:inherit;font-size:.78rem;cursor:pointer;line-height:1.4}
+.lang button:hover{border-color:var(--line2);color:var(--fg)}
+.lang button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#052e21;font-weight:700}
+
+/* hero */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,4rem)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-size:clamp(2.1rem,5.2vw,3.9rem);line-height:1.08;margin:.6rem 0 1rem;letter-spacing:-.02em}
+h1 strong{color:var(--green)}
+.sub{font-size:clamp(1.02rem,1.6vw,1.22rem);color:var(--muted);max-width:40rem;margin:0 0 1.6rem}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:12px;font-weight:700;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--green);color:#052e21;box-shadow:0 10px 30px rgba(52,211,153,.25)}
+.btn.primary:hover{box-shadow:0 14px 36px rgba(52,211,153,.35)}
+.btn.ghost{border-color:var(--line2);color:var(--fg);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{background:rgba(255,255,255,.07)}
+.btn.big{font-size:1.15rem;padding:1rem 1.7rem}
+.badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.badge{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;background:rgba(255,255,255,.02)}
+.badge::before{content:"✓";color:var(--green);margin-right:.4rem;font-weight:700}
+.panel{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line2);border-radius:var(--radius);padding:1.1rem;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.live{display:inline-flex;align-items:center;gap:.4rem;color:var(--green);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#cells{width:100%;height:auto;display:block;border-radius:10px;background:#0b1326}
+#cells .c{rx:3;transition:opacity .4s}
+#cells .f{fill:var(--green);opacity:.75}
+#cells .u{fill:var(--amber);opacity:.65}
+#cells .t{fill:var(--red);opacity:.6}
+#cells .n{fill:var(--grey);opacity:.25}
+#cells .p{animation:cellpulse 3s infinite}
+@keyframes cellpulse{0%,100%{opacity:.75}50%{opacity:.2}}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem .8rem;margin-top:.8rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.45rem;vertical-align:-1px}
+.legend .g::before{background:var(--green)} .legend .y::before{background:var(--amber)} .legend .r::before{background:var(--red)} .legend .k::before{background:var(--grey)}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:-.015em;margin:0 0 .5rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:46rem;margin:0 0 1.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.3rem 1.2rem;position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card h3{margin:.3rem 0 .4rem;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.icon{width:38px;height:38px;border-radius:10px;background:rgba(52,211,153,.12);display:grid;place-items:center;color:var(--green);margin-bottom:.4rem}
+.icon svg{width:22px;height:22px}
+.num{position:absolute;top:1rem;right:1.1rem;font-family:var(--mono);color:var(--dim);font-size:.85rem}
+.punch{margin:1.6rem 0 0;padding:1.2rem 1.4rem;border-left:4px solid var(--amber);background:rgba(251,191,36,.07);border-radius:0 14px 14px 0;font-size:1.08rem}
+.steps{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.9rem}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#052e21;font-size:1.1rem}
+.steps h3{margin:.2rem 0 .25rem;font-size:1.05rem}
+.steps p{margin:0;color:var(--muted);font-size:.96rem}
+figure{margin:0}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .node{fill:var(--card2);stroke:var(--line2);stroke-width:1.5}
+.diagram .lbl{fill:var(--fg);font:700 17px var(--font)}
+.diagram .sub{fill:var(--muted);font:12.5px var(--font)}
+.diagram .ic{fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.diagram .flow{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:7 7;animation:flow 1.2s linear infinite;marker-end:url(#arr)}
+@keyframes flow{to{stroke-dashoffset:-28}}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:.8rem;text-align:center}
+.colors{display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;margin-top:1.4rem;color:var(--muted);font-size:.92rem}
+.colors b{color:var(--fg);font-weight:600;margin-right:.6rem}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.7rem;max-width:52rem}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;font-size:1.02rem}
+.checks li::before{content:"";width:22px;height:22px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.5);display:block;margin-top:.25rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");background-size:13px;background-repeat:no-repeat;background-position:center}
+.band{text-align:center;background:linear-gradient(180deg,rgba(52,211,153,.10),transparent);border-top:1px solid rgba(52,211,153,.3)}
+.band .lead{margin-left:auto;margin-right:auto}
+.band .file{margin-top:1rem;color:var(--dim);font-size:.9rem}
+pre{background:#070b16;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;overflow-x:auto;font-family:var(--mono);font-size:.9rem;line-height:1.55;color:#d7e3f4;margin:.5rem 0 1.2rem}
+pre .c{color:var(--dim)} pre .k{color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+dl.env{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0;font-size:.95rem}
+dl.env dt{font-family:var(--mono);color:var(--amber)}
+dl.env dd{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center}
+footer .tag{flex-basis:100%;color:var(--dim)}
+.coffee{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line2);border-radius:999px;padding:.3rem .8rem;color:var(--fg)}
+.coffee:hover{background:rgba(255,255,255,.06);text-decoration:none}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .menu{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Sari la conținut</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="LIBER"><span class="dot" aria-hidden="true"></span>LIBER</a>
+    <nav class="menu" aria-label="Navigare">
+      <a href="#problem" data-i18n="nav.problem">Problema</a>
+      <a href="#solution" data-i18n="nav.solution">Soluția</a>
+      <a href="#how" data-i18n="nav.how">Cum funcționează</a>
+      <a href="#privacy" data-i18n="nav.privacy">Confidențialitate</a>
+      <a href="#app" data-i18n="nav.open">Aplicația</a>
+      <a href="#server" data-i18n="nav.server">Server propriu</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Limbă" data-i18n="lang.label" data-i18n-attr="aria-label">
+      <button type="button" data-lang="ro" lang="ro">RO</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="fr" lang="fr">FR</button>
+      <button type="button" data-lang="it" lang="it">IT</button>
+      <button type="button" data-lang="es" lang="es">ES</button>
+      <button type="button" data-lang="pt" lang="pt">PT</button>
+      <button type="button" data-lang="de" lang="de">DE</button>
+      <button type="button" data-lang="hu" lang="hu">HU</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-i18n="hero.kicker">București · open source · comunitate</span>
+        <h1 data-i18n="hero.title">LIBER — unde e un loc liber acum</h1>
+        <p class="sub" data-i18n="hero.sub">Harta vie a locurilor de parcare libere din București, construită de cei care parchează: raportări cu un buton, detecție pasivă din telefon și un model care știe cât de repede se stinge o informație.</p>
+        <div class="ctas">
+          <a class="btn primary" href="./app/liber.html" data-i18n="hero.cta">Deschide aplicația</a>
+          <a class="btn ghost" href="https://github.com/chiuta/LIBER" rel="noopener" data-i18n="hero.cta2">Codul pe GitHub</a>
+        </div>
+        <div class="badges">
+          <span class="badge" data-i18n="hero.b1">Fără cont</span>
+          <span class="badge" data-i18n="hero.b2">Fără urmărire</span>
+          <span class="badge" data-i18n="hero.b3">Apache-2.0</span>
+          <span class="badge" data-i18n="hero.b4">Merge și offline</span>
+        </div>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="panel-h"><span class="live"><i></i><span data-i18n="hero.live">În direct</span></span><span data-i18n="dg.cell2">~40 × 55 m</span></div>
+        <svg id="cells" viewBox="0 0 316 184" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="legend">
+          <span class="g" data-i18n="legend.green">Probabil liber</span>
+          <span class="y" data-i18n="legend.yellow">Incert</span>
+          <span class="r" data-i18n="legend.red">Probabil ocupat</span>
+          <span class="k" data-i18n="legend.grey">Doar istoric</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2 data-i18n="problem.title">Problema</h2>
+      <p class="lead" data-i18n="problem.lead">În București există aplicații bune de parcare. Toate răspund însă la întrebarea „cum plătesc?”, nu la „unde e un loc liber acum?”.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+          <h3 data-i18n="problem.c1t">Parking București</h3>
+          <p data-i18n="problem.c1d">Aplicația oficială a Primăriei Capitalei: plată cu cardul sau prin SMS, fără comision, lista parcărilor și traseul până la ele. Nu arată ocuparea locurilor de pe stradă în timp real.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3 data-i18n="problem.c2t">AmParcat</h3>
+          <p data-i18n="problem.c2d">Aplicație privată, apreciată de șoferi: detectează strada și tariful pe oră. Tot o aplicație de plată — cu comision — și tot fără locuri libere.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+          <h3 data-i18n="problem.c3t">Aplicațiile de sector</h3>
+          <p data-i18n="problem.c3d">Sectoarele 3, 4 și 6 își administrează parcările prin aplicații proprii; Sectorul 1 are platformă pentru locurile de reședință. Fiecare cu regulile ei, niciuna cu disponibilitate live.</p>
+        </article>
+      </div>
+      <p class="punch" data-i18n="problem.punch">Lipsește stratul de deasupra tuturor: o hartă vie, a comunității, care îți spune încotro merită să mergi acum.</p>
+    </div>
+  </section>
+
+  <section id="solution">
+    <div class="wrap">
+      <h2 data-i18n="solution.title">Soluția</h2>
+      <p class="lead" data-i18n="solution.lead">LIBER nu are senzori în asfalt. Are ceva mai ieftin și mai răspândit: telefoanele celor care parchează.</p>
+      <div class="cards">
+        <article class="card"><span class="num">01</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M14 20a4.5 4.5 0 017.5-3.3"/></svg></div>
+          <h3 data-i18n="sol.p1t">Comunitate</h3>
+          <p data-i18n="sol.p1d">Trei butoane: „Plec acum”, „Loc liber aici”, „Am parcat”. Fiecare apăsare alimentează celula de pe hartă în care te afli — și pe cei care caută în jurul tău.</p>
+        </article>
+        <article class="card"><span class="num">02</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3 data-i18n="sol.p2t">Detecție pasivă</h3>
+          <p data-i18n="sol.p2d">Opțional, telefonul observă singur: mers cu mașina, apoi oprire înseamnă că ai parcat; pornire după staționare înseamnă că locul tău s-a eliberat. Tu doar confirmi.</p>
+        </article>
+        <article class="card"><span class="num">03</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M3 5c2 0 3 10 6 10s4-9 6-9 3 6 6 6"/></svg></div>
+          <h3 data-i18n="sol.p3t">Model de decădere</h3>
+          <p data-i18n="sol.p3d">Un raport „liber” nu rămâne adevărat la nesfârșit. Greutatea lui scade exponențial, cu o constantă de timp de aproximativ 5 minute, până dispare de pe hartă.</p>
+        </article>
+        <article class="card"><span class="num">04</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 data-i18n="sol.p4t">Istoric</h3>
+          <p data-i18n="sol.p4d">Fiecare celulă învață cele 168 de ore ale săptămânii. Acolo unde nu există date live, harta arată o predicție: „marți la 18, aici e de obicei greu”.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i18n="how.title">Cum funcționează</h2>
+      <ol class="steps">
+        <li><b>1</b><div><h3 data-i18n="how.s1t">1. Raportezi sau lași telefonul să observe</h3><p data-i18n="how.s1d">Apeși un buton când pleci sau când vezi un loc liber — ori activezi detecția pasivă și telefonul o face pentru tine.</p></div></li>
+        <li><b>2</b><div><h3 data-i18n="how.s2t">2. Raportul ajunge într-o celulă de ~40 × 55 m</h3><p data-i18n="how.s2d">Coordonatele exacte nu părăsesc telefonul: serverul primește doar id-ul celulei, tipul raportului și un identificator anonim.</p></div></li>
+        <li><b>3</b><div><h3 data-i18n="how.s3t">3. Toată lumea vede harta actualizată instant</h3><p data-i18n="how.s3d">Serverul împinge evenimentul către toate aplicațiile deschise. Scorul celulei se recalculează, istoricul se actualizează.</p></div></li>
+      </ol>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-title">
+          <title id="dg-title" data-i18n="dg.caption">Fluxul unei raportări: de la telefon la harta tuturor, în sub o secundă.</title>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#34d399"/></marker>
+          </defs>
+          <!-- flows -->
+          <path class="flow" d="M230 100 H268"/>
+          <path class="flow" d="M470 100 H508"/>
+          <path class="flow" d="M730 100 H768"/>
+          <!-- Phone -->
+          <g transform="translate(10,45)">
+            <rect class="node" width="220" height="110" rx="16"/>
+            <g class="ic" transform="translate(16,22)"><rect x="0" y="0" width="30" height="52" rx="6"/><path d="M11 44h8"/></g>
+            <text class="lbl" x="62" y="48" data-i18n="dg.phone">Telefon</text>
+            <text class="sub" x="62" y="72" data-i18n="dg.phone2">raport sau detecție</text>
+          </g>
+          <!-- Cell -->
+          <g transform="translate(270,45)">
+            <rect class="node" width="200" height="110" rx="16"/>
+            <g class="ic" transform="translate(14,22)"><rect x="0" y="0" width="14" height="14" rx="2"/><rect x="18" y="0" width="14" height="14" rx="2"/><rect x="36" y="0" width="14" height="14" rx="2"/><rect x="0" y="18" width="14" height="14" rx="2"/><rect x="18" y="18" width="14" height="14" rx="2" fill="#34d399"/><rect x="36" y="18" width="14" height="14" rx="2"/><rect x="0" y="36" width="14" height="14" rx="2"/><rect x="18" y="36" width="14" height="14" rx="2"/><rect x="36" y="36" width="14" height="14" rx="2"/></g>
+            <text class="lbl" x="78" y="48" data-i18n="dg.cell">Celulă</text>
+            <text class="sub" x="78" y="72" data-i18n="dg.cell2">~40 × 55 m</text>
+          </g>
+          <!-- Server -->
+          <g transform="translate(510,45)">
+            <rect class="node" width="220" height="110" rx="16"/>
+            <g class="ic" transform="translate(16,24)"><rect x="0" y="0" width="44" height="14" rx="4"/><rect x="0" y="18" width="44" height="14" rx="4"/><rect x="0" y="36" width="44" height="14" rx="4"/><circle cx="36" cy="7" r="1.6" fill="#34d399"/><circle cx="36" cy="25" r="1.6" fill="#34d399"/><circle cx="36" cy="43" r="1.6" fill="#34d399"/></g>
+            <text class="lbl" x="76" y="48" data-i18n="dg.server">Server</text>
+            <text class="sub" x="76" y="72" data-i18n="dg.server2">scor + istoric</text>
+          </g>
+          <!-- Everyone -->
+          <g transform="translate(770,45)">
+            <rect class="node" width="180" height="110" rx="16"/>
+            <g class="ic" transform="translate(14,24)"><circle cx="10" cy="10" r="7"/><circle cx="30" cy="12" r="5.5"/><path d="M0 44a10 10 0 0120 0M18 44a8 8 0 0116-2"/></g>
+            <text class="lbl" x="66" y="48" data-i18n="dg.all">Toți</text>
+            <text class="sub" x="66" y="72" data-i18n="dg.all2">hartă live</text>
+          </g>
+        </svg>
+        <figcaption data-i18n="dg.caption">Fluxul unei raportări: de la telefon la harta tuturor, în sub o secundă.</figcaption>
+      </figure>
+      <div class="colors">
+        <b data-i18n="legend.title">Culorile hărții</b>
+        <span class="legend g" data-i18n="legend.green">Probabil liber</span>
+        <span class="legend y" data-i18n="legend.yellow">Incert</span>
+        <span class="legend r" data-i18n="legend.red">Probabil ocupat</span>
+        <span class="legend k" data-i18n="legend.grey">Doar istoric</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2 data-i18n="privacy.title">Confidențialitate</h2>
+      <p class="lead" data-i18n="privacy.lead">O hartă a parcărilor nu are nevoie să știe cine ești.</p>
+      <ul class="checks">
+        <li data-i18n="privacy.i1">Fără conturi, fără e-mail, fără număr de telefon.</li>
+        <li data-i18n="privacy.i2">Serverul stochează celule, nu coordonate. Nu există trasee personale.</li>
+        <li data-i18n="privacy.i3">Identificatorul dispozitivului este trecut prin hash și folosit doar pentru reputație și anti-spam.</li>
+        <li data-i18n="privacy.i4">Detecția pasivă este oprită implicit și poate fi oprită oricând, dintr-o atingere.</li>
+        <li data-i18n="privacy.i5">Codul este public. Poți rula propriul server — pentru strada ta, pentru cartierul tău, pentru orașul tău.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="app" class="band">
+    <div class="wrap">
+      <h2 data-i18n="open.title">Deschide aplicația</h2>
+      <p class="lead" data-i18n="open.lead">Merge în orice browser, se instalează ca aplicație pe telefon și funcționează și fără server, local.</p>
+      <a class="btn primary big" href="./app/liber.html" data-i18n="open.cta">Deschide LIBER</a>
+      <p class="file" data-i18n="open.file">Este un singur fișier HTML: îl poți salva și deschide offline.</p>
+    </div>
+  </section>
+
+  <section id="server">
+    <div class="wrap">
+      <h2 data-i18n="server.title">Rulează-ți propriul server</h2>
+      <p class="lead" data-i18n="server.lead">Node.js 24, zero dependențe, un singur fișier. Datele rămân la tine.</p>
+      <div class="two">
+        <div>
+          <p data-i18n="server.step1">Clonează și pornește:</p>
+<pre><span class="c"># Node.js ≥ 24</span>
+git clone https://github.com/chiuta/LIBER.git
+cd LIBER
+npm start
+<span class="c"># → http://localhost:8787</span></pre>
+          <p data-i18n="server.docker">Sau cu Docker:</p>
+<pre>docker build -t liber .
+docker run -d --name liber -p 8787:8787 \
+  -e LIBER_DATA=/app/data -v liber-data:/app/data liber</pre>
+        </div>
+        <div>
+          <p data-i18n="server.env">Variabile de mediu utile:</p>
+          <dl class="env">
+            <dt>PORT</dt><dd data-i18n="env.port">portul HTTP (implicit 8787)</dd>
+            <dt>LIBER_DATA</dt><dd data-i18n="env.data">directorul de date (implicit data/)</dd>
+            <dt>LIBER_TAU</dt><dd data-i18n="env.tau">constanta de decădere, în secunde (implicit 300)</dd>
+            <dt>LIBER_DEMO=1</dt><dd data-i18n="env.demo">date simulate în jurul Pieței Universității, pentru test</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span data-i18n="footer.by">Făcut de Alexio</span></span>
+    <a href="https://github.com/chiuta/LIBER" rel="noopener" data-i18n="footer.github">GitHub: chiuta/LIBER</a>
+    <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" data-i18n="footer.license">Licență Apache-2.0</a>
+    <a class="coffee" href="https://buymeacoffee.com/echo.of.the.strings" rel="noopener">☕ <span data-i18n="footer.coffee">Buy Me a Coffee</span></a>
+    <span class="tag" data-i18n="footer.tag">Parte din familia de aplicații chiuta.ro — fără frontiere, trade-free.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const I18N = {
+    ro: {
+      'skip':'Sari la conținut','lang.label':'Limbă',
+      'meta.desc':'LIBER — harta în timp real a locurilor de parcare libere din București. Open source, fără cont, construită de comunitate.',
+      'nav.problem':'Problema','nav.solution':'Soluția','nav.how':'Cum funcționează','nav.privacy':'Confidențialitate','nav.open':'Aplicația','nav.server':'Server propriu',
+      'hero.kicker':'București · open source · comunitate','hero.title':'LIBER — unde e un loc liber acum',
+      'hero.sub':'Harta vie a locurilor de parcare libere din București, construită de cei care parchează: raportări cu un buton, detecție pasivă din telefon și un model care știe cât de repede se stinge o informație.',
+      'hero.cta':'Deschide aplicația','hero.cta2':'Codul pe GitHub','hero.b1':'Fără cont','hero.b2':'Fără urmărire','hero.b3':'Apache-2.0','hero.b4':'Merge și offline','hero.live':'În direct',
+      'problem.title':'Problema','problem.lead':'În București există aplicații bune de parcare. Toate răspund însă la întrebarea „cum plătesc?”, nu la „unde e un loc liber acum?”.',
+      'problem.c1t':'Parking București','problem.c1d':'Aplicația oficială a Primăriei Capitalei: plată cu cardul sau prin SMS, fără comision, lista parcărilor și traseul până la ele. Nu arată ocuparea locurilor de pe stradă în timp real.',
+      'problem.c2t':'AmParcat','problem.c2d':'Aplicație privată, apreciată de șoferi: detectează strada și tariful pe oră. Tot o aplicație de plată — cu comision — și tot fără locuri libere.',
+      'problem.c3t':'Aplicațiile de sector','problem.c3d':'Sectoarele 3, 4 și 6 își administrează parcările prin aplicații proprii; Sectorul 1 are platformă pentru locurile de reședință. Fiecare cu regulile ei, niciuna cu disponibilitate live.',
+      'problem.punch':'Lipsește stratul de deasupra tuturor: o hartă vie, a comunității, care îți spune încotro merită să mergi acum.',
+      'solution.title':'Soluția','solution.lead':'LIBER nu are senzori în asfalt. Are ceva mai ieftin și mai răspândit: telefoanele celor care parchează.',
+      'sol.p1t':'Comunitate','sol.p1d':'Trei butoane: „Plec acum”, „Loc liber aici”, „Am parcat”. Fiecare apăsare alimentează celula de pe hartă în care te afli — și pe cei care caută în jurul tău.',
+      'sol.p2t':'Detecție pasivă','sol.p2d':'Opțional, telefonul observă singur: mers cu mașina, apoi oprire înseamnă că ai parcat; pornire după staționare înseamnă că locul tău s-a eliberat. Tu doar confirmi.',
+      'sol.p3t':'Model de decădere','sol.p3d':'Un raport „liber” nu rămâne adevărat la nesfârșit. Greutatea lui scade exponențial, cu o constantă de timp de aproximativ 5 minute, până dispare de pe hartă.',
+      'sol.p4t':'Istoric','sol.p4d':'Fiecare celulă învață cele 168 de ore ale săptămânii. Acolo unde nu există date live, harta arată o predicție: „marți la 18, aici e de obicei greu”.',
+      'how.title':'Cum funcționează',
+      'how.s1t':'1. Raportezi sau lași telefonul să observe','how.s1d':'Apeși un buton când pleci sau când vezi un loc liber — ori activezi detecția pasivă și telefonul o face pentru tine.',
+      'how.s2t':'2. Raportul ajunge într-o celulă de ~40 × 55 m','how.s2d':'Coordonatele exacte nu părăsesc telefonul: serverul primește doar id-ul celulei, tipul raportului și un identificator anonim.',
+      'how.s3t':'3. Toată lumea vede harta actualizată instant','how.s3d':'Serverul împinge evenimentul către toate aplicațiile deschise. Scorul celulei se recalculează, istoricul se actualizează.',
+      'dg.phone':'Telefon','dg.phone2':'raport sau detecție','dg.cell':'Celulă','dg.cell2':'~40 × 55 m','dg.server':'Server','dg.server2':'scor + istoric','dg.all':'Toți','dg.all2':'hartă live',
+      'dg.caption':'Fluxul unei raportări: de la telefon la harta tuturor, în sub o secundă.',
+      'legend.title':'Culorile hărții','legend.green':'Probabil liber','legend.yellow':'Incert','legend.red':'Probabil ocupat','legend.grey':'Doar istoric',
+      'privacy.title':'Confidențialitate','privacy.lead':'O hartă a parcărilor nu are nevoie să știe cine ești.',
+      'privacy.i1':'Fără conturi, fără e-mail, fără număr de telefon.','privacy.i2':'Serverul stochează celule, nu coordonate. Nu există trasee personale.',
+      'privacy.i3':'Identificatorul dispozitivului este trecut prin hash și folosit doar pentru reputație și anti-spam.','privacy.i4':'Detecția pasivă este oprită implicit și poate fi oprită oricând, dintr-o atingere.',
+      'privacy.i5':'Codul este public. Poți rula propriul server — pentru strada ta, pentru cartierul tău, pentru orașul tău.',
+      'open.title':'Deschide aplicația','open.lead':'Merge în orice browser, se instalează ca aplicație pe telefon și funcționează și fără server, local.','open.cta':'Deschide LIBER','open.file':'Este un singur fișier HTML: îl poți salva și deschide offline.',
+      'server.title':'Rulează-ți propriul server','server.lead':'Node.js 24, zero dependențe, un singur fișier. Datele rămân la tine.','server.step1':'Clonează și pornește:','server.docker':'Sau cu Docker:','server.env':'Variabile de mediu utile:',
+      'env.port':'portul HTTP (implicit 8787)','env.data':'directorul de date (implicit data/)','env.tau':'constanta de decădere, în secunde (implicit 300)','env.demo':'date simulate în jurul Pieței Universității, pentru test',
+      'footer.by':'Făcut de Alexio','footer.license':'Licență Apache-2.0','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Parte din familia de aplicații chiuta.ro — fără frontiere, trade-free.'
+    },
+    en: {
+      'skip':'Skip to content','lang.label':'Language',
+      'meta.desc':'LIBER — a real-time map of free parking spots in Bucharest. Open source, no account, built by the community.',
+      'nav.problem':'The problem','nav.solution':'The solution','nav.how':'How it works','nav.privacy':'Privacy','nav.open':'The app','nav.server':'Your own server',
+      'hero.kicker':'Bucharest · open source · community','hero.title':'LIBER — where is a free spot right now',
+      'hero.sub':'A living map of free parking spots in Bucharest, built by the people who park: one-tap reports, passive detection from your phone, and a model that knows how fast a piece of information fades.',
+      'hero.cta':'Open the app','hero.cta2':'Code on GitHub','hero.b1':'No account','hero.b2':'No tracking','hero.b3':'Apache-2.0','hero.b4':'Works offline too','hero.live':'Live',
+      'problem.title':'The problem','problem.lead':'Bucharest has good parking apps. But they all answer “how do I pay?”, not “where is a free spot right now?”.',
+      'problem.c1t':'Parking București','problem.c1d':'The City Hall’s official app: card or SMS payment, no commission, a list of car parks and directions to them. It does not show real-time occupancy of on-street spots.',
+      'problem.c2t':'AmParcat','problem.c2d':'A private app drivers like: it detects the street and the hourly rate. Still a payment app — with a commission — and still no free spots.',
+      'problem.c3t':'The district apps','problem.c3d':'Districts 3, 4 and 6 run their car parks through their own apps; District 1 has a platform for residential spots. Each with its own rules, none with live availability.',
+      'problem.punch':'What’s missing is the layer above all of them: a living, community map that tells you where it’s worth heading right now.',
+      'solution.title':'The solution','solution.lead':'LIBER has no sensors in the asphalt. It has something cheaper and far more widespread: the phones of the people who park.',
+      'sol.p1t':'Community','sol.p1d':'Three buttons: “Leaving now”, “Free spot here”, “I’ve parked”. Every tap feeds the map cell you’re standing in — and everyone searching around you.',
+      'sol.p2t':'Passive detection','sol.p2d':'Optionally, your phone notices on its own: driving, then stopping means you’ve parked; moving again after standing still means your spot just opened. You only confirm.',
+      'sol.p3t':'Decay model','sol.p3d':'A “free” report doesn’t stay true forever. Its weight decays exponentially, with a time constant of about 5 minutes, until it disappears from the map.',
+      'sol.p4t':'History','sol.p4d':'Each cell learns the 168 hours of the week. Where there is no live data, the map shows a prediction: “Tuesday at 6 pm, this is usually hard”.',
+      'how.title':'How it works',
+      'how.s1t':'1. You report, or let your phone watch','how.s1d':'Tap a button when you leave or spot a free place — or turn on passive detection and your phone does it for you.',
+      'how.s2t':'2. The report lands in a ~40 × 55 m cell','how.s2d':'Exact coordinates never leave your phone: the server only gets the cell id, the report type and an anonymous identifier.',
+      'how.s3t':'3. Everyone sees the updated map instantly','how.s3d':'The server pushes the event to every open app. The cell’s score is recomputed, the history is updated.',
+      'dg.phone':'Phone','dg.phone2':'report or detection','dg.cell':'Cell','dg.cell2':'~40 × 55 m','dg.server':'Server','dg.server2':'score + history','dg.all':'Everyone','dg.all2':'live map',
+      'dg.caption':'The journey of one report: from a phone to everybody’s map, in under a second.',
+      'legend.title':'Map colours','legend.green':'Probably free','legend.yellow':'Uncertain','legend.red':'Probably taken','legend.grey':'History only',
+      'privacy.title':'Privacy','privacy.lead':'A parking map doesn’t need to know who you are.',
+      'privacy.i1':'No accounts, no e-mail, no phone number.','privacy.i2':'The server stores cells, not coordinates. There are no personal tracks.',
+      'privacy.i3':'The device identifier is hashed and used only for reputation and anti-spam.','privacy.i4':'Passive detection is off by default and can be switched off at any time, with one tap.',
+      'privacy.i5':'The code is public. You can run your own server — for your street, your neighbourhood, your city.',
+      'open.title':'Open the app','open.lead':'Runs in any browser, installs as an app on your phone, and works without a server too, locally.','open.cta':'Open LIBER','open.file':'It’s a single HTML file: you can save it and open it offline.',
+      'server.title':'Run your own server','server.lead':'Node.js 24, zero dependencies, one file. The data stays with you.','server.step1':'Clone and start:','server.docker':'Or with Docker:','server.env':'Useful environment variables:',
+      'env.port':'HTTP port (default 8787)','env.data':'data directory (default data/)','env.tau':'decay time constant, in seconds (default 300)','env.demo':'simulated data around Piața Universității, for testing',
+      'footer.by':'Made by Alexio','footer.license':'Apache-2.0 license','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Part of the chiuta.ro family of apps — without borders, trade-free.'
+    },
+    fr: {
+      'skip':'Aller au contenu','lang.label':'Langue',
+      'meta.desc':'LIBER — la carte en temps réel des places de parking libres à Bucarest. Open source, sans compte, construite par la communauté.',
+      'nav.problem':'Le problème','nav.solution':'La solution','nav.how':'Comment ça marche','nav.privacy':'Confidentialité','nav.open':'L’application','nav.server':'Votre serveur',
+      'hero.kicker':'Bucarest · open source · communauté','hero.title':'LIBER — où y a-t-il une place libre maintenant',
+      'hero.sub':'Une carte vivante des places de parking libres à Bucarest, construite par ceux qui se garent : signalements en un geste, détection passive par le téléphone et un modèle qui sait à quelle vitesse une information s’efface.',
+      'hero.cta':'Ouvrir l’application','hero.cta2':'Le code sur GitHub','hero.b1':'Sans compte','hero.b2':'Sans pistage','hero.b3':'Apache-2.0','hero.b4':'Fonctionne aussi hors ligne','hero.live':'En direct',
+      'problem.title':'Le problème','problem.lead':'Bucarest a de bonnes applications de stationnement. Mais toutes répondent à « comment payer ? », pas à « où y a-t-il une place libre maintenant ? ».',
+      'problem.c1t':'Parking București','problem.c1d':'L’application officielle de la Mairie : paiement par carte ou SMS, sans commission, liste des parkings et itinéraire pour y aller. Elle n’affiche pas l’occupation des places en voirie en temps réel.',
+      'problem.c2t':'AmParcat','problem.c2d':'Une application privée appréciée des conducteurs : elle détecte la rue et le tarif horaire. Toujours une application de paiement — avec commission — et toujours sans places libres.',
+      'problem.c3t':'Les applications des secteurs','problem.c3d':'Les secteurs 3, 4 et 6 gèrent leurs parkings avec leurs propres applications ; le secteur 1 a une plateforme pour les places résidentielles. Chacune avec ses règles, aucune avec la disponibilité en direct.',
+      'problem.punch':'Il manque la couche au-dessus de toutes : une carte vivante, communautaire, qui vous dit où cela vaut la peine d’aller maintenant.',
+      'solution.title':'La solution','solution.lead':'LIBER n’a pas de capteurs dans l’asphalte. Il a quelque chose de moins cher et de bien plus répandu : les téléphones de ceux qui se garent.',
+      'sol.p1t':'Communauté','sol.p1d':'Trois boutons : « Je pars », « Place libre ici », « Je suis garé ». Chaque appui alimente la cellule de la carte où vous vous trouvez — et tous ceux qui cherchent autour de vous.',
+      'sol.p2t':'Détection passive','sol.p2d':'En option, le téléphone observe seul : rouler puis s’arrêter signifie que vous êtes garé ; repartir après un arrêt signifie que votre place vient de se libérer. Vous ne faites que confirmer.',
+      'sol.p3t':'Modèle de décroissance','sol.p3d':'Un signalement « libre » ne reste pas vrai éternellement. Son poids décroît de façon exponentielle, avec une constante de temps d’environ 5 minutes, jusqu’à disparaître de la carte.',
+      'sol.p4t':'Historique','sol.p4d':'Chaque cellule apprend les 168 heures de la semaine. Là où il n’y a pas de données en direct, la carte affiche une prédiction : « mardi à 18 h, ici c’est d’habitude difficile ».',
+      'how.title':'Comment ça marche',
+      'how.s1t':'1. Vous signalez, ou vous laissez le téléphone observer','how.s1d':'Appuyez sur un bouton quand vous partez ou quand vous voyez une place libre — ou activez la détection passive et le téléphone le fait pour vous.',
+      'how.s2t':'2. Le signalement arrive dans une cellule de ~40 × 55 m','how.s2d':'Les coordonnées exactes ne quittent jamais le téléphone : le serveur ne reçoit que l’identifiant de la cellule, le type de signalement et un identifiant anonyme.',
+      'how.s3t':'3. Tout le monde voit la carte mise à jour instantanément','how.s3d':'Le serveur pousse l’événement vers toutes les applications ouvertes. Le score de la cellule est recalculé, l’historique est mis à jour.',
+      'dg.phone':'Téléphone','dg.phone2':'signalement ou détection','dg.cell':'Cellule','dg.cell2':'~40 × 55 m','dg.server':'Serveur','dg.server2':'score + historique','dg.all':'Tous','dg.all2':'carte en direct',
+      'dg.caption':'Le parcours d’un signalement : du téléphone à la carte de tous, en moins d’une seconde.',
+      'legend.title':'Les couleurs de la carte','legend.green':'Probablement libre','legend.yellow':'Incertain','legend.red':'Probablement occupé','legend.grey':'Historique seulement',
+      'privacy.title':'Confidentialité','privacy.lead':'Une carte des parkings n’a pas besoin de savoir qui vous êtes.',
+      'privacy.i1':'Pas de comptes, pas d’e-mail, pas de numéro de téléphone.','privacy.i2':'Le serveur stocke des cellules, pas des coordonnées. Il n’y a aucun trajet personnel.',
+      'privacy.i3':'L’identifiant de l’appareil est haché et sert uniquement à la réputation et à l’anti-spam.','privacy.i4':'La détection passive est désactivée par défaut et peut être coupée à tout moment, d’un geste.',
+      'privacy.i5':'Le code est public. Vous pouvez faire tourner votre propre serveur — pour votre rue, votre quartier, votre ville.',
+      'open.title':'Ouvrir l’application','open.lead':'Fonctionne dans n’importe quel navigateur, s’installe comme application sur le téléphone et marche aussi sans serveur, en local.','open.cta':'Ouvrir LIBER','open.file':'C’est un seul fichier HTML : vous pouvez l’enregistrer et l’ouvrir hors ligne.',
+      'server.title':'Faites tourner votre propre serveur','server.lead':'Node.js 24, zéro dépendance, un seul fichier. Les données restent chez vous.','server.step1':'Clonez et lancez :','server.docker':'Ou avec Docker :','server.env':'Variables d’environnement utiles :',
+      'env.port':'port HTTP (8787 par défaut)','env.data':'répertoire des données (data/ par défaut)','env.tau':'constante de temps de décroissance, en secondes (300 par défaut)','env.demo':'données simulées autour de Piața Universității, pour les tests',
+      'footer.by':'Réalisé par Alexio','footer.license':'Licence Apache-2.0','footer.github':'GitHub : chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Fait partie de la famille d’applications chiuta.ro — sans frontières, trade-free.'
+    },
+    it: {
+      'skip':'Vai al contenuto','lang.label':'Lingua',
+      'meta.desc':'LIBER — la mappa in tempo reale dei posti auto liberi a Bucarest. Open source, senza account, costruita dalla comunità.',
+      'nav.problem':'Il problema','nav.solution':'La soluzione','nav.how':'Come funziona','nav.privacy':'Privacy','nav.open':'L’app','nav.server':'Il tuo server',
+      'hero.kicker':'Bucarest · open source · comunità','hero.title':'LIBER — dov’è un posto libero adesso',
+      'hero.sub':'Una mappa viva dei posti auto liberi a Bucarest, costruita da chi parcheggia: segnalazioni con un tocco, rilevamento passivo dal telefono e un modello che sa quanto in fretta un’informazione svanisce.',
+      'hero.cta':'Apri l’app','hero.cta2':'Il codice su GitHub','hero.b1':'Senza account','hero.b2':'Senza tracciamento','hero.b3':'Apache-2.0','hero.b4':'Funziona anche offline','hero.live':'In diretta',
+      'problem.title':'Il problema','problem.lead':'A Bucarest ci sono buone app per il parcheggio. Ma tutte rispondono a «come pago?», non a «dov’è un posto libero adesso?».',
+      'problem.c1t':'Parking București','problem.c1d':'L’app ufficiale del Comune: pagamento con carta o SMS, senza commissioni, elenco dei parcheggi e percorso per raggiungerli. Non mostra l’occupazione dei posti su strada in tempo reale.',
+      'problem.c2t':'AmParcat','problem.c2d':'Un’app privata apprezzata dagli automobilisti: rileva la via e la tariffa oraria. Sempre un’app di pagamento — con commissione — e sempre senza posti liberi.',
+      'problem.c3t':'Le app dei settori','problem.c3d':'I settori 3, 4 e 6 gestiscono i loro parcheggi con app proprie; il settore 1 ha una piattaforma per i posti residenziali. Ognuna con le sue regole, nessuna con la disponibilità in tempo reale.',
+      'problem.punch':'Manca lo strato sopra tutte: una mappa viva, della comunità, che ti dice dove vale la pena andare adesso.',
+      'solution.title':'La soluzione','solution.lead':'LIBER non ha sensori nell’asfalto. Ha qualcosa di più economico e molto più diffuso: i telefoni di chi parcheggia.',
+      'sol.p1t':'Comunità','sol.p1d':'Tre pulsanti: «Sto partendo», «Posto libero qui», «Ho parcheggiato». Ogni tocco alimenta la cella della mappa in cui ti trovi — e chi sta cercando intorno a te.',
+      'sol.p2t':'Rilevamento passivo','sol.p2d':'Facoltativamente, il telefono osserva da solo: guidare e poi fermarsi significa che hai parcheggiato; ripartire dopo una sosta significa che il tuo posto si è appena liberato. Tu confermi soltanto.',
+      'sol.p3t':'Modello di decadimento','sol.p3d':'Una segnalazione «libero» non resta vera per sempre. Il suo peso decade in modo esponenziale, con una costante di tempo di circa 5 minuti, finché scompare dalla mappa.',
+      'sol.p4t':'Storico','sol.p4d':'Ogni cella impara le 168 ore della settimana. Dove non ci sono dati in tempo reale, la mappa mostra una previsione: «martedì alle 18, qui di solito è difficile».',
+      'how.title':'Come funziona',
+      'how.s1t':'1. Segnali, o lasci che il telefono osservi','how.s1d':'Tocca un pulsante quando parti o quando vedi un posto libero — oppure attiva il rilevamento passivo e il telefono lo fa per te.',
+      'how.s2t':'2. La segnalazione finisce in una cella di ~40 × 55 m','how.s2d':'Le coordinate esatte non lasciano mai il telefono: il server riceve solo l’id della cella, il tipo di segnalazione e un identificativo anonimo.',
+      'how.s3t':'3. Tutti vedono la mappa aggiornata all’istante','how.s3d':'Il server invia l’evento a tutte le app aperte. Il punteggio della cella viene ricalcolato, lo storico aggiornato.',
+      'dg.phone':'Telefono','dg.phone2':'segnalazione o rilevamento','dg.cell':'Cella','dg.cell2':'~40 × 55 m','dg.server':'Server','dg.server2':'punteggio + storico','dg.all':'Tutti','dg.all2':'mappa in diretta',
+      'dg.caption':'Il viaggio di una segnalazione: dal telefono alla mappa di tutti, in meno di un secondo.',
+      'legend.title':'I colori della mappa','legend.green':'Probabilmente libero','legend.yellow':'Incerto','legend.red':'Probabilmente occupato','legend.grey':'Solo storico',
+      'privacy.title':'Privacy','privacy.lead':'Una mappa dei parcheggi non ha bisogno di sapere chi sei.',
+      'privacy.i1':'Niente account, niente e-mail, niente numero di telefono.','privacy.i2':'Il server memorizza celle, non coordinate. Non esistono percorsi personali.',
+      'privacy.i3':'L’identificativo del dispositivo è sottoposto a hash e serve solo per reputazione e anti-spam.','privacy.i4':'Il rilevamento passivo è disattivato per impostazione predefinita e può essere spento in qualsiasi momento, con un tocco.',
+      'privacy.i5':'Il codice è pubblico. Puoi avviare il tuo server — per la tua via, il tuo quartiere, la tua città.',
+      'open.title':'Apri l’app','open.lead':'Funziona in qualsiasi browser, si installa come app sul telefono e funziona anche senza server, in locale.','open.cta':'Apri LIBER','open.file':'È un unico file HTML: puoi salvarlo e aprirlo offline.',
+      'server.title':'Avvia il tuo server','server.lead':'Node.js 24, zero dipendenze, un solo file. I dati restano a te.','server.step1':'Clona e avvia:','server.docker':'Oppure con Docker:','server.env':'Variabili d’ambiente utili:',
+      'env.port':'porta HTTP (predefinita 8787)','env.data':'cartella dei dati (predefinita data/)','env.tau':'costante di tempo del decadimento, in secondi (predefinita 300)','env.demo':'dati simulati intorno a Piața Universității, per i test',
+      'footer.by':'Realizzato da Alexio','footer.license':'Licenza Apache-2.0','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Parte della famiglia di app chiuta.ro — senza frontiere, trade-free.'
+    },
+    es: {
+      'skip':'Ir al contenido','lang.label':'Idioma',
+      'meta.desc':'LIBER — el mapa en tiempo real de plazas de aparcamiento libres en Bucarest. Código abierto, sin cuenta, construido por la comunidad.',
+      'nav.problem':'El problema','nav.solution':'La solución','nav.how':'Cómo funciona','nav.privacy':'Privacidad','nav.open':'La aplicación','nav.server':'Tu propio servidor',
+      'hero.kicker':'Bucarest · código abierto · comunidad','hero.title':'LIBER — dónde hay una plaza libre ahora',
+      'hero.sub':'Un mapa vivo de las plazas de aparcamiento libres en Bucarest, construido por quienes aparcan: avisos con un toque, detección pasiva desde el teléfono y un modelo que sabe lo rápido que se desvanece una información.',
+      'hero.cta':'Abrir la aplicación','hero.cta2':'El código en GitHub','hero.b1':'Sin cuenta','hero.b2':'Sin rastreo','hero.b3':'Apache-2.0','hero.b4':'Funciona también sin conexión','hero.live':'En directo',
+      'problem.title':'El problema','problem.lead':'En Bucarest hay buenas aplicaciones de aparcamiento. Pero todas responden a «¿cómo pago?», no a «¿dónde hay una plaza libre ahora?».',
+      'problem.c1t':'Parking București','problem.c1d':'La aplicación oficial del Ayuntamiento: pago con tarjeta o SMS, sin comisión, lista de aparcamientos y ruta hasta ellos. No muestra la ocupación de las plazas en la calle en tiempo real.',
+      'problem.c2t':'AmParcat','problem.c2d':'Una aplicación privada que gusta a los conductores: detecta la calle y la tarifa por hora. Sigue siendo una aplicación de pago — con comisión — y sigue sin mostrar plazas libres.',
+      'problem.c3t':'Las aplicaciones de los sectores','problem.c3d':'Los sectores 3, 4 y 6 gestionan sus aparcamientos con aplicaciones propias; el sector 1 tiene una plataforma para las plazas de residentes. Cada una con sus reglas, ninguna con disponibilidad en directo.',
+      'problem.punch':'Falta la capa por encima de todas: un mapa vivo, de la comunidad, que te dice hacia dónde merece la pena ir ahora.',
+      'solution.title':'La solución','solution.lead':'LIBER no tiene sensores en el asfalto. Tiene algo más barato y mucho más extendido: los teléfonos de quienes aparcan.',
+      'sol.p1t':'Comunidad','sol.p1d':'Tres botones: «Me voy ahora», «Plaza libre aquí», «He aparcado». Cada toque alimenta la celda del mapa en la que estás — y a quienes buscan a tu alrededor.',
+      'sol.p2t':'Detección pasiva','sol.p2d':'Opcionalmente, el teléfono observa por sí solo: conducir y luego detenerse significa que has aparcado; arrancar tras estar parado significa que tu plaza acaba de quedar libre. Tú solo confirmas.',
+      'sol.p3t':'Modelo de decaimiento','sol.p3d':'Un aviso de «libre» no sigue siendo cierto para siempre. Su peso decae exponencialmente, con una constante de tiempo de unos 5 minutos, hasta desaparecer del mapa.',
+      'sol.p4t':'Historial','sol.p4d':'Cada celda aprende las 168 horas de la semana. Donde no hay datos en directo, el mapa muestra una predicción: «los martes a las 18, aquí suele ser difícil».',
+      'how.title':'Cómo funciona',
+      'how.s1t':'1. Avisas, o dejas que el teléfono observe','how.s1d':'Pulsa un botón cuando te vayas o cuando veas una plaza libre — o activa la detección pasiva y el teléfono lo hace por ti.',
+      'how.s2t':'2. El aviso llega a una celda de ~40 × 55 m','how.s2d':'Las coordenadas exactas nunca salen del teléfono: el servidor solo recibe el id de la celda, el tipo de aviso y un identificador anónimo.',
+      'how.s3t':'3. Todos ven el mapa actualizado al instante','how.s3d':'El servidor envía el evento a todas las aplicaciones abiertas. La puntuación de la celda se recalcula y el historial se actualiza.',
+      'dg.phone':'Teléfono','dg.phone2':'aviso o detección','dg.cell':'Celda','dg.cell2':'~40 × 55 m','dg.server':'Servidor','dg.server2':'puntuación + historial','dg.all':'Todos','dg.all2':'mapa en directo',
+      'dg.caption':'El recorrido de un aviso: del teléfono al mapa de todos, en menos de un segundo.',
+      'legend.title':'Los colores del mapa','legend.green':'Probablemente libre','legend.yellow':'Incierto','legend.red':'Probablemente ocupado','legend.grey':'Solo historial',
+      'privacy.title':'Privacidad','privacy.lead':'Un mapa de aparcamientos no necesita saber quién eres.',
+      'privacy.i1':'Sin cuentas, sin correo, sin número de teléfono.','privacy.i2':'El servidor guarda celdas, no coordenadas. No existen recorridos personales.',
+      'privacy.i3':'El identificador del dispositivo se pasa por hash y se usa solo para reputación y antispam.','privacy.i4':'La detección pasiva está desactivada por defecto y se puede apagar en cualquier momento, con un toque.',
+      'privacy.i5':'El código es público. Puedes ejecutar tu propio servidor — para tu calle, tu barrio, tu ciudad.',
+      'open.title':'Abrir la aplicación','open.lead':'Funciona en cualquier navegador, se instala como aplicación en el teléfono y funciona también sin servidor, en local.','open.cta':'Abrir LIBER','open.file':'Es un único archivo HTML: puedes guardarlo y abrirlo sin conexión.',
+      'server.title':'Ejecuta tu propio servidor','server.lead':'Node.js 24, cero dependencias, un solo archivo. Los datos se quedan contigo.','server.step1':'Clona y arranca:','server.docker':'O con Docker:','server.env':'Variables de entorno útiles:',
+      'env.port':'puerto HTTP (por defecto 8787)','env.data':'directorio de datos (por defecto data/)','env.tau':'constante de tiempo del decaimiento, en segundos (por defecto 300)','env.demo':'datos simulados alrededor de Piața Universității, para pruebas',
+      'footer.by':'Hecho por Alexio','footer.license':'Licencia Apache-2.0','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Parte de la familia de aplicaciones chiuta.ro — sin fronteras, trade-free.'
+    },
+    pt: {
+      'skip':'Saltar para o conteúdo','lang.label':'Idioma',
+      'meta.desc':'LIBER — o mapa em tempo real dos lugares de estacionamento livres em Bucareste. Código aberto, sem conta, construído pela comunidade.',
+      'nav.problem':'O problema','nav.solution':'A solução','nav.how':'Como funciona','nav.privacy':'Privacidade','nav.open':'A aplicação','nav.server':'O teu servidor',
+      'hero.kicker':'Bucareste · código aberto · comunidade','hero.title':'LIBER — onde há um lugar livre agora',
+      'hero.sub':'Um mapa vivo dos lugares de estacionamento livres em Bucareste, construído por quem estaciona: relatos com um toque, deteção passiva pelo telemóvel e um modelo que sabe quão depressa uma informação se apaga.',
+      'hero.cta':'Abrir a aplicação','hero.cta2':'O código no GitHub','hero.b1':'Sem conta','hero.b2':'Sem rastreio','hero.b3':'Apache-2.0','hero.b4':'Funciona também offline','hero.live':'Em direto',
+      'problem.title':'O problema','problem.lead':'Bucareste tem boas aplicações de estacionamento. Mas todas respondem a «como pago?», não a «onde há um lugar livre agora?».',
+      'problem.c1t':'Parking București','problem.c1d':'A aplicação oficial da Câmara Municipal: pagamento com cartão ou SMS, sem comissão, lista de parques e percurso até eles. Não mostra a ocupação dos lugares na rua em tempo real.',
+      'problem.c2t':'AmParcat','problem.c2d':'Uma aplicação privada apreciada pelos condutores: deteta a rua e a tarifa por hora. Continua a ser uma aplicação de pagamento — com comissão — e continua sem lugares livres.',
+      'problem.c3t':'As aplicações dos setores','problem.c3d':'Os setores 3, 4 e 6 gerem os seus parques com aplicações próprias; o setor 1 tem uma plataforma para lugares de residentes. Cada uma com as suas regras, nenhuma com disponibilidade em direto.',
+      'problem.punch':'Falta a camada acima de todas: um mapa vivo, da comunidade, que te diz para onde vale a pena ir agora.',
+      'solution.title':'A solução','solution.lead':'O LIBER não tem sensores no asfalto. Tem algo mais barato e muito mais espalhado: os telemóveis de quem estaciona.',
+      'sol.p1t':'Comunidade','sol.p1d':'Três botões: «Vou sair», «Lugar livre aqui», «Estacionei». Cada toque alimenta a célula do mapa onde estás — e quem procura à tua volta.',
+      'sol.p2t':'Deteção passiva','sol.p2d':'Opcionalmente, o telemóvel repara sozinho: conduzir e depois parar significa que estacionaste; arrancar depois de parado significa que o teu lugar acabou de ficar livre. Tu só confirmas.',
+      'sol.p3t':'Modelo de decaimento','sol.p3d':'Um relato de «livre» não se mantém verdadeiro para sempre. O seu peso decai exponencialmente, com uma constante de tempo de cerca de 5 minutos, até desaparecer do mapa.',
+      'sol.p4t':'Histórico','sol.p4d':'Cada célula aprende as 168 horas da semana. Onde não há dados em direto, o mapa mostra uma previsão: «à terça às 18, aqui costuma ser difícil».',
+      'how.title':'Como funciona',
+      'how.s1t':'1. Relatas, ou deixas o telemóvel observar','how.s1d':'Toca num botão quando sais ou quando vês um lugar livre — ou ativa a deteção passiva e o telemóvel faz isso por ti.',
+      'how.s2t':'2. O relato cai numa célula de ~40 × 55 m','how.s2d':'As coordenadas exatas nunca saem do telemóvel: o servidor recebe apenas o id da célula, o tipo de relato e um identificador anónimo.',
+      'how.s3t':'3. Todos veem o mapa atualizado no instante','how.s3d':'O servidor envia o evento a todas as aplicações abertas. A pontuação da célula é recalculada e o histórico é atualizado.',
+      'dg.phone':'Telemóvel','dg.phone2':'relato ou deteção','dg.cell':'Célula','dg.cell2':'~40 × 55 m','dg.server':'Servidor','dg.server2':'pontuação + histórico','dg.all':'Todos','dg.all2':'mapa em direto',
+      'dg.caption':'O percurso de um relato: do telemóvel ao mapa de todos, em menos de um segundo.',
+      'legend.title':'As cores do mapa','legend.green':'Provavelmente livre','legend.yellow':'Incerto','legend.red':'Provavelmente ocupado','legend.grey':'Só histórico',
+      'privacy.title':'Privacidade','privacy.lead':'Um mapa de estacionamento não precisa de saber quem és.',
+      'privacy.i1':'Sem contas, sem e-mail, sem número de telefone.','privacy.i2':'O servidor guarda células, não coordenadas. Não existem percursos pessoais.',
+      'privacy.i3':'O identificador do dispositivo passa por hash e serve apenas para reputação e antispam.','privacy.i4':'A deteção passiva está desligada por predefinição e pode ser desligada a qualquer momento, com um toque.',
+      'privacy.i5':'O código é público. Podes correr o teu próprio servidor — para a tua rua, o teu bairro, a tua cidade.',
+      'open.title':'Abrir a aplicação','open.lead':'Funciona em qualquer navegador, instala-se como aplicação no telemóvel e funciona também sem servidor, localmente.','open.cta':'Abrir o LIBER','open.file':'É um único ficheiro HTML: podes guardá-lo e abri-lo offline.',
+      'server.title':'Corre o teu próprio servidor','server.lead':'Node.js 24, zero dependências, um só ficheiro. Os dados ficam contigo.','server.step1':'Clona e arranca:','server.docker':'Ou com Docker:','server.env':'Variáveis de ambiente úteis:',
+      'env.port':'porta HTTP (predefinida 8787)','env.data':'pasta de dados (predefinida data/)','env.tau':'constante de tempo do decaimento, em segundos (predefinida 300)','env.demo':'dados simulados à volta da Piața Universității, para testes',
+      'footer.by':'Feito por Alexio','footer.license':'Licença Apache-2.0','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Parte da família de aplicações chiuta.ro — sem fronteiras, trade-free.'
+    },
+    de: {
+      'skip':'Zum Inhalt springen','lang.label':'Sprache',
+      'meta.desc':'LIBER — die Echtzeitkarte freier Parkplätze in Bukarest. Open Source, ohne Konto, von der Community gebaut.',
+      'nav.problem':'Das Problem','nav.solution':'Die Lösung','nav.how':'So funktioniert es','nav.privacy':'Datenschutz','nav.open':'Die App','nav.server':'Eigener Server',
+      'hero.kicker':'Bukarest · Open Source · Community','hero.title':'LIBER — wo ist jetzt ein freier Platz',
+      'hero.sub':'Eine lebendige Karte freier Parkplätze in Bukarest, gebaut von denen, die parken: Meldungen mit einem Tipp, passive Erkennung durch das Telefon und ein Modell, das weiß, wie schnell eine Information verblasst.',
+      'hero.cta':'App öffnen','hero.cta2':'Code auf GitHub','hero.b1':'Ohne Konto','hero.b2':'Ohne Tracking','hero.b3':'Apache-2.0','hero.b4':'Funktioniert auch offline','hero.live':'Live',
+      'problem.title':'Das Problem','problem.lead':'Bukarest hat gute Park-Apps. Aber alle beantworten die Frage „Wie bezahle ich?“, nicht „Wo ist jetzt ein freier Platz?“.',
+      'problem.c1t':'Parking București','problem.c1d':'Die offizielle App der Stadtverwaltung: Zahlung per Karte oder SMS, ohne Gebühr, Liste der Parkplätze und Route dorthin. Die Belegung der Straßenparkplätze zeigt sie nicht in Echtzeit.',
+      'problem.c2t':'AmParcat','problem.c2d':'Eine private App, die Fahrer schätzen: Sie erkennt die Straße und den Stundentarif. Trotzdem eine Bezahl-App — mit Gebühr — und ebenfalls ohne freie Plätze.',
+      'problem.c3t':'Die Apps der Sektoren','problem.c3d':'Die Sektoren 3, 4 und 6 verwalten ihre Parkplätze mit eigenen Apps; Sektor 1 hat eine Plattform für Anwohnerplätze. Jede mit eigenen Regeln, keine mit Live-Verfügbarkeit.',
+      'problem.punch':'Es fehlt die Schicht über allen: eine lebendige Karte der Community, die dir sagt, wohin es sich jetzt lohnt zu fahren.',
+      'solution.title':'Die Lösung','solution.lead':'LIBER hat keine Sensoren im Asphalt. Es hat etwas Billigeres und viel weiter Verbreitetes: die Telefone derer, die parken.',
+      'sol.p1t':'Community','sol.p1d':'Drei Tasten: „Ich fahre jetzt weg“, „Freier Platz hier“, „Ich habe geparkt“. Jeder Tipp speist die Kartenzelle, in der du stehst — und alle, die um dich herum suchen.',
+      'sol.p2t':'Passive Erkennung','sol.p2d':'Optional merkt das Telefon es selbst: Fahren und dann Anhalten heißt, du hast geparkt; Losfahren nach dem Stehen heißt, dein Platz ist gerade frei geworden. Du bestätigst nur.',
+      'sol.p3t':'Abklingmodell','sol.p3d':'Eine „frei“-Meldung bleibt nicht ewig wahr. Ihr Gewicht klingt exponentiell ab, mit einer Zeitkonstante von etwa 5 Minuten, bis sie von der Karte verschwindet.',
+      'sol.p4t':'Verlauf','sol.p4d':'Jede Zelle lernt die 168 Stunden der Woche. Wo es keine Live-Daten gibt, zeigt die Karte eine Vorhersage: „dienstags um 18 Uhr ist es hier meist schwierig“.',
+      'how.title':'So funktioniert es',
+      'how.s1t':'1. Du meldest, oder lässt das Telefon beobachten','how.s1d':'Tippe eine Taste, wenn du wegfährst oder einen freien Platz siehst — oder schalte die passive Erkennung ein, und das Telefon erledigt es für dich.',
+      'how.s2t':'2. Die Meldung landet in einer Zelle von ~40 × 55 m','how.s2d':'Exakte Koordinaten verlassen das Telefon nie: Der Server erhält nur die Zellen-ID, die Art der Meldung und eine anonyme Kennung.',
+      'how.s3t':'3. Alle sehen die aktualisierte Karte sofort','how.s3d':'Der Server schiebt das Ereignis an alle geöffneten Apps. Der Zellenwert wird neu berechnet, der Verlauf aktualisiert.',
+      'dg.phone':'Telefon','dg.phone2':'Meldung oder Erkennung','dg.cell':'Zelle','dg.cell2':'~40 × 55 m','dg.server':'Server','dg.server2':'Wert + Verlauf','dg.all':'Alle','dg.all2':'Live-Karte',
+      'dg.caption':'Der Weg einer Meldung: vom Telefon auf die Karte aller, in unter einer Sekunde.',
+      'legend.title':'Die Kartenfarben','legend.green':'Wahrscheinlich frei','legend.yellow':'Unsicher','legend.red':'Wahrscheinlich belegt','legend.grey':'Nur Verlauf',
+      'privacy.title':'Datenschutz','privacy.lead':'Eine Parkkarte muss nicht wissen, wer du bist.',
+      'privacy.i1':'Keine Konten, keine E-Mail, keine Telefonnummer.','privacy.i2':'Der Server speichert Zellen, keine Koordinaten. Es gibt keine persönlichen Routen.',
+      'privacy.i3':'Die Gerätekennung wird gehasht und dient nur für Reputation und Spam-Schutz.','privacy.i4':'Die passive Erkennung ist standardmäßig aus und lässt sich jederzeit mit einem Tipp abschalten.',
+      'privacy.i5':'Der Code ist öffentlich. Du kannst deinen eigenen Server betreiben — für deine Straße, dein Viertel, deine Stadt.',
+      'open.title':'App öffnen','open.lead':'Läuft in jedem Browser, lässt sich als App auf dem Telefon installieren und funktioniert auch ohne Server, lokal.','open.cta':'LIBER öffnen','open.file':'Es ist eine einzige HTML-Datei: du kannst sie speichern und offline öffnen.',
+      'server.title':'Eigenen Server betreiben','server.lead':'Node.js 24, null Abhängigkeiten, eine Datei. Die Daten bleiben bei dir.','server.step1':'Klonen und starten:','server.docker':'Oder mit Docker:','server.env':'Nützliche Umgebungsvariablen:',
+      'env.port':'HTTP-Port (Standard 8787)','env.data':'Datenverzeichnis (Standard data/)','env.tau':'Zeitkonstante des Abklingens, in Sekunden (Standard 300)','env.demo':'simulierte Daten rund um Piața Universității, zum Testen',
+      'footer.by':'Gemacht von Alexio','footer.license':'Apache-2.0-Lizenz','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'Teil der chiuta.ro-App-Familie — ohne Grenzen, trade-free.'
+    },
+    hu: {
+      'skip':'Ugrás a tartalomra','lang.label':'Nyelv',
+      'meta.desc':'LIBER — a szabad parkolóhelyek valós idejű térképe Bukarestben. Nyílt forráskódú, fiók nélkül, a közösség építi.',
+      'nav.problem':'A probléma','nav.solution':'A megoldás','nav.how':'Hogyan működik','nav.privacy':'Adatvédelem','nav.open':'Az alkalmazás','nav.server':'Saját szerver',
+      'hero.kicker':'Bukarest · nyílt forráskód · közösség','hero.title':'LIBER — hol van most egy szabad hely',
+      'hero.sub':'A bukaresti szabad parkolóhelyek élő térképe, amelyet azok építenek, akik parkolnak: egyérintéses jelentések, passzív érzékelés a telefonból, és egy modell, amely tudja, milyen gyorsan avul el egy információ.',
+      'hero.cta':'Alkalmazás megnyitása','hero.cta2':'A kód a GitHubon','hero.b1':'Fiók nélkül','hero.b2':'Nyomkövetés nélkül','hero.b3':'Apache-2.0','hero.b4':'Offline is működik','hero.live':'Élő',
+      'problem.title':'A probléma','problem.lead':'Bukarestben vannak jó parkolási alkalmazások. De mind arra válaszol, hogy „hogyan fizessek?”, nem arra, hogy „hol van most egy szabad hely?”.',
+      'problem.c1t':'Parking București','problem.c1d':'A Főpolgármesteri Hivatal hivatalos alkalmazása: fizetés kártyával vagy SMS-ben, jutalék nélkül, a parkolók listája és az útvonal hozzájuk. Az utcai helyek foglaltságát nem mutatja valós időben.',
+      'problem.c2t':'AmParcat','problem.c2d':'Az autósok által kedvelt magánalkalmazás: felismeri az utcát és az óradíjat. Továbbra is fizetési alkalmazás — jutalékkal — és továbbra sem mutat szabad helyeket.',
+      'problem.c3t':'A kerületek alkalmazásai','problem.c3d':'A 3., 4. és 6. kerület saját alkalmazással kezeli a parkolóit; az 1. kerületnek platformja van a lakossági helyekhez. Mindegyiknek saját szabályai vannak, egyiknek sincs élő elérhetősége.',
+      'problem.punch':'Hiányzik a mindegyik fölötti réteg: egy élő, közösségi térkép, amely megmondja, hová érdemes most menni.',
+      'solution.title':'A megoldás','solution.lead':'A LIBER-nek nincsenek érzékelői az aszfaltban. Van valami olcsóbb és sokkal elterjedtebb: azok telefonjai, akik parkolnak.',
+      'sol.p1t':'Közösség','sol.p1d':'Három gomb: „Most indulok”, „Szabad hely itt”, „Leparkoltam”. Minden érintés azt a térképcellát táplálja, ahol állsz — és azokat, akik körülötted keresnek.',
+      'sol.p2t':'Passzív érzékelés','sol.p2d':'Opcionálisan a telefon magától észreveszi: vezetés, majd megállás azt jelenti, hogy leparkoltál; elindulás álló helyzet után azt, hogy a helyed épp felszabadult. Te csak megerősíted.',
+      'sol.p3t':'Lecsengési modell','sol.p3d':'Egy „szabad” jelentés nem marad örökké igaz. A súlya exponenciálisan csökken, körülbelül 5 perces időállandóval, amíg el nem tűnik a térképről.',
+      'sol.p4t':'Előzmények','sol.p4d':'Minden cella megtanulja a hét 168 óráját. Ahol nincs élő adat, a térkép előrejelzést mutat: „kedden 18-kor itt általában nehéz”.',
+      'how.title':'Hogyan működik',
+      'how.s1t':'1. Jelentesz, vagy hagyod, hogy a telefon figyeljen','how.s1d':'Nyomj meg egy gombot, amikor elindulsz vagy szabad helyet látsz — vagy kapcsold be a passzív érzékelést, és a telefon megteszi helyetted.',
+      'how.s2t':'2. A jelentés egy ~40 × 55 m-es cellába kerül','how.s2d':'A pontos koordináták soha nem hagyják el a telefont: a szerver csak a cella azonosítóját, a jelentés típusát és egy névtelen azonosítót kap.',
+      'how.s3t':'3. Mindenki azonnal látja a frissített térképet','how.s3d':'A szerver minden megnyitott alkalmazásnak továbbítja az eseményt. A cella pontszáma újraszámolódik, az előzmények frissülnek.',
+      'dg.phone':'Telefon','dg.phone2':'jelentés vagy érzékelés','dg.cell':'Cella','dg.cell2':'~40 × 55 m','dg.server':'Szerver','dg.server2':'pontszám + előzmények','dg.all':'Mindenki','dg.all2':'élő térkép',
+      'dg.caption':'Egy jelentés útja: a telefontól mindenki térképéig, kevesebb mint egy másodperc alatt.',
+      'legend.title':'A térkép színei','legend.green':'Valószínűleg szabad','legend.yellow':'Bizonytalan','legend.red':'Valószínűleg foglalt','legend.grey':'Csak előzmények',
+      'privacy.title':'Adatvédelem','privacy.lead':'Egy parkolótérképnek nem kell tudnia, ki vagy.',
+      'privacy.i1':'Nincs fiók, nincs e-mail, nincs telefonszám.','privacy.i2':'A szerver cellákat tárol, nem koordinátákat. Személyes útvonalak nem léteznek.',
+      'privacy.i3':'Az eszközazonosító hashelve van, és csak a hírnévhez és a spamszűréshez szolgál.','privacy.i4':'A passzív érzékelés alapértelmezés szerint ki van kapcsolva, és bármikor egy érintéssel kikapcsolható.',
+      'privacy.i5':'A kód nyilvános. Futtathatod a saját szerveredet — az utcádnak, a környékednek, a városodnak.',
+      'open.title':'Alkalmazás megnyitása','open.lead':'Bármilyen böngészőben fut, alkalmazásként telepíthető a telefonra, és szerver nélkül, helyben is működik.','open.cta':'LIBER megnyitása','open.file':'Egyetlen HTML-fájl: elmentheted és offline is megnyithatod.',
+      'server.title':'Futtasd a saját szervered','server.lead':'Node.js 24, nulla függőség, egyetlen fájl. Az adatok nálad maradnak.','server.step1':'Klónozd és indítsd el:','server.docker':'Vagy Dockerrel:','server.env':'Hasznos környezeti változók:',
+      'env.port':'HTTP-port (alapértelmezés: 8787)','env.data':'adatkönyvtár (alapértelmezés: data/)','env.tau':'a lecsengés időállandója másodpercben (alapértelmezés: 300)','env.demo':'szimulált adatok a Piața Universității körül, teszteléshez',
+      'footer.by':'Készítette: Alexio','footer.license':'Apache-2.0 licenc','footer.github':'GitHub: chiuta/LIBER','footer.coffee':'Buy Me a Coffee','footer.tag':'A chiuta.ro alkalmazáscsalád része — határok nélkül, trade-free.'
+    }
+  };
+  const LANGS = Object.keys(I18N);
+  const KEY = 'liber.site.lang';
+
+  function t(lang, k) { return (I18N[lang] && I18N[lang][k]) || I18N.ro[k] || k; }
+
+  function setLang(lang, remember) {
+    if (!I18N[lang]) lang = 'ro';
+    document.documentElement.lang = lang;
+    document.title = t(lang, 'hero.title');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = t(lang, el.getAttribute('data-i18n'));
+      const attr = el.getAttribute('data-i18n-attr');
+      if (attr) el.setAttribute(attr, v); else el.textContent = v;
+    });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)));
+    fitDiagramLabels();
+    if (remember) {
+      try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
+      try { const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch (e) { /* ignore */ }
+    }
+  }
+
+  // Shrink diagram labels that would overflow their box in the current language.
+  function fitDiagramLabels() {
+    document.querySelectorAll('.diagram text').forEach(el => {
+      const box = el.parentNode.querySelector('rect.node');
+      if (!box || typeof el.getComputedTextLength !== 'function') return;
+      el.style.fontSize = '';
+      const maxW = Number(box.getAttribute('width')) - Number(el.getAttribute('x')) - 8;
+      let len = 0;
+      try { len = el.getComputedTextLength(); } catch (e) { return; }
+      if (len > maxW && len > 0) {
+        const base = parseFloat(getComputedStyle(el).fontSize) || 12;
+        el.style.fontSize = (base * maxW / len).toFixed(2) + 'px';
+      }
+    });
+  }
+
+  function initialLang() {
+    try { const q = new URL(location.href).searchParams.get('lang'); if (q && I18N[q]) return q; } catch (e) {}
+    try { const s = localStorage.getItem(KEY); if (s && I18N[s]) return s; } catch (e) {}
+    const prefs = navigator.languages || [navigator.language || 'ro'];
+    for (const p of prefs) { const c = String(p).slice(0, 2).toLowerCase(); if (I18N[c]) return c; }
+    return 'ro';
+  }
+
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.getAttribute('data-lang'), true)));
+  setLang(initialLang(), false);
+
+  // Decorative "live cells" grid in the hero (deterministic pattern, no data).
+  (function cells() {
+    const svg = document.getElementById('cells');
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const cols = 12, rows = 7, s = 22, g = 4, pad = 6;
+    const pattern = 'fffuntnnfunfftnnnfuftnnffnutfnnfnfutnfnffntnuffnnnftfunnfnfuntfnfnntufnfnnfutfnnuf';
+    let i = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const rect = document.createElementNS(NS, 'rect');
+        const kind = pattern[(i * 7) % pattern.length];
+        rect.setAttribute('x', pad + c * (s + g));
+        rect.setAttribute('y', pad + r * (s + g));
+        rect.setAttribute('width', s);
+        rect.setAttribute('height', s);
+        rect.setAttribute('class', 'c ' + kind + ((kind === 'f' && (i % 5 === 0)) ? ' p' : ''));
+        if (kind === 'f' && i % 5 === 0) rect.style.animationDelay = ((i % 9) * 0.33) + 's';
+        svg.appendChild(rect);
+        i++;
+      }
+    }
+    // a slow "report" walk: every 2.5 s one grey cell turns green, one green turns grey
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const all = Array.from(svg.querySelectorAll('rect'));
+    setInterval(() => {
+      const greys = all.filter(e => e.classList.contains('n'));
+      const greens = all.filter(e => e.classList.contains('f') && !e.classList.contains('p'));
+      if (greys.length) { const e = greys[Math.floor(Math.random() * greys.length)]; e.classList.remove('n'); e.classList.add('f'); }
+      if (greens.length > 8) { const e = greens[Math.floor(Math.random() * greens.length)]; e.classList.remove('f'); e.classList.add('n'); }
+    }, 2500);
+  })();
+})();
+</script>
+</body>
+</html>

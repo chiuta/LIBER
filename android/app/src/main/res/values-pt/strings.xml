@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Deteção passiva de estacionamento</string>
+    <string name="channel_events">Perguntas de estacionamento</string>
+
+    <string name="notif_title">LIBER · deteção passiva</string>
+    <string name="notif_text_idle">À espera que arranques…</string>
+    <string name="notif_text_driving">Em andamento · atento ao momento em que estacionas</string>
+    <string name="notif_text_candidate">Parado · estacionaste?</string>
+    <string name="notif_text_parked">Estacionado · o lugar será anunciado livre quando saíres</string>
+    <string name="notif_text_gps_off">GPS desligado · ativa a localização para a deteção</string>
+
+    <string name="notif_parked_question">Estacionaste aqui?</string>
+    <string name="notif_parked_detail">«Ocupado» será reportado automaticamente em 30 s.</string>
+    <string name="notif_signal_lost_question">Sinal GPS perdido – estacionaste?</string>
+    <string name="notif_signal_lost_detail">Nada é reportado se não responderes «Sim».</string>
+    <string name="action_yes">Sim</string>
+    <string name="action_no">Não</string>
+    <string name="action_stop">Parar</string>
+
+    <string name="perm_location_rationale">O LIBER usa a tua localização apenas para saber em que célula de cerca de 50 m estás. Nenhum percurso é guardado; o servidor recebe apenas o id da célula.</string>
+    <string name="perm_detection_rationale">A deteção passiva precisa da localização precisa enquanto funciona e de uma notificação para perguntar se estacionaste. Nenhum percurso é guardado; o servidor recebe apenas o id da célula.</string>
+
+    <string name="toast_detection_started">Deteção passiva iniciada.</string>
+    <string name="toast_detection_stopped">Deteção passiva parada.</string>
+    <string name="toast_location_required">A deteção precisa da localização precisa.</string>
+    <string name="toast_no_app">Nenhuma aplicação consegue abrir esta ligação.</string>
+    <string name="share_title">Partilhar</string>
+
+    <string name="widget_description">Lugares provavelmente livres a 500 m</string>
+    <string name="widget_free_near">lugares provavelmente livres a 500 m</string>
+    <string name="widget_no_position">Abre a aplicação para obter uma posição</string>
+    <string name="widget_error">Servidor indisponível</string>
+</resources>

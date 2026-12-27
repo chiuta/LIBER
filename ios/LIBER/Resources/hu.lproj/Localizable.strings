@@ -1,0 +1,7 @@
+/* LIBER — hu — notification texts */
+"notif.parked.title" = "Itt parkoltál le?";
+"notif.parked.body" = "A LIBER észrevette, hogy megálltál. Erősítsd meg, hogy segíts azoknak, akik helyet keresnek.";
+"notif.action.yes" = "Igen, leparkoltam";
+"notif.action.no" = "Nem";
+"notif.left.title" = "A helyed most szabad";
+"notif.left.body" = "Jeleztük a térképen, hogy elindultál. Köszönjük!";

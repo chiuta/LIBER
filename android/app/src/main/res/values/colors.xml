@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF1565C0</color>
+    <color name="liber_blue">#FF1565C0</color>
+    <color name="liber_green">#FF2ECC71</color>
+    <color name="liber_background">#FFFFFFFF</color>
+    <color name="widget_background">#E60D3B7A</color>
+    <color name="widget_stroke">#40FFFFFF</color>
+    <color name="widget_text">#FFFFFFFF</color>
+    <color name="widget_text_dim">#B3FFFFFF</color>
+</resources>

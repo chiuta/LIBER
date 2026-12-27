@@ -1,0 +1,7 @@
+/* LIBER — fr — notification texts */
+"notif.parked.title" = "Vous venez de vous garer ici ?";
+"notif.parked.body" = "LIBER a remarqué que vous vous êtes arrêté. Confirmez pour aider ceux qui cherchent une place.";
+"notif.action.yes" = "Oui, je suis garé";
+"notif.action.no" = "Non";
+"notif.left.title" = "Votre place est libre";
+"notif.left.body" = "Nous avons signalé votre départ sur la carte. Merci !";

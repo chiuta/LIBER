@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fără AppCompat/Material: temă de platformă, fără bară de acțiuni; conținutul e aplicația web. -->
+    <style name="Theme.Liber" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/liber_background</item>
+        <item name="android:statusBarColor">@color/liber_blue</item>
+        <item name="android:navigationBarColor">@color/liber_blue</item>
+    </style>
+</resources>

@@ -1,0 +1,60 @@
+# LIBER — iOS shell (SwiftUI + WKWebView) generated with XcodeGen
+#   brew install xcodegen && xcodegen generate && open LIBER.xcodeproj
+name: LIBER
+options:
+  bundleIdPrefix: ro.chiuta
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  defaultConfig: Release
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # unsigned by default — CI builds without a team; set your team locally if you want to run on a device
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"   # the copy-web.sh script reads ../public
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  LIBER:
+    type: application
+    platform: iOS
+    sources:
+      - path: LIBER
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ro.chiuta.liber
+        PRODUCT_NAME: LIBER
+        INFOPLIST_FILE: LIBER/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+    postBuildScripts:
+      - name: Copy LIBER web app (../public) into the bundle
+        script: /bin/sh "${SRCROOT}/Scripts/copy-web.sh"
+        inputFiles:
+          - "$(SRCROOT)/../public/liber.html"
+        outputFiles:
+          - "$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/www/liber.html"
+        basedOnDependencyAnalysis: false
+
+schemes:
+  LIBER:
+    build:
+      targets:
+        LIBER: all
+    run:
+      config: Debug
+    archive:
+      config: Release

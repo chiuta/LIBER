@@ -1,0 +1,50 @@
+{
+  "name": "liber",
+  "version": "1.0.0",
+  "description": "LIBER — aplicație comunitară care arată în timp real unde e probabil un loc de parcare liber. Server Node.js fără dependențe + PWA single-file.",
+  "main": "server/server.js",
+  "bin": {
+    "liber": "server/server.js"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test 'test/**/*.test.js'",
+    "demo": "LIBER_DEMO=1 node server/server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "parking",
+    "parcare",
+    "bucuresti",
+    "bucharest",
+    "realtime",
+    "sse",
+    "pwa",
+    "crowdsourcing",
+    "trade-free",
+    "offline-first"
+  ],
+  "author": "Alexio <alexio@trom.tf>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chiuta/LIBER.git"
+  },
+  "homepage": "https://liber.chiuta.ro",
+  "bugs": {
+    "url": "https://github.com/chiuta/LIBER/issues"
+  },
+  "files": [
+    "server/",
+    "public/",
+    "deploy/",
+    "docs/",
+    "README*.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "private": false
+}

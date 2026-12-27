@@ -1,0 +1,7 @@
+/* LIBER — en — notification texts */
+"notif.parked.title" = "Did you just park here?";
+"notif.parked.body" = "LIBER noticed you stopped. Confirm to help people looking for a spot.";
+"notif.action.yes" = "Yes, I parked";
+"notif.action.no" = "No";
+"notif.left.title" = "Your spot is free now";
+"notif.left.body" = "We told the map you left. Thank you!";

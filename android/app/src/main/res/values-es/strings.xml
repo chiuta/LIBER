@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Detección pasiva de aparcamiento</string>
+    <string name="channel_events">Preguntas de aparcamiento</string>
+
+    <string name="notif_title">LIBER · detección pasiva</string>
+    <string name="notif_text_idle">Esperando a que arranques…</string>
+    <string name="notif_text_driving">En marcha · atento al momento en que aparques</string>
+    <string name="notif_text_candidate">Detenido · ¿has aparcado?</string>
+    <string name="notif_text_parked">Aparcado · la plaza se anunciará libre cuando te vayas</string>
+    <string name="notif_text_gps_off">GPS apagado · activa la ubicación para la detección</string>
+
+    <string name="notif_parked_question">¿Has aparcado aquí?</string>
+    <string name="notif_parked_detail">«Ocupada» se informará automáticamente en 30 s.</string>
+    <string name="notif_signal_lost_question">Señal GPS perdida – ¿has aparcado?</string>
+    <string name="notif_signal_lost_detail">No se informa nada si no respondes «Sí».</string>
+    <string name="action_yes">Sí</string>
+    <string name="action_no">No</string>
+    <string name="action_stop">Detener</string>
+
+    <string name="perm_location_rationale">LIBER usa tu ubicación solo para saber en qué celda de unos 50 m estás. No se guarda ninguna ruta; el servidor solo recibe el id de la celda.</string>
+    <string name="perm_detection_rationale">La detección pasiva necesita la ubicación precisa mientras funciona y una notificación para preguntarte si has aparcado. No se guarda ninguna ruta; el servidor solo recibe el id de la celda.</string>
+
+    <string name="toast_detection_started">Detección pasiva iniciada.</string>
+    <string name="toast_detection_stopped">Detección pasiva detenida.</string>
+    <string name="toast_location_required">La detección necesita la ubicación precisa.</string>
+    <string name="toast_no_app">Ninguna aplicación puede abrir este enlace.</string>
+    <string name="share_title">Compartir</string>
+
+    <string name="widget_description">Plazas probablemente libres a 500 m</string>
+    <string name="widget_free_near">plazas probablemente libres a 500 m</string>
+    <string name="widget_no_position">Abre la aplicación para obtener una posición</string>
+    <string name="widget_error">Servidor no disponible</string>
+</resources>

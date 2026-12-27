@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_detection">Passzív parkolásérzékelés</string>
+    <string name="channel_events">Parkolási kérdések</string>
+
+    <string name="notif_title">LIBER · passzív érzékelés</string>
+    <string name="notif_text_idle">Várom, hogy elindulj…</string>
+    <string name="notif_text_driving">Úton · figyelem a parkolás pillanatát</string>
+    <string name="notif_text_candidate">Megállt · leparkoltál?</string>
+    <string name="notif_text_parked">Leparkolva · induláskor a hely szabadként lesz jelentve</string>
+    <string name="notif_text_gps_off">A GPS ki van kapcsolva · kapcsold be a helymeghatározást az érzékeléshez</string>
+
+    <string name="notif_parked_question">Itt parkoltál le?</string>
+    <string name="notif_parked_detail">A „foglalt” állapot 30 mp múlva automatikusan jelentésre kerül.</string>
+    <string name="notif_signal_lost_question">Megszakadt a GPS-jel – leparkoltál?</string>
+    <string name="notif_signal_lost_detail">Ha nem válaszolsz „Igen”-nel, semmi sem kerül jelentésre.</string>
+    <string name="action_yes">Igen</string>
+    <string name="action_no">Nem</string>
+    <string name="action_stop">Leállítás</string>
+
+    <string name="perm_location_rationale">A LIBER a helyzetedet csak arra használja, hogy megállapítsa, melyik ~50 m-es cellában vagy. Útvonal nem kerül tárolásra; a szerver csak a cella azonosítóját kapja meg.</string>
+    <string name="perm_detection_rationale">A passzív érzékeléshez futás közben pontos helymeghatározás és egy értesítés szükséges, amely megkérdezi, leparkoltál-e. Útvonal nem kerül tárolásra; a szerver csak a cella azonosítóját kapja meg.</string>
+
+    <string name="toast_detection_started">A passzív érzékelés elindult.</string>
+    <string name="toast_detection_stopped">A passzív érzékelés leállt.</string>
+    <string name="toast_location_required">Az érzékeléshez pontos helymeghatározás szükséges.</string>
+    <string name="toast_no_app">Nincs alkalmazás, amely megnyitná ezt a hivatkozást.</string>
+    <string name="share_title">Megosztás</string>
+
+    <string name="widget_description">Valószínűleg szabad parkolóhelyek 500 m-en belül</string>
+    <string name="widget_free_near">valószínűleg szabad helyek 500 m-en belül</string>
+    <string name="widget_no_position">Nyisd meg az alkalmazást a pozícióhoz</string>
+    <string name="widget_error">A szerver nem érhető el</string>
+</resources>
