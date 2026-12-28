@@ -8,7 +8,7 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
 - O celulă se colorează abia de la două rapoarte din rețea; unul singur apare „neconfirmat”.
 - Cel mult 3 rapoarte de același tip pe celulă în 5 minute.
-- Dovada de lucru urcă de la 12 la 16 biți (rapoartele versiunilor vechi nu mai sunt acceptate).
+- Dovada de lucru urcă de la 12 la 14 biți (16 dura prea mult: circa 1,7 s și pe un calculator) (rapoartele versiunilor vechi nu mai sunt acceptate).
 - README (8 limbi) și pagina de prezentare: hartă liberă a parcărilor; timpul real este un experiment.
 
 ## Intimitate: relee doar cu acord (2026-12-28)

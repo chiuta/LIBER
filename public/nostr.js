@@ -4,7 +4,7 @@
 (() => {
 'use strict';
 const RELAYS = ['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net'];
-const KIND = 4817, TAG = 'liber-parcare', POW = 16, TTL = 6 * 3600;
+const KIND = 4817, TAG = 'liber-parcare', POW = 14, TTL = 6 * 3600;
 const TYPES = ['free', 'leaving', 'taken', 'confirm', 'deny', 'soon', 'coming'];
 
 const P = 2n ** 256n - 2n ** 32n - 977n;
