@@ -13,11 +13,11 @@ test('Schnorr: vectorul oficial BIP-340 nr. 1', async () => {
   assert.ok(await N.schnorrVerify(sig, msg, pubkey));
 });
 
-test('eveniment: semnat, citit, respins dacă e modificat sau în afara Bucureștiului', async () => {
+test('eveniment: semnat, citit, respins dacă e modificat sau cu celulă imposibilă', async () => {
   const ev = await N.makeEvent({ c: '88872_52205', k: 'free' });
   assert.equal((await N.readEvent(ev)).cell, '88872_52205');
   assert.equal(await N.readEvent({ ...ev, content: '{"c":"88872_52206","k":"free"}' }), null);
-  assert.equal(await N.readEvent(await N.makeEvent({ c: '1_1', k: 'free' })), null);
+  assert.equal(await N.readEvent(await N.makeEvent({ c: '200000_1', k: 'free' })), null);
 });
 
 test('memoria colectivă: publică doar celulele cu destule rapoarte din zile diferite', async () => {

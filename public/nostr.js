@@ -77,8 +77,8 @@ async function readEvent(ev, now = Math.floor(Date.now() / 1000)) {
     if (leadingZeros(ev.id) < POW || await eventId(ev) !== ev.id) return null;
     const d = JSON.parse(ev.content);
     if (!TYPES.includes(d.k) || !/^-?\d{1,6}_-?\d{1,6}$/.test(d.c)) return null;
-    const [a, b] = d.c.split('_').map(Number);           // SEE și Elveția (27°–81° N, 32° V – 35° E)
-    if (a < 54000 || a > 162000 || b < -64000 || b > 70000) return null;
+    const [a, b] = d.c.split('_').map(Number);           // oriunde pe glob (celule de 0,0005°)
+    if (Math.abs(a) > 180000 || Math.abs(b) > 360000) return null;
     if (!await schnorrVerify(ev.sig, unhex(ev.id), ev.pubkey)) return null;
     const ref = (ev.tags.find(t => t[0] === 'e') || [])[1];
     return { id: ev.id, t: ev.created_at * 1000, cell: d.c, type: d.k, auto: !!d.a, eta: Math.max(0, Math.min(15, Number(d.m) || 0)), ref };

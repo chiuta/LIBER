@@ -1191,7 +1191,7 @@ async function openCities() {
   if (!localities) try { const r = await fetch(dataBase() + 'osm/localitati.json'); if (r.ok) { localities = (await r.json()).p; listCities(); } } catch {}
 }
 let localities = null;
-// SEE și Elveția: GeoNames (CC BY 4.0), adus doar la prima căutare.
+// Toată lumea: GeoNames (CC BY 4.0), adus doar la prima căutare.
 let euCities = null, euCityKeys = null, euCitiesAsked = false;
 async function loadEuCities() {
   if (euCitiesAsked) return;

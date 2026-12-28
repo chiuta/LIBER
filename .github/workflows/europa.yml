@@ -1,53 +1,40 @@
-name: Parcări SEE și Elveția
+name: Parcări din toată lumea
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 2 * * 1' # săptămânal
+    - cron: '17 2 3 * *' # lunar: descărcăm toată planeta, cu grijă față de Geofabrik
 
 permissions:
   contents: read
 
 jobs:
-  tara:
+  plan:
     runs-on: ubuntu-26.04
+    outputs:
+      loturi: ${{ steps.p.outputs.loturi }}
+      total: ${{ steps.p.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: p
+        run: |
+          set -euo pipefail
+          node tools/regiuni.mjs 20 > plan.json
+          echo "total=$(jq .total plan.json)" >> "$GITHUB_OUTPUT"
+          echo "loturi=$(jq -c '[.loturi | to_entries[] | {n: .key, regiuni: (.value | map(.id + " " + .url) | join(";"))}]' plan.json)" >> "$GITHUB_OUTPUT"
+
+  lot:
+    needs: plan
+    runs-on: ubuntu-26.04
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 2 # cu grijă față de serverul Geofabrik
       matrix:
-        tara:
-          - europe/liechtenstein
-          - europe/luxembourg
-          - europe/iceland
-          - europe/malta
-          - europe/cyprus
-          - europe/estonia
-          - europe/latvia
-          - europe/lithuania
-          - europe/slovenia
-          - europe/croatia
-          - europe/bulgaria
-          - europe/greece
-          - europe/hungary
-          - europe/slovakia
-          - europe/czech-republic
-          - europe/austria
-          - europe/switzerland
-          - europe/belgium
-          - europe/netherlands
-          - europe/denmark
-          - europe/norway
-          - europe/sweden
-          - europe/finland
-          - europe/ireland-and-northern-ireland
-          - europe/portugal
-          - europe/azores
-          - africa/canary-islands
-          - europe/spain
-          - europe/italy
-          - europe/poland
-          - europe/france
-          - europe/germany
+        include: ${{ fromJSON(needs.plan.outputs.loturi) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -55,24 +42,37 @@ jobs:
           node-version: 24
       - name: osmium
         run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
-      - name: Parcările din ${{ matrix.tara }}
+      - name: Parcările din lotul ${{ matrix.n }}
+        env:
+          REGIUNI: ${{ matrix.regiuni }}
         run: |
-          set -euo pipefail
-          nume=$(basename '${{ matrix.tara }}')
-          curl -fsSL --retry 6 --retry-all-errors --retry-delay 90 -A 'LIBER/1.0 (+https://liber.fediverse.ro)' -o tara.pbf "https://download.geofabrik.de/${{ matrix.tara }}-latest.osm.pbf"
-          osmium tags-filter tara.pbf nwr/amenity=parking -o p.pbf
+          set -uo pipefail
           mkdir out
-          osmium export p.pbf -f geojsonseq --add-unique-id=type_id --geometry-types=point,polygon | node tools/europa.mjs convert > "out/$nume.ndjson"
-          wc -l out/*
-          echo "NUME=$nume" >> "$GITHUB_ENV"
+          rele=0
+          while read -r id url; do
+            [[ "$url" == https://download.geofabrik.de/* ]] || { echo "::error::adresă neașteptată"; rele=1; continue; }
+            nume=$(printf '%s' "$id" | tr -c 'a-z0-9-' '_')
+            echo "== $id"
+            if curl -fsSL --retry 6 --retry-all-errors --retry-delay 90 -A 'LIBER/1.0 (+https://liber.fediverse.ro)' -o r.pbf "$url" \
+              && osmium tags-filter r.pbf nwr/amenity=parking -o p.pbf --overwrite \
+              && osmium export p.pbf -f geojsonseq --add-unique-id=type_id --geometry-types=point,polygon | node tools/europa.mjs convert > "out/$nume.ndjson"
+            then wc -l "out/$nume.ndjson"
+            else echo "::error::$id a eșuat"; rm -f "out/$nume.ndjson"; rele=1
+            fi
+            rm -f r.pbf p.pbf
+            sleep 20
+          done < <(printf '%s\n' "$REGIUNI" | tr ';' '\n')
+          exit $rele
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: tara-${{ env.NUME }}
+          name: lot-${{ matrix.n }}
           path: out/
+          overwrite: true
 
   placi:
-    needs: tara
-    if: ${{ !cancelled() }}
+    needs: [plan, lot]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-26.04
     permissions:
       contents: write
@@ -84,19 +84,24 @@ jobs:
           node-version: 24
       - uses: actions/download-artifact@v4
         with:
-          pattern: tara-*
+          pattern: lot-*
           path: in
           merge-multiple: true
       - name: Plăci și publicare
         env:
           GH_TOKEN: ${{ github.token }}
+          TOTAL: ${{ needs.plan.outputs.total }}
         run: |
           set -euo pipefail
-          # o țară lipsă ar șterge-o de pe hartă: publicăm doar setul complet
-          test "$(ls in/*.ndjson | wc -l)" -eq 32
-          node --max-old-space-size=6000 tools/europa.mjs tiles in eu
+          # o regiune lipsă ar șterge-o de pe hartă: publicăm doar setul complet
+          echo "regiuni: $(ls in/*.ndjson | wc -l) din $TOTAL"
+          test "$(ls in/*.ndjson | wc -l)" -eq "$TOTAL"
+          node --max-old-space-size=12000 tools/europa.mjs tiles in eu
+          du -sh eu
+          # GitHub Pages: cel mult 1 GB pentru tot situl
+          test "$(du -sm eu | cut -f1)" -lt 800
           tar czf europa.tar.gz eu
-          ls -lh europa.tar.gz; du -sh eu
-          gh release view date-europa >/dev/null 2>&1 || gh release create date-europa --title 'Date parcări SEE + CH' --notes '© OpenStreetMap contributors, ODbL' --latest=false
+          ls -lh europa.tar.gz
+          gh release view date-europa >/dev/null 2>&1 || gh release create date-europa --title 'Date parcări' --notes '© OpenStreetMap contributors, ODbL' --latest=false
           gh release upload date-europa europa.tar.gz --clobber
           gh workflow run ci.yml --ref main || true

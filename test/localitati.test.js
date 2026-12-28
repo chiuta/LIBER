@@ -9,7 +9,7 @@ const L = new Function('/*' + block + '\nreturn { plain, euKeys, euSearch, inRom
 
 const row = (name, alt, lat, lon, code, cc, pop) => ['1', name, name, alt, lat, lon, 'P', code, cc, '', '', '', '', '', pop].join('\t');
 
-test('localitati-eu: filtrare SEE+CH, populație, nume alternative', async () => {
+test('localitati-eu: toată lumea, populație, nume alternative', async () => {
   const { toLocalities } = await import('../tools/localitati-eu.mjs');
   const p = toLocalities([
     row('Zurich', 'ZRH,Zürich,Zurigo,Цюрих', 47.36667, 8.55, 'PPLA', 'CH', 400000),
@@ -21,10 +21,10 @@ test('localitati-eu: filtrare SEE+CH, populație, nume alternative', async () =>
     row('Abrud', '', 46.27, 23.06, 'PPL', 'RO', 5000),
     ''
   ]);
-  assert.deepEqual(p.map(c => c[0]), ['Vienna', 'Athens', 'Zurich', 'Small']);
-  assert.deepEqual(p[2], ['Zurich', 'CH', 47.367, 8.55, 'Zurigo']);   // „Zürich” = „Zurich” fără diacritice; codul și chirilica ies
-  assert.equal(p[1][4], 'Αθήνα');
-  assert.equal(p[3].length, 4);
+  assert.deepEqual(p.map(c => c[0]), ['London', 'Vienna', 'Athens', 'Zurich', 'Small']);
+  assert.deepEqual(p[3], ['Zurich', 'CH', 47.367, 8.55, 'Zurigo']);   // „Zürich” = „Zurich” fără diacritice; codul și chirilica ies
+  assert.equal(p[2][4], 'Αθήνα');
+  assert.equal(p[4].length, 4);
 });
 
 test('localitati-eu: arhiva zip se despachetează fără dependențe', async () => {
