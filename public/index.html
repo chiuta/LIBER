@@ -1018,7 +1018,13 @@ function addParking(c) {
 // Europa: zone cu plată (orașe) și locuri libere din surse publice. Fișierele sunt generate în CI.
 const ZONE_ZOOM = 11, LIVE_ZOOM = 10, LIVE_MAX_MIN = { finland: 60, fi: 60 };
 const EUTXT = { ro: { free: 'locuri libere', of: 'din', at: 'măsurat la', zone: 'Zonă de parcare', paid: 'cu plată', resident: 'rezidenți', mixed: 'mixtă', 'short-stay': 'durată scurtă', 'time-limited': 'timp limitat', managed: 'administrată', mod: 'date prelucrate' },
-  en: { free: 'free spaces', of: 'of', at: 'measured at', zone: 'Parking zone', paid: 'paid', resident: 'residents', mixed: 'mixed', 'short-stay': 'short stay', 'time-limited': 'time-limited', managed: 'managed', mod: 'data modified' } };
+  en: { free: 'free spaces', of: 'of', at: 'measured at', zone: 'Parking zone', paid: 'paid', resident: 'residents', mixed: 'mixed', 'short-stay': 'short stay', 'time-limited': 'time-limited', managed: 'managed', mod: 'data modified' },
+  fr: { 'free': 'places libres', 'of': 'sur', 'at': 'mesuré à', 'zone': 'Zone de stationnement', 'paid': 'payante', 'resident': 'résidents', 'mixed': 'mixte', 'short-stay': 'courte durée', 'time-limited': 'durée limitée', 'managed': 'gérée', 'mod': 'données modifiées' },
+  it: { 'free': 'posti liberi', 'of': 'su', 'at': 'misurato alle', 'zone': 'Zona di sosta', 'paid': 'a pagamento', 'resident': 'residenti', 'mixed': 'mista', 'short-stay': 'sosta breve', 'time-limited': 'a tempo limitato', 'managed': 'gestita', 'mod': 'dati modificati' },
+  es: { 'free': 'plazas libres', 'of': 'de', 'at': 'medido a las', 'zone': 'Zona de aparcamiento', 'paid': 'de pago', 'resident': 'residentes', 'mixed': 'mixta', 'short-stay': 'corta duración', 'time-limited': 'tiempo limitado', 'managed': 'gestionada', 'mod': 'datos modificados' },
+  pt: { 'free': 'lugares livres', 'of': 'de', 'at': 'medido às', 'zone': 'Zona de estacionamento', 'paid': 'paga', 'resident': 'residentes', 'mixed': 'mista', 'short-stay': 'curta duração', 'time-limited': 'tempo limitado', 'managed': 'gerida', 'mod': 'dados modificados' },
+  de: { 'free': 'freie Plätze', 'of': 'von', 'at': 'gemessen um', 'zone': 'Parkzone', 'paid': 'gebührenpflichtig', 'resident': 'Anwohner', 'mixed': 'gemischt', 'short-stay': 'Kurzparken', 'time-limited': 'zeitlich begrenzt', 'managed': 'bewirtschaftet', 'mod': 'Daten bearbeitet' },
+  hu: { 'free': 'szabad hely', 'of': '/', 'at': 'mérés ideje', 'zone': 'Parkolási zóna', 'paid': 'fizetős', 'resident': 'lakossági', 'mixed': 'vegyes', 'short-stay': 'rövid idejű', 'time-limited': 'időkorlátos', 'managed': 'kezelt', 'mod': 'módosított adatok' } };
 const ex = k => (EUTXT[lang] || EUTXT.en)[k] || k;
 let zoneIndex = null, zoneAsked = false, zoneGroup = null, liveData = null, liveAsked = 0, liveGroup = null;
 const zoneLoaded = new Set();

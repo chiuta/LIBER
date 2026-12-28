@@ -218,7 +218,7 @@ jobs:
 
       - name: Zone de parcare cu plată (SEE + CH)
         run: |
-          if [ -z "$(find .liber-state/zones/index.json -mmin -10000 2>/dev/null)" ]; then
+          if [ -z "$(find .liber-state/zones/index.json -mmin -1440 2>/dev/null)" ]; then
             node tools/zones-eu.mjs .liber-state/zones || echo "::warning::Fără date noi despre zone."
           fi
           if [ -f .liber-state/zones/index.json ]; then mkdir -p _pages/app/zones && cp .liber-state/zones/*.json _pages/app/zones/; fi
