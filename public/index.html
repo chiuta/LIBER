@@ -37,6 +37,7 @@ header#top{flex:none;display:flex;align-items:center;justify-content:space-betwe
 .legend{margin-left:auto;display:flex;gap:.55rem;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:.25rem}
 .legend i{width:.8rem;height:.8rem;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+#kinds{flex:none;margin:0;padding:.2rem .6rem;font-size:.72rem;color:var(--muted);background:var(--card);border-bottom:1px solid var(--line)}
 #upd{display:none;flex:none;align-items:center;justify-content:space-between;gap:.5rem;padding:.35rem .6rem;background:#fde68a;color:#78350f;font-size:.85rem}
 #upd.on{display:flex}
 #mapwrap{position:relative;flex:1;min-height:240px;background:#dfe6ee}
@@ -146,6 +147,7 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
     <span><i id="lgP"></i><b data-i="lgPred"></b></span>
   </span>
 </div>
+<div id="kinds" class="legend"></div>
 <div id="upd"><span data-i="updNew"></span><button class="btn sm" data-act="reload" data-i="reload"></button></div>
 
 <div id="mapwrap">
@@ -898,6 +900,7 @@ function renderStatus() {
   $('.act.soon').hidden = !netOn();
   dot.style.background = live ? '#2ecc71' : c; txt.textContent = t(live ? 'netLive' : k) + (settings.demo ? ' · ' + t('stDemo') : '');
   const col = colors(); $('#lgG').style.background = col.g; $('#lgY').style.background = col.y; $('#lgR').style.background = col.r; $('#lgP').style.background = col.p;
+  paintKinds();
   updateDetUI();
 }
 /* parcările cu plată ale PMB (linii albastre), din parcari.geojson dacă există */
@@ -913,6 +916,21 @@ function loadPaidParking() {
     }).addTo(map);
   }).catch(() => {});
 }
+const KIND = {
+ro: ['Tarif necunoscut', 'Cu plată', 'Gratuit', 'Plată la sector', 'Plată la Primăria Capitalei', 'Porțiuni cu plată (Sector 6)'],
+en: ['Fee unknown', 'Paid', 'Free of charge', 'Paid to the district', 'Paid to Bucharest City Hall', 'Partly paid (District 6)'],
+fr: ['Tarif inconnu', 'Payant', 'Gratuit', 'Payant (secteur)', 'Payant (mairie de Bucarest)', 'En partie payant (secteur 6)'],
+it: ['Tariffa sconosciuta', 'A pagamento', 'Gratis', 'Pagamento al settore', 'Pagamento al Comune di Bucarest', 'In parte a pagamento (settore 6)'],
+es: ['Tarifa desconocida', 'De pago', 'Gratis', 'Pago al sector', 'Pago al Ayuntamiento de Bucarest', 'En parte de pago (sector 6)'],
+pt: ['Tarifa desconhecida', 'Pago', 'Grátis', 'Pago ao setor', 'Pago à Câmara de Bucareste', 'Em parte pago (setor 6)'],
+de: ['Tarif unbekannt', 'Gebührenpflichtig', 'Kostenlos', 'Gebühr an den Sektor', 'Gebühr an die Stadt Bukarest', 'Teils gebührenpflichtig (Sektor 6)'],
+hu: ['Ismeretlen díj', 'Fizetős', 'Ingyenes', 'Kerületnek fizetendő', 'A bukaresti városházának fizetendő', 'Részben fizetős (6. kerület)'] };
+const KCOL = ['#64748b', '#ea580c', '#0d9488', '#9333ea', '#1d4ed8', '#c026d3'];
+const kindName = k => (KIND[settings.lang] || KIND.ro)[k] || (KIND[settings.lang] || KIND.ro)[0];
+function paintKinds() {
+  if (!$('#kinds')) return;
+  $('#kinds').innerHTML = [2, 3, 4, 5, 1, 0].map(k => `<span><i style="background:${KCOL[k]}"></i>${esc(kindName(k))}</span>`).join('');
+}
 /* parcări publice din OpenStreetMap, pe județe: se încarcă doar ce e pe ecran; date parțiale, neoficiale */
 const dataBase = () => /^https?:$/.test(location.protocol) && location.hostname !== 'app.liber.local' ? '' : 'https://liber.fediverse.ro/app/';
 let osmIndex = null; const osmLoaded = new Set();
@@ -925,9 +943,13 @@ async function loadOsmParking() {
       if (osmLoaded.has(code) || !v.intersects([[f.b[0], f.b[1]], [f.b[2], f.b[3]]])) continue;
       osmLoaded.add(code);
       fetch(dataBase() + 'osm/' + code + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(c => {
-        for (const [lat, lon, name, cap, paid] of c.p)
-          L.circleMarker([lat, lon], { radius: paid ? 7 : 5, color: paid ? '#1d4ed8' : '#64748b', weight: 2, dashArray: '3 3', fillColor: '#fff', fillOpacity: .8 }).addTo(map)
-            .bindPopup(() => node(`<div class="pp"><b>P ${esc(name)}</b>${cap ? `<br>${Number(cap)} 🅿` : ''}${paid ? `<br>${esc(t('paid'))}` : ''}<br><small>${esc(t('osmNote'))}</small>${routeRow(+lat, +lon)}</div>`));
+        const info = k => `<br><b style="color:${KCOL[k]}">${esc(kindName(k))}</b>`;
+        for (const [k, name, pts] of c.l || [])
+          L.polyline(pts, { color: KCOL[k], weight: 4, opacity: .75, dashArray: k === 5 ? '6 6' : null }).addTo(map)
+            .bindPopup(e => node(`<div class="pp"><b>${esc(name)}</b>${info(k)}<br><small>${esc(t('checkSigns'))}</small>${routeRow(...pts[0])}</div>`));
+        for (const [lat, lon, name, cap, k] of c.p)
+          L.circleMarker([lat, lon], { radius: k ? 7 : 5, color: '#fff', weight: 1.5, fillColor: KCOL[k] || KCOL[0], fillOpacity: .9 }).addTo(map)
+            .bindPopup(() => node(`<div class="pp"><b>P ${esc(name)}</b>${cap ? `<br>${Number(cap)} 🅿` : ''}${info(k)}<br><small>${esc(t('osmNote'))}</small>${routeRow(+lat, +lon)}</div>`));
       }).catch(() => osmLoaded.delete(code));
     }
   } catch (e) {}

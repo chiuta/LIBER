@@ -5,7 +5,7 @@
  * La schimbarea versiunii, cache-urile vechi sunt șterse. */
 'use strict';
 const VERSION = '1.0.0';
-const CACHE = 'liber-' + VERSION + '-9';
+const CACHE = 'liber-' + VERSION + '-10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './nostr.js', './icon-192.png', './apple-touch-icon.png', './orase.json', './osm/index.json', './osm/B.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
 

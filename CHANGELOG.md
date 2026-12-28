@@ -6,6 +6,8 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
 ## [Nepublicat]
 
+- Parcările din OpenStreetMap sunt colorate după tarif (gratuit, plată la sector, plată la Primăria Capitalei, cu plată, necunoscut); în București apar toate parcările publice, plus străzile cu plată anunțate de Sectorul 6.
+
 ### Adăugat
 - Traseu în aplicație spre locul ales (FOSSGIS / Valhalla, cu acord o singură dată): distanță, timp, pași în limba interfeței, recalculare, anunț la sosire; linkuri Google Maps, Waze, Apple Maps.
 - Buton de localizare cu urmărire a poziției și mesaje pentru localizare refuzată sau indisponibilă.

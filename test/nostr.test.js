@@ -40,3 +40,10 @@ test('localități: fiecare nod primește județul zonei sale', async () => {
   const { toPlaces } = await import('../tools/fetch-osm.mjs');
   assert.deepEqual(toPlaces([{ type: 'area', tags: { 'ISO3166-2': 'RO-PH' } }, { type: 'node', lat: 45.2, lon: 26, tags: { name: 'Sat' } }]), [['Sat', 'PH', 45.2, 26]]);
 });
+
+test('tarife: gratuit, sector, Capitală, necunoscut', async () => {
+  const { kindOf, toLines } = await import('../tools/fetch-osm.mjs');
+  assert.deepEqual([{}, { fee: 'yes' }, { fee: 'no' }, { fee: 'yes', operator: 'ADP Sector 4' }, { fee: 'yes', operator: 'Compania Municipală Parking București' }, { 'parking:both:fee': 'no' }].map(kindOf), [0, 1, 2, 3, 4, 2]);
+  const g = [{ lat: 1, lon: 2 }];
+  assert.deepEqual(toLines([{ id: 1, s6: true, tags: { highway: 'primary', name: 'X' }, geometry: g }, { id: 1, tags: { highway: 'primary' }, geometry: g }, { id: 2, tags: { highway: 'primary' }, geometry: g }]), [[5, 'X', [[1, 2]]]]);
+});
