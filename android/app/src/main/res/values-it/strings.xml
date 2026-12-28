@@ -18,7 +18,7 @@
     <string name="action_no">No</string>
     <string name="action_stop">Interrompi</string>
 
-    <string name="perm_location_rationale">LIBER usa la posizione solo per capire in quale cella di circa 50 m ti trovi. Nessun percorso viene salvato; il server riceve solo l\'id della cella.</string>
+    <string name="perm_location_rationale">LIBER usa la posizione solo per capire in quale cella di circa 50 m ti trovi. Nessun percorso viene salvato; il server riceve solo l\'id della cella. La posizione esatta lascia il telefono solo se chiedi un percorso e accetti (verso FOSSGIS).</string>
     <string name="perm_detection_rationale">Il rilevamento passivo richiede la posizione precisa mentre è attivo e una notifica per chiederti se hai parcheggiato. Nessun percorso viene salvato; il server riceve solo l\'id della cella.</string>
 
     <string name="toast_detection_started">Rilevamento passivo avviato.</string>

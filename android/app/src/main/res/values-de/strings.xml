@@ -18,7 +18,7 @@
     <string name="action_no">Nein</string>
     <string name="action_stop">Beenden</string>
 
-    <string name="perm_location_rationale">LIBER nutzt deinen Standort nur, um die etwa 50 m große Zelle zu bestimmen, in der du dich befindest. Es wird keine Route gespeichert; der Server erhält nur die Zellen-ID.</string>
+    <string name="perm_location_rationale">LIBER nutzt deinen Standort nur, um die etwa 50 m große Zelle zu bestimmen, in der du dich befindest. Es wird keine Route gespeichert; der Server erhält nur die Zellen-ID. Dein genauer Standort verlässt das Telefon nur, wenn du eine Route anforderst und zustimmst (an FOSSGIS).</string>
     <string name="perm_detection_rationale">Die passive Erkennung braucht den genauen Standort, solange sie läuft, und eine Benachrichtigung, um zu fragen, ob du geparkt hast. Es wird keine Route gespeichert; der Server erhält nur die Zellen-ID.</string>
 
     <string name="toast_detection_started">Passive Erkennung gestartet.</string>

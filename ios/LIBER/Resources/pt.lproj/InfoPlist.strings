@@ -1,5 +1,5 @@
 /* LIBER — pt — permission texts shown by iOS */
 "CFBundleDisplayName" = "LIBER";
-"NSLocationWhenInUseUsageDescription" = "O LIBER usa a tua localização para mostrar os lugares livres à tua volta e enviar os teus relatos para a célula certa do mapa. As coordenadas exatas nunca saem do telemóvel.";
+"NSLocationWhenInUseUsageDescription" = "O LIBER usa a tua localização para mostrar os lugares livres à tua volta e enviar os teus relatos para a célula certa do mapa. A posição exata só sai do telemóvel se pedires um trajeto e aceitares (para a FOSSGIS).";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Para a deteção passiva (opcional), o LIBER repara em segundo plano quando paras e quando arrancas, para anunciar automaticamente que um lugar ficou livre. Podes desligá-la a qualquer momento.";
 "NSLocationAlwaysUsageDescription" = "Para a deteção passiva (opcional), o LIBER repara em segundo plano quando paras e quando arrancas, para anunciar automaticamente que um lugar ficou livre. Podes desligá-la a qualquer momento.";

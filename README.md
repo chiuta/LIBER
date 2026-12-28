@@ -83,7 +83,13 @@ and by remembering what those reports looked like at the same hour last week.
   point, and contains no person.
 - Passive detection is **off by default** and runs entirely on the phone.
 - The "Where did I park?" position is stored only in the browser's local
-  storage and never sent anywhere.
+  storage. It is sent only if you ask for a route back to it (see below).
+- **In-app routes are opt-in.** After a one-time consent (changeable in
+  Settings), your current position and the destination are sent to the
+  [FOSSGIS](https://routing.openstreetmap.de/about.html) Valhalla server
+  (`valhalla1.openstreetmap.de`, max. 1 request/s, server-side logs apply;
+  map data © OpenStreetMap, [fix the map](https://www.openstreetmap.org/fixthemap)).
+  Responses are not cached. Without consent only external map links are offered.
 
 ## Quick start
 

@@ -7,6 +7,8 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 ## [Nepublicat]
 
 ### Adăugat
+- Traseu în aplicație spre locul ales (FOSSGIS / Valhalla, cu acord o singură dată): distanță, timp, pași în limba interfeței, recalculare, anunț la sosire; linkuri Google Maps, Waze, Apple Maps.
+- Buton de localizare cu urmărire a poziției și mesaje pentru localizare refuzată sau indisponibilă.
 - Rapoarte între șoferi fără server propriu, prin relee publice Nostr (cu acord la primul raport; cheie nouă la fiecare raport, dovadă de lucru, expirare 6 h).
 - Acoperire națională: parcările publice din OpenStreetMap pe județe, căutare după oraș cu informații orientative despre plată.
 - „Plec în 5 minute” și răspunsul „Vin”.

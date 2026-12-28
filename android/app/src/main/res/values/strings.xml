@@ -25,7 +25,7 @@
     <string name="action_stop">Stop</string>
 
     <!-- permissions -->
-    <string name="perm_location_rationale">LIBER uses your location only to find the ~50 m cell you are in. No route is stored and the server receives only the cell id.</string>
+    <string name="perm_location_rationale">LIBER uses your location only to find the ~50 m cell you are in. No route is stored and the server receives only the cell id. Your exact position leaves the phone only if you ask for a route and agree (it goes to FOSSGIS).</string>
     <string name="perm_detection_rationale">Passive detection needs precise location while it runs and a notification to ask whether you parked. No route is stored; the server receives only the cell id.</string>
 
     <!-- toasts -->

@@ -1,5 +1,5 @@
 /* LIBER — ro — permission texts shown by iOS */
 "CFBundleDisplayName" = "LIBER";
-"NSLocationWhenInUseUsageDescription" = "LIBER folosește poziția ta ca să arate locurile libere din jur și ca să trimită raportările în celula potrivită. Coordonatele exacte nu părăsesc telefonul.";
+"NSLocationWhenInUseUsageDescription" = "LIBER folosește poziția ta ca să arate locurile libere din jur și ca să trimită raportările în celula potrivită. Poziția exactă părăsește telefonul doar dacă ceri un traseu și accepți (către FOSSGIS).";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Pentru detecția pasivă (opțională), LIBER observă în fundal când te oprești și când pornești, ca să anunțe automat că un loc s-a eliberat. O poți opri oricând.";
 "NSLocationAlwaysUsageDescription" = "Pentru detecția pasivă (opțională), LIBER observă în fundal când te oprești și când pornești, ca să anunțe automat că un loc s-a eliberat. O poți opri oricând.";

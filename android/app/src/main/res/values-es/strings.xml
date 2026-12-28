@@ -18,7 +18,7 @@
     <string name="action_no">No</string>
     <string name="action_stop">Detener</string>
 
-    <string name="perm_location_rationale">LIBER usa tu ubicación solo para saber en qué celda de unos 50 m estás. No se guarda ninguna ruta; el servidor solo recibe el id de la celda.</string>
+    <string name="perm_location_rationale">LIBER usa tu ubicación solo para saber en qué celda de unos 50 m estás. No se guarda ninguna ruta; el servidor solo recibe el id de la celda. La posición exacta solo sale del teléfono si pides una ruta y aceptas (hacia FOSSGIS).</string>
     <string name="perm_detection_rationale">La detección pasiva necesita la ubicación precisa mientras funciona y una notificación para preguntarte si has aparcado. No se guarda ninguna ruta; el servidor solo recibe el id de la celda.</string>
 
     <string name="toast_detection_started">Detección pasiva iniciada.</string>

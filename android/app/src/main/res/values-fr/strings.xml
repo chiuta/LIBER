@@ -18,7 +18,7 @@
     <string name="action_no">Non</string>
     <string name="action_stop">Arrêter</string>
 
-    <string name="perm_location_rationale">LIBER utilise ta position uniquement pour connaître la cellule d\'environ 50 m où tu te trouves. Aucun trajet n\'est enregistré ; le serveur ne reçoit que l\'identifiant de la cellule.</string>
+    <string name="perm_location_rationale">LIBER utilise ta position uniquement pour connaître la cellule d\'environ 50 m où tu te trouves. Aucun trajet n\'est enregistré ; le serveur ne reçoit que l\'identifiant de la cellule. Votre position exacte ne quitte le téléphone que si vous demandez un itinéraire et acceptez (vers FOSSGIS).</string>
     <string name="perm_detection_rationale">La détection passive a besoin de la position précise pendant qu\'elle tourne et d\'une notification pour te demander si tu t\'es garé. Aucun trajet n\'est enregistré ; le serveur ne reçoit que l\'identifiant de la cellule.</string>
 
     <string name="toast_detection_started">Détection passive démarrée.</string>

@@ -1,5 +1,5 @@
 /* LIBER — de — permission texts shown by iOS */
 "CFBundleDisplayName" = "LIBER";
-"NSLocationWhenInUseUsageDescription" = "LIBER nutzt deinen Standort, um freie Plätze in deiner Nähe anzuzeigen und deine Meldungen der richtigen Kartenzelle zuzuordnen. Exakte Koordinaten verlassen das Telefon nie.";
+"NSLocationWhenInUseUsageDescription" = "LIBER nutzt deinen Standort, um freie Plätze in deiner Nähe anzuzeigen und deine Meldungen der richtigen Kartenzelle zuzuordnen. Dein genauer Standort verlässt das Telefon nur, wenn du eine Route anforderst und zustimmst (an FOSSGIS).";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Für die optionale passive Erkennung bemerkt LIBER im Hintergrund, wann du anhältst und wann du losfährst, um automatisch zu melden, dass ein Platz frei geworden ist. Du kannst sie jederzeit abschalten.";
 "NSLocationAlwaysUsageDescription" = "Für die optionale passive Erkennung bemerkt LIBER im Hintergrund, wann du anhältst und wann du losfährst, um automatisch zu melden, dass ein Platz frei geworden ist. Du kannst sie jederzeit abschalten.";

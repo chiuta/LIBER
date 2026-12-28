@@ -18,7 +18,7 @@
     <string name="action_no">Nu</string>
     <string name="action_stop">Oprește</string>
 
-    <string name="perm_location_rationale">LIBER folosește locația doar ca să afle în ce celulă de ~50 m te afli. Traseul nu se stochează, iar serverul primește doar id-ul celulei.</string>
+    <string name="perm_location_rationale">LIBER folosește locația doar ca să afle în ce celulă de ~50 m te afli. Traseul nu se stochează, iar serverul primește doar id-ul celulei. Poziția exactă părăsește telefonul doar dacă ceri un traseu și accepți (către FOSSGIS).</string>
     <string name="perm_detection_rationale">Detecția pasivă are nevoie de locația precisă cât timp rulează și de o notificare prin care te întreabă dacă ai parcat. Traseul nu se stochează; serverul primește doar id-ul celulei.</string>
 
     <string name="toast_detection_started">Detecția pasivă a pornit.</string>

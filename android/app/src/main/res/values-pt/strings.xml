@@ -18,7 +18,7 @@
     <string name="action_no">Não</string>
     <string name="action_stop">Parar</string>
 
-    <string name="perm_location_rationale">O LIBER usa a tua localização apenas para saber em que célula de cerca de 50 m estás. Nenhum percurso é guardado; o servidor recebe apenas o id da célula.</string>
+    <string name="perm_location_rationale">O LIBER usa a tua localização apenas para saber em que célula de cerca de 50 m estás. Nenhum percurso é guardado; o servidor recebe apenas o id da célula. A posição exata só sai do telemóvel se pedires um trajeto e aceitares (para a FOSSGIS).</string>
     <string name="perm_detection_rationale">A deteção passiva precisa da localização precisa enquanto funciona e de uma notificação para perguntar se estacionaste. Nenhum percurso é guardado; o servidor recebe apenas o id da célula.</string>
 
     <string name="toast_detection_started">Deteção passiva iniciada.</string>

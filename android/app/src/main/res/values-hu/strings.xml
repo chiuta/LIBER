@@ -18,7 +18,7 @@
     <string name="action_no">Nem</string>
     <string name="action_stop">Leállítás</string>
 
-    <string name="perm_location_rationale">A LIBER a helyzetedet csak arra használja, hogy megállapítsa, melyik ~50 m-es cellában vagy. Útvonal nem kerül tárolásra; a szerver csak a cella azonosítóját kapja meg.</string>
+    <string name="perm_location_rationale">A LIBER a helyzetedet csak arra használja, hogy megállapítsa, melyik ~50 m-es cellában vagy. Útvonal nem kerül tárolásra; a szerver csak a cella azonosítóját kapja meg. A pontos helyzeted csak akkor hagyja el a telefont, ha útvonalat kérsz és elfogadod (a FOSSGIS-hez).</string>
     <string name="perm_detection_rationale">A passzív érzékeléshez futás közben pontos helymeghatározás és egy értesítés szükséges, amely megkérdezi, leparkoltál-e. Útvonal nem kerül tárolásra; a szerver csak a cella azonosítóját kapja meg.</string>
 
     <string name="toast_detection_started">A passzív érzékelés elindult.</string>

@@ -47,6 +47,14 @@ header#top{flex:none;display:flex;align-items:center;justify-content:space-betwe
 #fallback li{padding:.4rem 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 #zoomhint{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);background:rgba(17,24,39,.88);color:#fff;padding:.3rem .7rem;border-radius:999px;font-size:.8rem;z-index:800;pointer-events:none;white-space:nowrap}
 [hidden]{display:none!important}
+.rb[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:#fff}
+#nav{flex:none;max-height:40vh;max-height:40dvh;overflow:auto;padding:.45rem .6rem;background:var(--card);color:var(--fg);border-top:2px solid var(--accent);font-size:.85rem}
+#nav .row{margin:.25rem 0}
+#nav a{color:var(--accent)}#nav a.btn{color:var(--fg);text-decoration:none}
+#navSum{font-size:1.05rem;font-weight:700;margin-right:auto}
+#navNext{font-weight:600}
+#navSteps{margin:.3rem 0;padding-left:1.4rem}#navSteps li{padding:.15rem 0}#navSteps li.on{font-weight:700}
+#nav small{color:var(--muted)}
 #rctl,#share{position:absolute;top:50%;transform:translateY(-50%);z-index:800;display:flex;flex-direction:column;gap:.35rem}
 #rctl{right:.5rem}#share{left:.5rem}
 .rb{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:1.25rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0}
@@ -165,6 +173,14 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
   </div>
 </div>
 
+<section id="nav" hidden aria-label="navigation">
+  <div class="row"><span id="navSum"></span><button class="btn sm" id="navRetry" data-act="routeRetry" data-i="rRetry" hidden></button><button class="btn sm danger" data-act="routeStop" data-i="rStop"></button></div>
+  <div id="navNext" aria-live="polite"></div>
+  <details id="navDet"><summary data-i="rSteps"></summary><ol id="navSteps"></ol></details>
+  <div class="row" id="navLinks"></div>
+  <small><span data-i="rBy"></span> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener" data-i="fixMap"></a></small>
+</section>
+
 <div id="actions">
   <button class="act leaving" data-act="report" data-type="leaving" data-i="leaving"></button>
   <button class="act free" data-act="report" data-type="free" data-i="free"></button>
@@ -203,6 +219,8 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
       <p class="hint" data-i="sDemoHint"></p>
       <label class="sw"><input type="checkbox" id="inNet"><span data-i="sNet"></span></label>
       <p class="hint" data-i="sNetHint"></p>
+      <label class="sw"><input type="checkbox" id="inRoute"><span data-i="sRoute"></span></label>
+      <p class="hint" data-i="sRouteHint"></p>
       <label for="lang2" data-i="sLang"></label>
       <select id="lang2" class="langsel">
         <option value="ro">Română</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option>
@@ -294,6 +312,11 @@ const NETTXT = {"ro": {"soon": "Plec în 5 minute", "sNet": "Trimite rapoartele 
 for (const l in NETTXT) Object.assign(I18N[l], NETTXT[l]);
 const CITYTXT = {"ro": {"cities": "Alege orașul", "paid": "Cu plată", "osmNote": "OpenStreetMap: date parțiale, neoficiale", "noPay": "Nu am găsit informații despre plata parcării.", "checkSigns": "Informație orientativă: verifică panourile.", "source": "Sursa"}, "en": {"cities": "Choose a city", "paid": "Paid", "osmNote": "OpenStreetMap: partial, unofficial data", "noPay": "No information found about parking payment.", "checkSigns": "For guidance only: check the signs. Text in Romanian.", "source": "Source"}, "fr": {"cities": "Choisir la ville", "paid": "Payant", "osmNote": "OpenStreetMap : données partielles, non officielles", "noPay": "Aucune information trouvée sur le paiement.", "checkSigns": "Indicatif : vérifiez les panneaux. Texte en roumain.", "source": "Source"}, "it": {"cities": "Scegli la città", "paid": "A pagamento", "osmNote": "OpenStreetMap: dati parziali, non ufficiali", "noPay": "Nessuna informazione sul pagamento.", "checkSigns": "Indicativo: controlla i cartelli. Testo in romeno.", "source": "Fonte"}, "es": {"cities": "Elige la ciudad", "paid": "De pago", "osmNote": "OpenStreetMap: datos parciales, no oficiales", "noPay": "No hay información sobre el pago.", "checkSigns": "Orientativo: comprueba las señales. Texto en rumano.", "source": "Fuente"}, "pt": {"cities": "Escolha a cidade", "paid": "Pago", "osmNote": "OpenStreetMap: dados parciais, não oficiais", "noPay": "Sem informação sobre o pagamento.", "checkSigns": "Indicativo: confirme nos painéis. Texto em romeno.", "source": "Fonte"}, "de": {"cities": "Stadt wählen", "paid": "Kostenpflichtig", "osmNote": "OpenStreetMap: unvollständige, inoffizielle Daten", "noPay": "Keine Angaben zur Bezahlung gefunden.", "checkSigns": "Ohne Gewähr: Schilder beachten. Text auf Rumänisch.", "source": "Quelle"}, "hu": {"cities": "Város választása", "paid": "Fizetős", "osmNote": "OpenStreetMap: részleges, nem hivatalos adatok", "noPay": "Nem találtunk információt a fizetésről.", "checkSigns": "Tájékoztató: nézd meg a táblákat. A szöveg román nyelvű.", "source": "Forrás"}};
 for (const l in CITYTXT) Object.assign(I18N[l], CITYTXT[l]);
+const ROUTETXT = {"ro": {"routeBtn": "Traseu", "routeQ": "Pentru a calcula traseul, poziția ta actuală și destinația se trimit la FOSSGIS e.V. (Germania, valhalla1.openstreetmap.de), care vede și adresa IP și poate păstra cererile în jurnalele serverului. Accepți?", "geoDenied": "Accesul la locație a fost refuzat. Permite-l din setările browserului sau ale telefonului, apoi apasă din nou butonul de localizare.", "geoUnavail": "Poziția nu poate fi determinată acum. Verifică GPS-ul.", "geoTimeout": "Localizarea durează mai mult decât de obicei…", "locating": "Se caută poziția ta…", "rCalc": "Se calculează traseul…", "rErr": "Traseul nu a putut fi calculat.", "rRetry": "Încearcă din nou", "rStop": "Oprește", "rSteps": "Pași", "rArrived": "Ai ajuns la destinație.", "rRecalc": "Ai ieșit de pe traseu — se recalculează…", "rNoConsent": "Traseul pe hartă este oprit (fără acord). Poți folosi o aplicație externă sau îl poți activa în Setări.", "sRoute": "Traseu în aplicație", "sRouteHint": "Trimite poziția și destinația la FOSSGIS (valhalla1.openstreetmap.de) pentru calcul.", "rBy": "Traseu: Valhalla / FOSSGIS, date © OpenStreetMap", "fixMap": "Corectează harta", "rPriv": "Dacă ceri un traseu și accepți, poziția ta și destinația se trimit la FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "traseul doar cu acordul tău", "rExt": "Deschide în:"}, "en": {"routeBtn": "Route", "routeQ": "To calculate the route, your current position and the destination are sent to FOSSGIS e.V. (Germany, valhalla1.openstreetmap.de), which also sees your IP address and may keep requests in its server logs. Do you agree?", "geoDenied": "Location access was denied. Allow it in your browser or phone settings, then tap the locate button again.", "geoUnavail": "Your position cannot be determined right now. Check GPS.", "geoTimeout": "Locating is taking longer than usual…", "locating": "Finding your position…", "rCalc": "Calculating the route…", "rErr": "The route could not be calculated.", "rRetry": "Try again", "rStop": "Stop", "rSteps": "Steps", "rArrived": "You have arrived at your destination.", "rRecalc": "You left the route — recalculating…", "rNoConsent": "The route on the map is off (no consent). Use an external app or turn it on in Settings.", "sRoute": "In-app route", "sRouteHint": "Sends your position and destination to FOSSGIS (valhalla1.openstreetmap.de) to calculate it.", "rBy": "Route: Valhalla / FOSSGIS, data © OpenStreetMap", "fixMap": "Fix the map", "rPriv": "If you ask for a route and agree, your position and destination are sent to FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "routes only with your consent", "rExt": "Open in:"}, "fr": {"routeBtn": "Itinéraire", "routeQ": "Pour calculer l’itinéraire, votre position actuelle et la destination sont envoyées à FOSSGIS e.V. (Allemagne, valhalla1.openstreetmap.de), qui voit aussi votre adresse IP et peut conserver les requêtes dans ses journaux. Acceptez-vous ?", "geoDenied": "L’accès à la position a été refusé. Autorisez-le dans les réglages du navigateur ou du téléphone, puis touchez à nouveau le bouton de localisation.", "geoUnavail": "Impossible de déterminer votre position pour le moment. Vérifiez le GPS.", "geoTimeout": "La localisation prend plus de temps que d’habitude…", "locating": "Recherche de votre position…", "rCalc": "Calcul de l’itinéraire…", "rErr": "Impossible de calculer l’itinéraire.", "rRetry": "Réessayer", "rStop": "Arrêter", "rSteps": "Étapes", "rArrived": "Vous êtes arrivé à destination.", "rRecalc": "Vous avez quitté l’itinéraire — recalcul…", "rNoConsent": "L’itinéraire sur la carte est désactivé (pas d’accord). Utilisez une application externe ou activez-le dans les réglages.", "sRoute": "Itinéraire dans l’application", "sRouteHint": "Envoie votre position et la destination à FOSSGIS (valhalla1.openstreetmap.de) pour le calcul.", "rBy": "Itinéraire : Valhalla / FOSSGIS, données © OpenStreetMap", "fixMap": "Corriger la carte", "rPriv": "Si vous demandez un itinéraire et acceptez, votre position et la destination sont envoyées à FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "itinéraires seulement avec votre accord", "rExt": "Ouvrir dans :"}, "it": {"routeBtn": "Percorso", "routeQ": "Per calcolare il percorso, la tua posizione attuale e la destinazione vengono inviate a FOSSGIS e.V. (Germania, valhalla1.openstreetmap.de), che vede anche il tuo indirizzo IP e può conservare le richieste nei registri del server. Accetti?", "geoDenied": "Accesso alla posizione negato. Consentilo nelle impostazioni del browser o del telefono, poi tocca di nuovo il pulsante di localizzazione.", "geoUnavail": "Ora non è possibile determinare la posizione. Controlla il GPS.", "geoTimeout": "La localizzazione richiede più tempo del solito…", "locating": "Ricerca della tua posizione…", "rCalc": "Calcolo del percorso…", "rErr": "Impossibile calcolare il percorso.", "rRetry": "Riprova", "rStop": "Ferma", "rSteps": "Passi", "rArrived": "Sei arrivato a destinazione.", "rRecalc": "Sei fuori percorso — ricalcolo…", "rNoConsent": "Il percorso sulla mappa è disattivato (nessun consenso). Usa un’app esterna o attivalo nelle Impostazioni.", "sRoute": "Percorso nell’app", "sRouteHint": "Invia posizione e destinazione a FOSSGIS (valhalla1.openstreetmap.de) per il calcolo.", "rBy": "Percorso: Valhalla / FOSSGIS, dati © OpenStreetMap", "fixMap": "Correggi la mappa", "rPriv": "Se chiedi un percorso e accetti, la tua posizione e la destinazione vengono inviate a FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "percorsi solo con il tuo consenso", "rExt": "Apri in:"}, "es": {"routeBtn": "Ruta", "routeQ": "Para calcular la ruta, tu posición actual y el destino se envían a FOSSGIS e.V. (Alemania, valhalla1.openstreetmap.de), que también ve tu dirección IP y puede guardar las peticiones en los registros del servidor. ¿Aceptas?", "geoDenied": "Se denegó el acceso a la ubicación. Permítelo en los ajustes del navegador o del teléfono y vuelve a tocar el botón de ubicación.", "geoUnavail": "No se puede determinar tu posición ahora. Revisa el GPS.", "geoTimeout": "La localización está tardando más de lo habitual…", "locating": "Buscando tu posición…", "rCalc": "Calculando la ruta…", "rErr": "No se pudo calcular la ruta.", "rRetry": "Reintentar", "rStop": "Detener", "rSteps": "Pasos", "rArrived": "Has llegado a tu destino.", "rRecalc": "Te has salido de la ruta: recalculando…", "rNoConsent": "La ruta en el mapa está desactivada (sin consentimiento). Usa una app externa o actívala en Ajustes.", "sRoute": "Ruta en la aplicación", "sRouteHint": "Envía tu posición y el destino a FOSSGIS (valhalla1.openstreetmap.de) para calcularla.", "rBy": "Ruta: Valhalla / FOSSGIS, datos © OpenStreetMap", "fixMap": "Corregir el mapa", "rPriv": "Si pides una ruta y aceptas, tu posición y el destino se envían a FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "rutas solo con tu consentimiento", "rExt": "Abrir en:"}, "pt": {"routeBtn": "Trajeto", "routeQ": "Para calcular o trajeto, a sua posição atual e o destino são enviados à FOSSGIS e.V. (Alemanha, valhalla1.openstreetmap.de), que também vê o seu endereço IP e pode guardar os pedidos nos registos do servidor. Aceita?", "geoDenied": "O acesso à localização foi recusado. Permita-o nas definições do navegador ou do telefone e toque de novo no botão de localização.", "geoUnavail": "Não é possível determinar a sua posição agora. Verifique o GPS.", "geoTimeout": "A localização está a demorar mais do que o normal…", "locating": "A procurar a sua posição…", "rCalc": "A calcular o trajeto…", "rErr": "Não foi possível calcular o trajeto.", "rRetry": "Tentar novamente", "rStop": "Parar", "rSteps": "Passos", "rArrived": "Chegou ao destino.", "rRecalc": "Saiu do trajeto — a recalcular…", "rNoConsent": "O trajeto no mapa está desligado (sem consentimento). Use uma aplicação externa ou ative-o nas Definições.", "sRoute": "Trajeto na aplicação", "sRouteHint": "Envia a sua posição e o destino à FOSSGIS (valhalla1.openstreetmap.de) para o cálculo.", "rBy": "Trajeto: Valhalla / FOSSGIS, dados © OpenStreetMap", "fixMap": "Corrigir o mapa", "rPriv": "Se pedir um trajeto e aceitar, a sua posição e o destino são enviados à FOSSGIS (valhalla1.openstreetmap.de).", "rFoot": "trajetos só com o seu consentimento", "rExt": "Abrir em:"}, "de": {"routeBtn": "Route", "routeQ": "Zur Routenberechnung werden deine aktuelle Position und das Ziel an FOSSGIS e.V. (Deutschland, valhalla1.openstreetmap.de) gesendet. Der Verein sieht auch deine IP-Adresse und kann Anfragen in Serverprotokollen speichern. Einverstanden?", "geoDenied": "Der Standortzugriff wurde verweigert. Erlaube ihn in den Browser- oder Telefoneinstellungen und tippe erneut auf die Standort-Schaltfläche.", "geoUnavail": "Deine Position kann gerade nicht bestimmt werden. Prüfe das GPS.", "geoTimeout": "Die Ortung dauert länger als üblich…", "locating": "Position wird gesucht…", "rCalc": "Route wird berechnet…", "rErr": "Die Route konnte nicht berechnet werden.", "rRetry": "Erneut versuchen", "rStop": "Beenden", "rSteps": "Schritte", "rArrived": "Du hast dein Ziel erreicht.", "rRecalc": "Du hast die Route verlassen – Neuberechnung…", "rNoConsent": "Die Route auf der Karte ist aus (keine Zustimmung). Nutze eine externe App oder aktiviere sie in den Einstellungen.", "sRoute": "Route in der App", "sRouteHint": "Sendet Position und Ziel zur Berechnung an FOSSGIS (valhalla1.openstreetmap.de).", "rBy": "Route: Valhalla / FOSSGIS, Daten © OpenStreetMap", "fixMap": "Karte verbessern", "rPriv": "Wenn du eine Route anforderst und zustimmst, werden Position und Ziel an FOSSGIS (valhalla1.openstreetmap.de) gesendet.", "rFoot": "Routen nur mit deiner Zustimmung", "rExt": "Öffnen in:"}, "hu": {"routeBtn": "Útvonal", "routeQ": "Az útvonal kiszámításához a jelenlegi helyzeted és a célpont a FOSSGIS e.V.-hez (Németország, valhalla1.openstreetmap.de) kerül, amely az IP-címedet is látja, és a kéréseket a szervernaplóban tárolhatja. Elfogadod?", "geoDenied": "A helyhozzáférés el lett utasítva. Engedélyezd a böngésző vagy a telefon beállításaiban, majd koppints újra a helymeghatározás gombra.", "geoUnavail": "A helyzeted most nem határozható meg. Ellenőrizd a GPS-t.", "geoTimeout": "A helymeghatározás a szokásosnál tovább tart…", "locating": "Helyzeted keresése…", "rCalc": "Útvonal számítása…", "rErr": "Az útvonalat nem sikerült kiszámítani.", "rRetry": "Újra", "rStop": "Leállítás", "rSteps": "Lépések", "rArrived": "Megérkeztél a célhoz.", "rRecalc": "Letértél az útvonalról — újratervezés…", "rNoConsent": "A térképes útvonal ki van kapcsolva (nincs hozzájárulás). Használj külső alkalmazást, vagy kapcsold be a Beállításokban.", "sRoute": "Útvonal az alkalmazásban", "sRouteHint": "A számításhoz elküldi a helyzeted és a célpontot a FOSSGIS-nek (valhalla1.openstreetmap.de).", "rBy": "Útvonal: Valhalla / FOSSGIS, adatok © OpenStreetMap", "fixMap": "Térkép javítása", "rPriv": "Ha útvonalat kérsz és elfogadod, a helyzeted és a célpont a FOSSGIS-hez (valhalla1.openstreetmap.de) kerül.", "rFoot": "útvonal csak a hozzájárulásoddal", "rExt": "Megnyitás:"}};
+for (const l in ROUTETXT) {
+  const r = ROUTETXT[l]; Object.assign(I18N[l], r);
+  I18N[l].hp6 += ' ' + r.rPriv; I18N[l].footer += ' · ' + r.rFoot;
+}
 let lang = 'ro';
 function t(k, vars) {
   let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? I18N.ro[k] ?? k;
@@ -316,7 +339,7 @@ function syncNative(toggle) {
     if (NAT_IOS) { NAT.setServer(url); if (toggle) NAT.setPassive(!!settings.auto); }
   } catch (e) {}
 }
-const settings = Object.assign({ server: null, auto: false, demo: false, lang: null, share: null }, lsGet('settings', {}));
+const settings = Object.assign({ server: null, auto: false, demo: false, lang: null, share: null, route: null }, lsGet('settings', {}));
 if (settings.server === null) settings.server = defaultServer();
 const saveSettings = () => lsSet('settings', settings);
 function newDevice() { try { return crypto.randomUUID(); } catch { const a = new Uint8Array(16); (crypto.getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256 | 0)); return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); } }
@@ -340,7 +363,66 @@ function howBucket(ts = Date.now()) {
   } catch {}
   const d = new Date(ts); return ((d.getDay() + 6) % 7) * 24 + d.getHours();
 }
+
+/* route-logic:start — funcții pure, testate în test/route.test.js */
 function haversine(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r; const h = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const ROUTE_URL = 'https://valhalla1.openstreetmap.de/route';   // FOSSGIS; max 1 cerere/s
+const ROUTE_GAP = 1100, REROUTE_GAP = 15000;                    // ms între cereri
+const ROUTE_LANG = { ro: 'ro-RO', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', de: 'de-DE', hu: 'hu-HU' };
+function routeWait(now, lastReq, reroute) { return Math.max(0, lastReq + (reroute ? REROUTE_GAP : ROUTE_GAP) - now); }
+function routeBody(from, to, mode, lang) {
+  return { locations: [{ lat: from.lat, lon: from.lon }, { lat: to.lat, lon: to.lon }], costing: mode === 'walk' ? 'pedestrian' : 'auto', language: ROUTE_LANG[lang] || 'en-US', units: 'kilometers' };
+}
+function decodePolyline(str, precision = 6) {
+  const f = 10 ** precision, out = []; let i = 0, lat = 0, lon = 0;
+  const next = () => { let r = 0, sh = 0, b; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < str.length); return r & 1 ? ~(r >> 1) : r >> 1; };
+  while (i < str.length) { lat += next(); lon += next(); out.push([lat / f, lon / f]); }
+  return out;
+}
+function parseRoute(j) {
+  const leg = j && j.trip && j.trip.legs && j.trip.legs[0];
+  if (!leg || typeof leg.shape !== 'string') return null;
+  const shape = decodePolyline(leg.shape); if (shape.length < 2) return null;
+  const cum = [0];
+  for (let i = 1; i < shape.length; i++) cum.push(cum[i - 1] + haversine(shape[i - 1][0], shape[i - 1][1], shape[i][0], shape[i][1]));
+  const steps = (leg.maneuvers || []).map(m => ({ text: String(m.instruction || ''), at: cum[Math.min(m.begin_shape_index | 0, cum.length - 1)], len: (+m.length || 0) * 1000, time: +m.time || 0 }));
+  return { shape, cum, steps, dist: cum[cum.length - 1], time: +(j.trip.summary && j.trip.summary.time) || 0 };
+}
+/* proiecția poziției pe traseu; caută mai întâi înainte de ultimul progres (trasee care se intersectează) */
+function projectOnRoute(r, lat, lon, from = 0) {
+  const ky = 111320, kx = ky * Math.cos(lat * Math.PI / 180);
+  const scan = min => {
+    let best = null;
+    for (let i = 1; i < r.shape.length; i++) {
+      if (r.cum[i] < min) continue;
+      const ax = (r.shape[i - 1][1] - lon) * kx, ay = (r.shape[i - 1][0] - lat) * ky;
+      const dx = (r.shape[i][1] - lon) * kx - ax, dy = (r.shape[i][0] - lat) * ky - ay;
+      const l2 = dx * dx + dy * dy, u = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
+      const off = Math.hypot(ax + u * dx, ay + u * dy);
+      if (!best || off < best.off) best = { off, along: r.cum[i - 1] + u * (r.cum[i] - r.cum[i - 1]) };
+    }
+    return best;
+  };
+  const near = scan(from - 100);
+  return near && near.off <= 40 ? near : scan(0);
+}
+function routeProgress(r, p, dest, prevAlong = 0) {
+  const acc = Number.isFinite(p.acc) ? p.acc : 0, pr = projectOnRoute(r, p.lat, p.lon, prevAlong);
+  const remM = Math.max(0, r.dist - pr.along), good = acc <= 100;
+  let cur = 0; while (cur + 1 < r.steps.length && r.steps[cur + 1].at <= pr.along + 5) cur++;
+  let remS = 0;
+  for (let i = cur; i < r.steps.length; i++) { const st = r.steps[i]; const left = i === cur && st.len > 0 ? Math.max(0, Math.min(1, (st.at + st.len - pr.along) / st.len)) : 1; remS += st.time * left; }
+  const next = Math.min(cur + 1, r.steps.length - 1);
+  const arrived = good && (haversine(p.lat, p.lon, dest.lat, dest.lon) <= 25 || (remM <= 25 && pr.off <= 30));
+  return { off: pr.off, along: pr.along, remM, remS, next, toNext: r.steps[next] ? Math.max(0, r.steps[next].at - pr.along) : 0, arrived, offRoute: good && !arrived && pr.off > Math.max(40, acc * 1.5) };
+}
+function navUrls(lat, lon, mode) {
+  const ll = `${(+lat).toFixed(6)},${(+lon).toFixed(6)}`, walk = mode === 'walk';
+  return [['Google Maps', `https://www.google.com/maps/dir/?api=1&destination=${ll}${walk ? '&travelmode=walking' : ''}`],
+    ['Waze', `https://waze.com/ul?ll=${ll}&navigate=yes`],
+    ['Apple Maps', `https://maps.apple.com/?daddr=${ll}&dirflg=${walk ? 'w' : 'd'}`]];
+}
+/* route-logic:end */
 
 /* ---------- modelul local (aceleași formule ca serverul) ---------- */
 class Model {
@@ -416,7 +498,7 @@ function drawSoon() {
     if (min <= 0) { soon.delete(id); continue; }
     const b = cellBounds(s.cell), size = [32, 32];
     L.marker([(b.s + b.n) / 2, (b.w + b.e) / 2], { icon: L.divIcon({ className: 'soonpin', iconSize: size, html: min + '′' }), title: t('soonTip', { n: min }) }).addTo(soonLayer)
-      .bindPopup(() => node(`<div class="pp"><b class="ttl">${esc(t('soonTip', { n: min }))}</b>${esc(t('soonNote'))}<div class="row"><button class="btn xs primary" data-act="coming" data-ref="${esc(id)}">${esc(t('comingBtn'))}</button></div></div>`));
+      .bindPopup(() => node(`<div class="pp"><b class="ttl">${esc(t('soonTip', { n: min }))}</b>${esc(t('soonNote'))}<div class="row"><button class="btn xs primary" data-act="coming" data-ref="${esc(id)}">${esc(t('comingBtn'))}</button></div>${routeRow(((b.s + b.n) / 2).toFixed(6), ((b.w + b.e) / 2).toFixed(6))}</div>`));
   }
 }
 setInterval(drawSoon, 30000);
@@ -532,28 +614,50 @@ function drawSpot() { if (!map || !mySpot) return; if (!spotMarker) spotMarker =
 function whereParked() {
   if (!mySpot) { toast(t('noPark')); return; }
   const { lat, lon } = mySpot, la = lat.toFixed(6), lo = lon.toFixed(6);
-  const links = `<div class="row"><a class="btn xs" href="geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(t('mySpot'))})">${esc(t('mapsApp'))}</a><a class="btn xs" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}&travelmode=walking">Google Maps</a><a class="btn xs" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=18/${la}/${lo}">OpenStreetMap</a></div>`;
+  const links = `<div class="row"><button class="btn xs primary" data-act="route" data-lat="${la}" data-lon="${lo}" data-mode="walk">${esc(t('routeBtn'))}</button></div><div class="row">${extLinks(la, lo, 'walk')}<a class="btn xs" href="geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(t('mySpot'))})">${esc(t('mapsApp'))}</a><a class="btn xs" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=18/${la}/${lo}">OpenStreetMap</a></div>`;
   const html = `<div class="pp"><b class="ttl">${esc(t('mySpot'))}</b>${esc(t('savedAt', { t: ago(mySpot.t) }))} · ${esc(t('ppCell'))} ${esc(mySpot.cell)}<br>${esc(t('openIn'))}${links}<div class="row"><button class="btn xs danger" data-act="forget">${esc(t('forget'))}</button></div></div>`;
+  setFollow(false);
   if (map) { map.setView([lat, lon], Math.max(map.getZoom(), 17)); drawSpot(); L.popup({ maxWidth: 300 }).setLatLng([lat, lon]).setContent(node(html)).openOn(map); }
   else toast(`${t('mySpot')}: ${la}, ${lo}`);
 }
 
 /* ---------- geolocalizare & detecție pasivă ---------- */
 let pos = null, posMarker = null, accCircle = null, firstFix = true, geoWatch = null;
+let follow = false, geoNoted = 0;
+function setFollow(on) { follow = on; const b = $('[data-act="locate"]'); if (b) b.setAttribute('aria-pressed', String(on)); }
 function startGeo() {
   if (geoWatch != null) return;
-  if (!navigator.geolocation) { toast(t('geoErr')); return; }
-  geoWatch = navigator.geolocation.watchPosition(onPos, err => { if (err && err.code === 1) { toast(t('geoErr')); navigator.geolocation.clearWatch(geoWatch); geoWatch = null; } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  if (!navigator.geolocation) { geoFail({ code: 2 }); return; }
+  geoNoted = 0;
+  geoWatch = navigator.geolocation.watchPosition(onPos, geoFail, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+}
+function geoFail(err) {
+  const code = err && err.code, key = code === 1 ? 'geoDenied' : code === 3 ? 'geoTimeout' : 'geoUnavail';
+  if (code === 1) {   // refuz: oprim urmărirea; un nou tap pe buton încearcă din nou
+    if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch);
+    geoWatch = null; pos = null; setFollow(false);
+    if (posMarker) { posMarker.remove(); accCircle.remove(); posMarker = accCircle = null; firstFix = true; }
+  }
+  if (route && !route.r && !route.off) navMessage(t(key), code === 1);
+  if (code === 1 || geoNoted !== code) { geoNoted = code; toast(t(key), code === 1 ? 8000 : 4000); }
+}
+function locate() {
+  if (follow && pos) { setFollow(false); return; }
+  startGeo(); if (geoWatch == null) return;
+  setFollow(true);
+  if (pos && map) map.setView([pos.lat, pos.lon], Math.max(map.getZoom(), 16)); else toast(t('locating'));
 }
 function onPos(p) {
   const { latitude: lat, longitude: lon, accuracy: acc } = p.coords; let v = p.coords.speed; const now = Date.now();
   if (v == null || !Number.isFinite(v)) { v = null; if (pos && acc <= 50 && pos.acc <= 50) { const dt = (now - pos.t) / 1000; if (dt > 0.5) v = haversine(pos.lat, pos.lon, lat, lon) / dt; } }
-  pos = { lat, lon, acc, t: now, v };
+  pos = { lat, lon, acc, t: now, v }; geoNoted = 0;
   if (map) {
     if (!posMarker) { posMarker = L.circleMarker([lat, lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#2563eb', fillOpacity: 1 }).addTo(map); accCircle = L.circle([lat, lon], { radius: acc, color: '#2563eb', weight: 1, fillOpacity: .08, interactive: false }).addTo(map); }
     else { posMarker.setLatLng([lat, lon]); accCircle.setLatLng([lat, lon]).setRadius(acc); }
     if (firstFix) { firstFix = false; map.setView([lat, lon], Math.max(map.getZoom(), 16)); }
+    else if (follow && !(map._popup && map._popup.isOpen())) map.panTo([lat, lon]);
   } else if (firstFix) { firstFix = false; renderAll(); }
+  onRoutePos();
   if (settings.auto && !NAT) detect(v, acc, lat, lon, now);   // în aplicații detectează serviciul nativ
 }
 const det = { state: 'idle', movingSince: null, stillSince: null, parkedCell: mySpot ? mySpot.cell : null, asking: null, cooldownUntil: 0 };
@@ -588,6 +692,107 @@ function askParked(lat, lon) {
   det.asking = { dismiss: () => done(false) };
 }
 function updateDetUI() { const el = $('#stdet'); if (!settings.auto) { el.textContent = ''; return; } const m = { idle: 'detIdle', driving: 'detDriving', stopped: 'detStopped', parked: 'detParked' }; el.textContent = `· ${t('stAuto')}: ${t(m[det.state] || 'detIdle')}`; }
+
+/* ---------- traseu ---------- */
+let route = null, lastRouteReq = 0;
+const extLinks = (lat, lon, mode) => navUrls(lat, lon, mode).map(([n, u]) => `<a class="btn xs" target="_blank" rel="noopener" href="${esc(u)}">${n}</a>`).join('');
+const routeRow = (lat, lon) => `<div class="row"><button class="btn xs primary" data-act="route" data-lat="${lat}" data-lon="${lon}">${esc(t('routeBtn'))}</button>${extLinks(lat, lon)}</div>`;
+const fmtDist = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString(lang, { maximumFractionDigits: 1 })} km`;
+const fmtDur = sec => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+function askRoute() {
+  if (settings.route !== null) return Promise.resolve(settings.route);
+  if (askRoute.p) return askRoute.p;
+  return askRoute.p = new Promise(done => {
+    const el = document.createElement('div'); el.className = 'toast ask';
+    el.innerHTML = `<div>${esc(t('routeQ'))}</div><div class="acts"><button class="btn sm primary" data-r="y">${esc(t('yes'))}</button><button class="btn sm" data-r="n">${esc(t('no'))}</button></div>`;
+    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; settings.route = b.dataset.r === 'y'; saveSettings(); el.remove(); askRoute.p = null; done(settings.route); });
+    $('#toasts').appendChild(el);
+  });
+}
+function showNav(open) { const el = $('#nav'); if (el.hidden === !open) return; el.hidden = !open; if (map) map.invalidateSize(); }
+function navMessage(msg, retry = false) { $('#navNext').textContent = msg; $('#navRetry').hidden = !retry; }
+function clearRoute() {
+  if (!route) return;
+  clearTimeout(route.timer); if (route.ac) route.ac.abort();
+  if (route.layer) route.layer.remove();
+  route = null;
+}
+function stopRoute() { clearRoute(); showNav(false); setFollow(false); }
+async function startRoute(lat, lon, mode) {
+  const dest = { lat, lon }; if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const ok = !!map && await askRoute();
+  clearRoute();
+  const me = route = { dest, mode: mode === 'walk' ? 'walk' : 'car', r: null, along: 0, offN: 0, seq: 0, layer: null, timer: null, ac: null, busy: false, arrived: false, lang, off: !ok };
+  $('#navSum').textContent = t('routeBtn'); $('#navSteps').innerHTML = ''; $('#navDet').open = false;
+  $('#navLinks').innerHTML = extLinks(lat, lon, me.mode);
+  showNav(true);
+  if (!ok) { navMessage(t('rNoConsent')); return; }
+  startGeo();
+  if (route !== me || geoWatch == null) { navMessage(t('geoDenied'), true); return; }
+  setFollow(true);
+  if (pos) requestRoute(false); else navMessage(t('locating'));
+}
+/* o singură cerere în așteptare; respectă limita serviciului. POST + no-store: nimic în cache. */
+function requestRoute(reroute) {
+  const me = route; if (!me || me.off || me.busy || !pos) return;
+  me.busy = true; $('#navRetry').hidden = true;
+  navMessage(t(reroute ? 'rRecalc' : 'rCalc'));
+  me.timer = setTimeout(async () => {
+    if (route !== me) return;
+    if (!pos) { me.busy = false; return; }
+    lastRouteReq = Date.now(); me.lang = lang; me.ac = new AbortController();
+    const kill = setTimeout(() => me.ac.abort(), 12000);
+    try {
+      const res = await fetch(ROUTE_URL, { method: 'POST', cache: 'no-store', signal: me.ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(routeBody(pos, me.dest, me.mode, lang)) });
+      const r = res.ok ? parseRoute(await res.json()) : null;
+      if (!r) throw new Error('route');
+      if (route !== me) return;
+      me.busy = false; me.r = r; me.along = 0; me.offN = 0;
+      drawRoute(!reroute);
+      $('#navSteps').innerHTML = r.steps.map(x => `<li>${esc(x.text)}${x.len ? ` <small>${esc(fmtDist(x.len))}</small>` : ''}</li>`).join('');
+      updateNav();
+      if (me.lang !== lang) requestRoute(false);
+    } catch {
+      if (route !== me) return;
+      me.busy = false; navMessage(t('rErr'), true);
+    } finally { clearTimeout(kill); }
+  }, routeWait(Date.now(), lastRouteReq, reroute));
+}
+function drawRoute(first) {
+  if (route.layer) route.layer.remove();
+  const line = L.polyline(route.r.shape, { color: '#1d4ed8', weight: 6, opacity: .85, interactive: false });
+  route.layer = L.layerGroup([line, L.circleMarker([route.dest.lat, route.dest.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#dc2626', fillOpacity: 1, interactive: false })]).addTo(map);
+  if (first && pos && haversine(pos.lat, pos.lon, route.r.shape[0][0], route.r.shape[0][1]) > 200) { setFollow(false); map.fitBounds(line.getBounds(), { padding: [30, 30] }); }
+}
+function updateNav() {
+  if (!route || !route.r || !pos) return null;
+  const p = routeProgress(route.r, pos, route.dest, route.along);
+  if (!p.offRoute) route.along = p.along;
+  if (p.arrived) {
+    route.arrived = true; setFollow(false);
+    $('#navSum').textContent = t('rArrived'); navMessage(''); toast(t('rArrived'), 8000);
+    if (navigator.vibrate) navigator.vibrate(200);
+    return p;
+  }
+  $('#navSum').textContent = `${fmtDist(p.remM)} · ${fmtDur(p.remS)}`;
+  const st = route.r.steps[p.next];
+  if (!route.busy) navMessage(st ? `${fmtDist(p.toNext)} — ${st.text}` : '');
+  [...$('#navSteps').children].forEach((li, i) => li.classList.toggle('on', i === p.next));
+  return p;
+}
+function onRoutePos() {
+  if (!route || route.off || route.arrived) return;
+  if (!route.r) { if ($('#navRetry').hidden) requestRoute(false); return; }
+  const p = updateNav(); if (!p || p.arrived) return;
+  route.offN = p.offRoute ? route.offN + 1 : 0;
+  if (route.offN >= 2) requestRoute(true);
+}
+function routeLang() {   // schimbarea limbii: textele pașilor vin de la serviciu
+  if (!route) return;
+  if (route.off) navMessage(t('rNoConsent'));
+  else if (route.arrived) $('#navSum').textContent = t('rArrived');
+  else if (route.lang !== lang) requestRoute(false);
+}
 
 /* ---------- demo ---------- */
 let demoTimer = null;
@@ -663,13 +868,14 @@ function renderCell(id, flash) {
 }
 function openCellPopup(id, latlng) {
   const s = mergedSummaries(null).get(id); if (!s) return;
-  const html = `<div class="pp"><b class="ttl">${esc(t('ppCell'))} ${esc(id)}</b>${cellInfo(s, id)}<div class="row"><button class="btn xs primary" data-act="report" data-type="confirm" data-cell="${esc(id)}">✓ ${esc(t('confirm'))}</button><button class="btn xs danger" data-act="report" data-type="deny" data-cell="${esc(id)}">✗ ${esc(t('deny'))}</button></div></div>`;
+  const c = cellBounds(id);
+  const html = `<div class="pp"><b class="ttl">${esc(t('ppCell'))} ${esc(id)}</b>${cellInfo(s, id)}<div class="row"><button class="btn xs primary" data-act="report" data-type="confirm" data-cell="${esc(id)}">✓ ${esc(t('confirm'))}</button><button class="btn xs danger" data-act="report" data-type="deny" data-cell="${esc(id)}">✗ ${esc(t('deny'))}</button></div></div>${routeRow(((c.s + c.n) / 2).toFixed(6), ((c.w + c.e) / 2).toFixed(6))}</div>`;
   L.popup({ maxWidth: 300 }).setLatLng(latlng).setContent(node(html)).openOn(map);
 }
 function openHerePopup(latlng) {
   const la = latlng.lat.toFixed(6), lo = latlng.lng.toFixed(6);
   const b = (type, cls, txt) => `<button class="btn xs ${cls}" data-act="report" data-type="${type}" data-lat="${la}" data-lon="${lo}">${esc(txt)}</button>`;
-  const html = `<div class="pp"><b class="ttl">${esc(t('ppHere'))}</b>${esc(t('ppCell'))} ${esc(cellId(+la, +lo))}<div class="row">${b('free', 'primary', t('free'))}${b('leaving', '', t('leaving'))}${b('taken', 'danger', t('occupied'))}</div></div>`;
+  const html = `<div class="pp"><b class="ttl">${esc(t('ppHere'))}</b>${esc(t('ppCell'))} ${esc(cellId(+la, +lo))}<div class="row">${b('free', 'primary', t('free'))}${b('leaving', '', t('leaving'))}${b('taken', 'danger', t('occupied'))}</div>${routeRow(la, lo)}</div>`;
   L.popup({ maxWidth: 300 }).setLatLng(latlng).setContent(node(html)).openOn(map);
 }
 function node(html) { const d = document.createElement('div'); d.innerHTML = html; d.addEventListener('click', onAct); return d; }
@@ -698,13 +904,12 @@ function renderStatus() {
 function loadPaidParking() {
   fetch('parcari.geojson').then(r => r.ok ? r.json() : null).then(g => {
     if (!g) return;
-    const nav = (ll) => `<br><a href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat},${ll.lng}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`;
     const blue = { color: '#1d4ed8', weight: 4, fillColor: '#2563eb', fillOpacity: .85 };
     L.geoJSON(g, {
       style: () => blue,
       pointToLayer: (f, ll) => L.circleMarker(ll, { ...blue, color: '#fff', weight: 2, radius: 8 }),
       onEachFeature: (f, l) => l.bindPopup(() => { const p = f.properties || {}, ll = l.getLatLng ? l.getLatLng() : l.getBounds().getCenter();
-        return `<b>P ${esc(p.name || '')}</b>${p.locuri ? `<br>${Number(p.locuri) || ''} 🅿` : ''}${nav(ll)}`; })
+        return node(`<div class="pp"><b>P ${esc(p.name || '')}</b>${p.locuri ? `<br>${Number(p.locuri) || ''} 🅿` : ''}${routeRow(ll.lat.toFixed(6), ll.lng.toFixed(6))}</div>`); })
     }).addTo(map);
   }).catch(() => {});
 }
@@ -722,7 +927,7 @@ async function loadOsmParking() {
       fetch(dataBase() + 'osm/' + code + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(c => {
         for (const [lat, lon, name, cap, paid] of c.p)
           L.circleMarker([lat, lon], { radius: paid ? 7 : 5, color: paid ? '#1d4ed8' : '#64748b', weight: 2, dashArray: '3 3', fillColor: '#fff', fillOpacity: .8 }).addTo(map)
-            .bindPopup(() => `<b>P ${esc(name)}</b>${cap ? `<br>${Number(cap)} 🅿` : ''}${paid ? `<br>${esc(t('paid'))}` : ''}<br><small>${esc(t('osmNote'))}</small><br><a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`);
+            .bindPopup(() => node(`<div class="pp"><b>P ${esc(name)}</b>${cap ? `<br>${Number(cap)} 🅿` : ''}${paid ? `<br>${esc(t('paid'))}` : ''}<br><small>${esc(t('osmNote'))}</small>${routeRow(+lat, +lon)}</div>`));
       }).catch(() => osmLoaded.delete(code));
     }
   } catch (e) {}
@@ -759,12 +964,14 @@ function listCities() {
 }
 function goPlace(i) {
   const c = localities && localities[i]; if (!c) return; closePanels();
+  setFollow(false);
   if (map) map.setView([c[2], c[3]], 15);
 }
 function goCity(i) {
   const c = cities && cities[i]; if (!c) return; closePanels();
   const [name, , lat, lon, pay, url] = c;
   if (!map) { toast(name + (pay ? ': ' + pay : ''), 12000); return; }
+  setFollow(false);
   map.setView([lat, lon], 15);
   const info = name === 'București' ? '' : `${esc(pay || t('noPay'))}<br><small>${esc(t('checkSigns'))}</small>${url && /^https?:/.test(url) ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t('source'))}</a>` : ''}`;
   if (info) L.popup({ maxWidth: 300 }).setLatLng([lat, lon]).setContent(`<div class="pp"><b class="ttl">${esc(name)}</b>${info}</div>`).openOn(map);
@@ -779,6 +986,7 @@ function initMap() {
   loadOsmParking();
   map.on('moveend zoomend', () => { renderAll(); scheduleFetch(); loadOsmParking(); });
   map.on('click', e => openHerePopup(e.latlng));
+  map.on('dragstart', () => setFollow(false));
   drawSpot(); drawSoon();
 }
 
@@ -788,7 +996,7 @@ function toast(msg, ms = 3500) { const el = document.createElement('div'); el.cl
 /* ---------- panouri ---------- */
 function openPanel(name) {
   closePanels();
-  if (name === 'settings') { $('#inServer').value = settings.server || ''; $('#inAuto').checked = !!settings.auto; $('#inDemo').checked = !!settings.demo; $('#inNet').checked = settings.share === true; $('#lang2').value = lang; $('#devId').textContent = device.slice(0, 8) + '…'; $('#srvResult').textContent = ''; $('#installBtn').hidden = !installEvt; }
+  if (name === 'settings') { $('#inServer').value = settings.server || ''; $('#inAuto').checked = !!settings.auto; $('#inDemo').checked = !!settings.demo; $('#inNet').checked = settings.share === true; $('#inRoute').checked = settings.route === true; $('#lang2').value = lang; $('#devId').textContent = device.slice(0, 8) + '…'; $('#srvResult').textContent = ''; $('#installBtn').hidden = !installEvt; }
   if (name === 'a11y') { $('#aSize').value = a11y.size; $('#aSizeV').textContent = a11y.size + ' %'; $('#aHc').checked = a11y.hc; $('#aRm').checked = a11y.rm; }
   const p = $('#p-' + name); if (p) { p.classList.add('open'); const b = p.querySelector('.body'); if (b) { b.scrollTop = 0; b.onscroll = checkScroll; } }
 }
@@ -804,7 +1012,7 @@ function setLang(l) {
   $$('[data-ia]').forEach(el => { const v = t(el.dataset.ia); el.setAttribute('aria-label', v); el.title = v; });
   $('#footerText').textContent = t('footer', { v: APP_VERSION });
   if (spotMarker) spotMarker.remove(), spotMarker = null, drawSpot();
-  buildShare(); renderAll();
+  buildShare(); renderAll(); routeLang();
 }
 
 /* ---------- share, update, instalare, BMC ---------- */
@@ -887,8 +1095,11 @@ function onAct(e) {
     case 'soon': announceSoon(); break;
     case 'coming': answerSoon(d.ref); if (map) map.closePopup(); break;
     case 'forget': clearMySpot(); if (map) map.closePopup(); break;
-    case 'locate': startGeo(); if (pos && map) map.setView([pos.lat, pos.lon], Math.max(map.getZoom(), 16)); else if (!pos) toast(t('noPos')); break;
-    case 'fit': if (map) map.setView(BUC, 15); break;
+    case 'locate': locate(); break;
+    case 'route': if (map) map.closePopup(); startRoute(+d.lat, +d.lon, d.mode); break;
+    case 'routeStop': stopRoute(); break;
+    case 'routeRetry': if (route) { if (route.off) break; startGeo(); setFollow(true); if (pos) requestRoute(false); else navMessage(t('locating')); } break;
+    case 'fit': setFollow(false); if (map) map.setView(BUC, 15); break;
     case 'zoomin': map && map.zoomIn(); break;
     case 'zoomout': map && map.zoomOut(); break;
     case 'totop': window.scrollTo({ top: 0, behavior: a11y.rm ? 'auto' : 'smooth' }); { const p = $('.panel.open .body'); if (p) p.scrollTo({ top: 0, behavior: a11y.rm ? 'auto' : 'smooth' }); } break;
@@ -902,7 +1113,7 @@ function onAct(e) {
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; $('#installBtn').hidden = true; } break;
     case 'saveSettings': {
       const newServer = $('#inServer').value.trim(), wasAuto = settings.auto;
-      settings.server = newServer; settings.auto = $('#inAuto').checked; settings.demo = $('#inDemo').checked; if ($('#inNet').checked) settings.share = true; else if (settings.share !== null) settings.share = false; saveSettings(); syncNative(settings.auto !== wasAuto);
+      settings.server = newServer; settings.auto = $('#inAuto').checked; settings.demo = $('#inDemo').checked; if ($('#inNet').checked) settings.share = true; else if (settings.share !== null) settings.share = false; if ($('#inRoute').checked) settings.route = true; else if (settings.route !== null) settings.route = false; if (settings.route === false && route) stopRoute(); saveSettings(); syncNative(settings.auto !== wasAuto);
       closePanels(); setLang($('#lang2').value);
       if (settings.auto && !wasAuto) startGeo();
       setDemo(settings.demo); probeServer().then(() => { if (!srv.ok) startNet(); }); break;

@@ -1,5 +1,5 @@
 /* LIBER — en — permission texts shown by iOS */
 "CFBundleDisplayName" = "LIBER";
-"NSLocationWhenInUseUsageDescription" = "LIBER uses your location to show free spots around you and to send your reports to the right map cell. Exact coordinates never leave your phone.";
+"NSLocationWhenInUseUsageDescription" = "LIBER uses your location to show free spots around you and to send your reports to the right map cell. Your exact position leaves the phone only if you ask for a route and agree (it goes to FOSSGIS).";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "For optional passive detection, LIBER notices in the background when you stop and when you drive off, so it can automatically announce that a spot has opened. You can turn it off at any time.";
 "NSLocationAlwaysUsageDescription" = "For optional passive detection, LIBER notices in the background when you stop and when you drive off, so it can automatically announce that a spot has opened. You can turn it off at any time.";
