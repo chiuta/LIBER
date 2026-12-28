@@ -5,11 +5,12 @@
  * La schimbarea versiunii, cache-urile vechi sunt șterse. */
 'use strict';
 const VERSION = '1.0.0';
-const CACHE = 'liber-' + VERSION + '-2';
-const CORE = ['./index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'liber-' + VERSION + '-3';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './apple-touch-icon.png', './osm-parcari.json',
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

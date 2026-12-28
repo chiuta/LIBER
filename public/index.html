@@ -11,7 +11,9 @@
 <title>LIBER — unde e un loc liber acum?</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LIBER">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" onerror="window.__noLeaflet=1"></script>
 <style>
@@ -97,6 +99,7 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
 .leaflet-tooltip{font-size:.78rem;line-height:1.3}
 .myspot svg{width:34px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .hc .act,.hc .btn,.hc .ib,.hc .rb{outline:2px solid #fff;outline-offset:-2px}
+#pwaBar{flex:none;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;background:var(--brand);color:#fff;font-size:.85rem}#pwaBar span{flex:1}#pwaBar .btn{flex:none}
 .hc .leaflet-tile{filter:grayscale(.35) contrast(1.3)}
 .hc .toast{border:2px solid #fff}
 .hc .sheet{border:2px solid #fff}
@@ -685,7 +688,31 @@ function initSW() {
   }).catch(() => {});
 }
 let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstall(); });
+window.addEventListener('appinstalled', () => { const b = $('#pwaBar'); if (b) b.remove(); });
+/* bara de instalare: buton unde browserul permite, instrucțiuni pe iPhone/iPad */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const PWA_TXT = {
+  ro:['Instalează LIBER pe telefon','Pe iPhone: apasă Partajare, apoi „Adaugă pe ecranul principal”.'],
+  en:['Install LIBER on your phone','On iPhone: tap Share, then “Add to Home Screen”.'],
+  fr:['Installez LIBER sur votre téléphone','Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».'],
+  it:['Installa LIBER sul telefono','Su iPhone: tocca Condividi, poi «Aggiungi alla schermata Home».'],
+  es:['Instala LIBER en el teléfono','En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».'],
+  pt:['Instale o LIBER no telefone','No iPhone: toque em Partilhar e depois «Adicionar ao ecrã principal».'],
+  de:['LIBER auf dem Telefon installieren','Auf dem iPhone: „Teilen“, dann „Zum Home-Bildschirm“ antippen.'],
+  hu:['Telepítsd a LIBER-t a telefonodra','iPhone-on: koppints a Megosztás, majd a „Főképernyőhöz adás” elemre.'] };
+function showInstall() {
+  if ($('#pwaBar') || isStandalone() || NAT || location.hostname === 'app.liber.local' || lsGet('pwaNo', false) || !(installEvt || isIOS)) return;
+  const [title, ios] = PWA_TXT[lang] || PWA_TXT.en;
+  const bar = document.createElement('div'); bar.id = 'pwaBar';
+  const txt = document.createElement('span'); txt.textContent = installEvt ? title : title + '. ' + ios; bar.append(txt);
+  if (installEvt) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = t('install'); b.onclick = () => { installEvt.prompt(); installEvt = null; bar.remove(); }; bar.append(b); }
+  const x = document.createElement('button'); x.className = 'btn'; x.textContent = '✕'; x.setAttribute('aria-label', t('close')); x.onclick = () => { lsSet('pwaNo', true); bar.remove(); }; bar.append(x);
+  $('header#top').after(bar);
+  if (typeof map !== 'undefined' && map) map.invalidateSize();
+}
+setTimeout(showInstall, 1500);
 function initBmc() {
   const today = new Date().toISOString().slice(0, 10);
   if (lsGet('bmc', '') === today) return;
