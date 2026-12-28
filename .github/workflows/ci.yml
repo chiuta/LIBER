@@ -7,6 +7,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *' # zilnic: date noi din OpenStreetMap
 
 permissions:
   contents: read
@@ -150,7 +152,7 @@ jobs:
 
   pages:
     name: Publicare public/ pe GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     needs: [test, smoke]
     permissions:
@@ -182,6 +184,17 @@ jobs:
           sed -i "s/Alexandru-Ionuț Chiuță (Alexio)/Alexio/g" _pages/LICENSE _pages/NOTICE
           touch _pages/.nojekyll
           ls -la _pages
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Parcări din OpenStreetMap
+        run: |
+          # dacă Overpass nu răspunde, păstrăm fișierul publicat anterior
+          node tools/fetch-osm.mjs _pages/app/osm-parcari.json \
+            || curl -fsS -o _pages/app/osm-parcari.json https://liber.fediverse.ro/app/osm-parcari.json \
+            || echo "::warning::Fără date OpenStreetMap la această publicare."
 
       - uses: actions/configure-pages@v5
 

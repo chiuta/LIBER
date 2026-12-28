@@ -610,18 +610,13 @@ function loadPaidParking() {
     }).addTo(map);
   }).catch(() => {});
 }
-/* parcări cu plată din OpenStreetMap: date parțiale, neoficiale; păstrate 7 zile */
+/* parcări cu plată din OpenStreetMap: date parțiale, neoficiale */
 async function loadOsmParking() {
   const note = { ro:'OpenStreetMap: date parțiale, neoficiale', en:'OpenStreetMap: partial, unofficial data', fr:'OpenStreetMap : données partielles, non officielles', it:'OpenStreetMap: dati parziali, non ufficiali', es:'OpenStreetMap: datos parciales, no oficiales', pt:'OpenStreetMap: dados parciais, não oficiais', de:'OpenStreetMap: unvollständige, inoffizielle Daten', hu:'OpenStreetMap: részleges, nem hivatalos adatok' };
   try {
-    let c = JSON.parse(localStorage.getItem('liber-osm') || 'null');
-    if (!c || Date.now() - c.at > 7 * 864e5) {
-      const q = '[out:json][timeout:25];nwr["amenity"="parking"]["fee"="yes"]["access"!="private"](44.33,25.96,44.55,26.24);out center tags;';
-      const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: new URLSearchParams({ data: q }) });
-      if (!r.ok) return;
-      c = { at: Date.now(), p: (await r.json()).elements.map(e => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon, e.tags?.name || '', Number(e.tags?.capacity) || 0]).filter(x => x[0]) };
-      try { localStorage.setItem('liber-osm', JSON.stringify(c)); } catch (e) {}
-    }
+    const r = await fetch('osm-parcari.json'); // generat zilnic la publicare (tools/fetch-osm.mjs)
+    if (!r.ok) return;
+    const c = await r.json();
     for (const [lat, lon, name, cap] of c.p)
       L.circleMarker([lat, lon], { radius: 7, color: '#1d4ed8', weight: 2, dashArray: '3 3', fillColor: '#fff', fillOpacity: .8 }).addTo(map)
         .bindPopup(() => `<b>P ${esc(name)}</b>${cap ? `<br>${cap} 🅿` : ''}<br><small>${esc(note[lang] || note.en)}</small><br><a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`);
