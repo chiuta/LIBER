@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
-      max-parallel: 4 # cu grijă față de serverul Geofabrik
+      max-parallel: 2 # cu grijă față de serverul Geofabrik
       matrix:
         tara:
           - europe/liechtenstein
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           nume=$(basename '${{ matrix.tara }}')
-          curl -fsSL --retry 3 -A 'LIBER/1.0 (+https://liber.fediverse.ro)' -o tara.pbf "https://download.geofabrik.de/${{ matrix.tara }}-latest.osm.pbf"
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 90 -A 'LIBER/1.0 (+https://liber.fediverse.ro)' -o tara.pbf "https://download.geofabrik.de/${{ matrix.tara }}-latest.osm.pbf"
           osmium tags-filter tara.pbf nwr/amenity=parking -o p.pbf
           mkdir out
           osmium export p.pbf -f geojsonseq --add-unique-id=type_id --geometry-types=point,polygon | node tools/europa.mjs convert > "out/$nume.ndjson"
