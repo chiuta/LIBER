@@ -206,6 +206,13 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
   </div>
 </div>
 
+<div class="panel" id="p-sectors" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sh"><h2 id="secTitle"></h2><button class="ib" data-close data-ia="close">×</button></div>
+    <div class="body" id="secBody"></div>
+  </div>
+</div>
+
 <!-- Setări -->
 <div class="panel" id="p-settings" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -917,19 +924,44 @@ function loadPaidParking() {
   }).catch(() => {});
 }
 const KIND = {
-ro: ['Tarif necunoscut', 'Cu plată', 'Gratuit', 'Plată la sector', 'Plată la Primăria Capitalei', 'Porțiuni cu plată (Sector 6)'],
-en: ['Fee unknown', 'Paid', 'Free of charge', 'Paid to the district', 'Paid to Bucharest City Hall', 'Partly paid (District 6)'],
-fr: ['Tarif inconnu', 'Payant', 'Gratuit', 'Payant (secteur)', 'Payant (mairie de Bucarest)', 'En partie payant (secteur 6)'],
-it: ['Tariffa sconosciuta', 'A pagamento', 'Gratis', 'Pagamento al settore', 'Pagamento al Comune di Bucarest', 'In parte a pagamento (settore 6)'],
-es: ['Tarifa desconocida', 'De pago', 'Gratis', 'Pago al sector', 'Pago al Ayuntamiento de Bucarest', 'En parte de pago (sector 6)'],
-pt: ['Tarifa desconhecida', 'Pago', 'Grátis', 'Pago ao setor', 'Pago à Câmara de Bucareste', 'Em parte pago (setor 6)'],
-de: ['Tarif unbekannt', 'Gebührenpflichtig', 'Kostenlos', 'Gebühr an den Sektor', 'Gebühr an die Stadt Bukarest', 'Teils gebührenpflichtig (Sektor 6)'],
-hu: ['Ismeretlen díj', 'Fizetős', 'Ingyenes', 'Kerületnek fizetendő', 'A bukaresti városházának fizetendő', 'Részben fizetős (6. kerület)'] };
-const KCOL = ['#64748b', '#ea580c', '#0d9488', '#9333ea', '#1d4ed8', '#c026d3'];
+ro: ['Tarif necunoscut', 'Cu plată', 'Gratuit', 'Plată la sector', 'Plată la Primăria Capitalei', 'Porțiuni cu plată (Sector 6)', 'Doar reședință (fără plată cu ora)'],
+en: ['Fee unknown', 'Paid', 'Free of charge', 'Paid to the district', 'Paid to Bucharest City Hall', 'Partly paid (District 6)', 'Residents only (no hourly parking)'],
+fr: ['Tarif inconnu', 'Payant', 'Gratuit', 'Payant (secteur)', 'Payant (mairie de Bucarest)', 'En partie payant (secteur 6)', 'Réservé aux riverains'],
+it: ['Tariffa sconosciuta', 'A pagamento', 'Gratis', 'Pagamento al settore', 'Pagamento al Comune di Bucarest', 'In parte a pagamento (settore 6)', 'Solo residenti'],
+es: ['Tarifa desconocida', 'De pago', 'Gratis', 'Pago al sector', 'Pago al Ayuntamiento de Bucarest', 'En parte de pago (sector 6)', 'Solo residentes'],
+pt: ['Tarifa desconhecida', 'Pago', 'Grátis', 'Pago ao setor', 'Pago à Câmara de Bucareste', 'Em parte pago (setor 6)', 'Só residentes'],
+de: ['Tarif unbekannt', 'Gebührenpflichtig', 'Kostenlos', 'Gebühr an den Sektor', 'Gebühr an die Stadt Bukarest', 'Teils gebührenpflichtig (Sektor 6)', 'Nur Anwohner'],
+hu: ['Ismeretlen díj', 'Fizetős', 'Ingyenes', 'Kerületnek fizetendő', 'A bukaresti városházának fizetendő', 'Részben fizetős (6. kerület)', 'Csak lakóknak'] };
+const KCOL = ['#64748b', '#ea580c', '#0d9488', '#9333ea', '#1d4ed8', '#c026d3', '#854d0e'];
+/* reguli pe sectoare, verificate la 28.12.2026 în surse publice; culorile sunt cele din legendă */
+const SECTORS = {
+ro: { title: 'Reguli pe sectoare', src: 'sursă', note: 'Verificat la 28.12.2026 în surse publice; unele pot fi vechi. Contează indicatorul de la fața locului.', r: [
+  [4, 'Primăria Capitalei (linii albastre)', 'Cu plată 08–20, gratuit 20–08. Electricele înmatriculate în București și înregistrate: gratuit până la finalul lui 2027; hibridele plătesc din 1 mai 2026.'],
+  [6, 'Sector 1', 'Parcarea stradală cu ora a sectorului: lansare neconfirmată (prevăzut 1 leu/oră, 7 lei/zi). Cu barieră: 5 lei/oră. 785 de locuri albastre trec la reședință.'],
+  [0, 'Sector 2', 'Nu am găsit parcări stradale cu ora ale sectorului în funcțiune; regulament nou în dezbatere în 2026.'],
+  [0, 'Sector 3', 'Sursele se contrazic privind tariful pe locurile de vizitatori (5 lei/oră sau eliminat). Verifică în aplicația „Primăria Sector 3”.'],
+  [3, 'Sector 4', 'Zona verde 1 leu/oră, galbenă 4 lei/oră, roșie 4 lei ziua și 1 leu 20–08; inclusiv noaptea și în weekend. Cu barieră: 1 sau 4 lei/oră.'],
+  [6, 'Sector 5', 'Locurile cu plată de pe str. Mihail Cioran (80) devin parcări de reședință.'],
+  [5, 'Sector 6', '1 leu/oră, 7 lei/zi; noaptea gratuit.']] },
+en: { title: 'Rules by district', src: 'source', note: 'Checked on 28 Dec 2026 in public sources; some may be old. The sign on site prevails.', r: [
+  [4, 'Bucharest City Hall (blue lines)', 'Paid 08–20, free 20–08. Registered Bucharest electric cars: free until end of 2027; hybrids pay since 1 May 2026.'],
+  [6, 'District 1', 'District hourly street parking: launch not confirmed (planned 1 lei/h, 7 lei/day). Barrier lots: 5 lei/h. 785 blue spaces become residents-only.'],
+  [0, 'District 2', 'No district hourly street parking found in operation; new rules under consultation in 2026.'],
+  [0, 'District 3', 'Sources disagree on the visitor tariff (5 lei/h or removed). Check the “Primăria Sector 3” app.'],
+  [3, 'District 4', 'Green zone 1 lei/h, yellow 4 lei/h, red 4 lei by day and 1 lei 20–08; nights and weekends included. Barrier lots: 1 or 4 lei/h.'],
+  [6, 'District 5', 'The 80 paid spaces on Mihail Cioran street become residents-only.'],
+  [5, 'District 6', '1 lei/h, 7 lei/day; free at night.']] } };
+const SECTOR_SRC = ['https://www.bucuresti.ro/articole/parcare-in-bucuresti-in-2026-zone-tarife-aplicatii-si-cum-eviti-amenzile-1336', 'https://parcari.primariasector1.ro/', 'https://spotmedia.ro/stiri/social/parcare-cu-surprize-in-bucuresti-tarife-pestrite-la-pixul-primarilor-cat-te-costa-unde-si-de-ce', 'https://www.capital.ro/parcarea-in-bucuresti-2026-ce-reguli-tarife-si-termene-sunt-in-fiecare-sector-din-capitala.html', 'https://b365.ro/video-cum-platesti-parcarea-in-sectorul-4-din-telefon-si-de-ce-e-mai-bine-cu-cardul-decat-prin-sms-o-ora-in-zona-galbena-costa-cu-50-mai-mult-prin-sms-tarifele-si-pasii-631584/', 'https://buletin.de/bucuresti/sector-5-80-de-locuri-de-parcare-cu-plata-vor-fi-transformate-in-parcari-de-resedinta/', 'https://www.primarie6.ro/primarie_sector6/116-locuri-noi-de-parcare-publice-cu-plata'];
+function openSectors() {
+  const d = SECTORS[lang] || SECTORS.en;
+  $('#secTitle').textContent = d.title;
+  $('#secBody').innerHTML = d.r.map(([k, name, text], i) => `<p style="border-left:6px solid ${KCOL[k]};padding-left:.6rem"><b>${esc(name)}</b><br>${esc(text)} <a href="${SECTOR_SRC[i]}" target="_blank" rel="noopener">${esc(d.src)}</a></p>`).join('') + `<p><small>${esc(d.note)}</small></p>`;
+  openPanel('sectors');
+}
 const kindName = k => (KIND[settings.lang] || KIND.ro)[k] || (KIND[settings.lang] || KIND.ro)[0];
 function paintKinds() {
   if (!$('#kinds')) return;
-  $('#kinds').innerHTML = [2, 3, 4, 5, 1, 0].map(k => `<span><i style="background:${KCOL[k]}"></i>${esc(kindName(k))}</span>`).join('');
+  $('#kinds').innerHTML = [2, 3, 4, 5, 6, 1, 0].map(k => `<span><i style="background:${KCOL[k]}"></i>${esc(kindName(k))}</span>`).join('') + `<button class="btn sm" data-act="sectors">${esc((SECTORS[lang] || SECTORS.en).title)}</button>`;
 }
 /* parcări publice din OpenStreetMap, pe județe: se încarcă doar ce e pe ecran; date parțiale, neoficiale */
 const dataBase = () => /^https?:$/.test(location.protocol) && location.hostname !== 'app.liber.local' ? '' : 'https://liber.fediverse.ro/app/';
@@ -945,7 +977,7 @@ async function loadOsmParking() {
       fetch(dataBase() + 'osm/' + code + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(c => {
         const info = k => `<br><b style="color:${KCOL[k]}">${esc(kindName(k))}</b>`;
         for (const [k, name, pts] of c.l || [])
-          L.polyline(pts, { color: KCOL[k], weight: 4, opacity: .75, dashArray: k === 5 ? '6 6' : null }).addTo(map)
+          L.polyline(pts, { color: KCOL[k], weight: 4, opacity: .75, dashArray: k >= 5 ? '6 6' : null }).addTo(map)
             .bindPopup(e => node(`<div class="pp"><b>${esc(name)}</b>${info(k)}<br><small>${esc(t('checkSigns'))}</small>${routeRow(...pts[0])}</div>`));
         for (const [lat, lon, name, cap, k] of c.p)
           L.circleMarker([lat, lon], { radius: k ? 7 : 5, color: '#fff', weight: 1.5, fillColor: KCOL[k] || KCOL[0], fillOpacity: .9 }).addTo(map)
@@ -1111,6 +1143,7 @@ function onAct(e) {
       if (map) map.closePopup();
       break;
     case 'where': whereParked(); break;
+    case 'sectors': openSectors(); break;
     case 'cities': openCities(); break;
     case 'city': goCity(+d.i2); break;
     case 'place': goPlace(+d.i2); break;

@@ -8,7 +8,7 @@ export const COUNTIES = 'B IF PH CL AG GR DB IL TR BZ AB AR BC BH BN BR BT BV CJ
 const PUBLISHED = 'https://liber.fediverse.ro/app/osm/';
 
 /* tariful: 0 necunoscut, 1 cu plată, 2 gratuit, 3 cu plată la sector, 4 cu plată la Primăria Capitalei */
-export const DATA_VERSION = 2;
+export const DATA_VERSION = 3;
 export function kindOf(tags = {}) {
   const sides = ['both', 'left', 'right'].map(s => tags[`parking:${s}:fee`]).filter(Boolean);
   const fee = tags.fee || (sides.length && sides.every(v => v === 'no') ? 'no' : sides.find(v => v !== 'no'));
@@ -19,14 +19,18 @@ export function kindOf(tags = {}) {
   if (/CMPB|compania municipal|prim[aă]ria (municipiului|capitalei)|parking bucure/i.test(op)) return 4;
   return 1;
 }
-/* străzi pe care Primăria Sectorului 6 a anunțat locuri cu plată (doar pe porțiuni) */
-export const S6_STREETS = ['Bulevardul Iuliu Maniu', 'Șoseaua Virtuții', 'Strada Lujerului', 'Bulevardul Drumul Taberei', 'Drumul Taberei', 'Strada Drumul Taberei', 'Drumul Sării', 'Strada Costin Nenițescu', 'Drumul Valea Doftanei', 'Strada Econom Cezărescu', 'Strada Economu Cezărescu', 'Strada Boișoara'];
+/* străzi anunțate public (doar pe porțiuni): tarif 5 = cu plată la Sectorul 6, 6 = trec la parcare de reședință */
+export const SECTOR_STREETS = [
+  { sector: 6, kind: 5, names: ['Bulevardul Iuliu Maniu', 'Șoseaua Virtuții', 'Strada Lujerului', 'Bulevardul Drumul Taberei', 'Drumul Taberei', 'Strada Drumul Taberei', 'Drumul Sării', 'Strada Costin Nenițescu', 'Drumul Valea Doftanei', 'Strada Econom Cezărescu', 'Strada Economu Cezărescu', 'Strada Boișoara'] },
+  { sector: 1, kind: 6, names: ['.*Trotușului', '.*Ath?anasie Enescu', 'Strada Copilului', '.*Herm+an+ Oberth', 'Strada Lainici', '.*Constantin Buzdugan', '.*Petrovici.?Pavlov', '.*Daniel Ciugureanu', '.*Aristotel Papia', '.*Ionescu.*Emanoil', '.*Emanoil Ionescu', '.*Ion Inculeț', 'Strada Sutașului', 'Strada Țintașului', 'Strada Siret'] },
+  { sector: 5, kind: 6, names: ['Strada Mihail Cioran'] },
+];
 export function toLines(elements) {
   const seen = new Map();
   for (const w of elements) {
     if (!w.tags?.highway || !w.geometry) continue;
     let k = Object.keys(w.tags).some(x => /^parking:(both|left|right):fee$/.test(x)) ? kindOf(w.tags) : 0;
-    if (!k && w.s6) k = 5;
+    if (w.mark) k = w.mark;
     if (k && !seen.has(w.id)) seen.set(w.id, [k, w.tags.name || '', w.geometry.map(g => [+g.lat.toFixed(5), +g.lon.toFixed(5)])]);
   }
   return [...seen.values()];
@@ -83,17 +87,24 @@ async function download(c) {
   const j = await r.json();
   const p = toList(j.elements);
   if (j.remark || !p.length) throw new Error(`răspuns incomplet: ${j.remark || '0 parcări'}`);
-  const s6 = c === 'B' ? await sector6() : [];
-  return { p, l: toLines([...(s6 || []), ...j.elements]), partial: !s6 };
+  const extra = c === 'B' ? await sectorStreets() : [];
+  return { p, l: toLines([...(extra || []), ...j.elements]), partial: !extra };
 }
-async function sector6() {
-  const q = `[out:json][timeout:90];area["ISO3166-2"="RO-B"]->.b;rel(area.b)["boundary"="administrative"]["name"="Sector 6"];map_to_area->.s;way(area.s)["highway"]["name"~"^(${S6_STREETS.join('|')})$"];out tags geom;`;
+async function sectorStreets() {
+  const q = '[out:json][timeout:120];area["ISO3166-2"="RO-B"]->.b;' + SECTOR_STREETS.map(x => `rel(area.b)["boundary"="administrative"]["name"="Sector ${x.sector}"];map_to_area->.s;way(area.s)["highway"]["name"~"^(${x.names.join('|')})$"];out tags geom;make sep s="${x.sector}";out;`).join('');
   try {
-    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': 'LIBER/1.0 (+https://liber.fediverse.ro)' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(100_000) });
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': 'LIBER/1.0 (+https://liber.fediverse.ro)' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(150_000) });
     if (!r.ok) throw new Error(`Overpass HTTP ${r.status}`);
-    const e = (await r.json()).elements.map(w => ({ ...w, s6: true }));
-    console.log(`Sectorul 6: ${e.length} segmente de stradă`); return e;
-  } catch (e) { console.error(`Sectorul 6: ${e.message}`); return null; }
+    const j = await r.json(), e = markStreets(j.elements);
+    if (j.remark || !e.length) throw new Error(`răspuns incomplet: ${j.remark || '0 străzi'}`);
+    console.log(`străzi pe sectoare: ${e.length} segmente, ${new Set(e.map(w => w.tags.name)).size} străzi`); return e;
+  } catch (e) { console.error(`străzi pe sectoare: ${e.message}`); return null; }
+}
+/* grupurile din răspuns sunt separate de elementele „sep”, în ordinea din SECTOR_STREETS */
+export function markStreets(elements) {
+  let i = 0; const out = [];
+  for (const w of elements) if (w.type === 'sep') i++; else if (SECTOR_STREETS[i]) out.push({ ...w, mark: SECTOR_STREETS[i].kind });
+  return out;
 }
 
 /* toate localitățile (orașe, comune, sate), cu județul lor */
@@ -147,7 +158,7 @@ if (process.argv[1]?.endsWith('fetch-osm.mjs')) {
     if (Date.now() > end || failures >= 5) continue;
     try {
       const { p, l, partial } = await download(c);
-      // dacă lipsesc străzile Sectorului 6, fișierul expiră într-o oră în loc de 20
+      // dacă lipsesc străzile pe sectoare, fișierul expiră într-o oră în loc de 20
       writeFileSync(file, JSON.stringify({ at: Date.now() - (partial ? 19 * 3600_000 : 0), v: DATA_VERSION, p, l }));
       console.log(`${c}: ${p.length} parcări`); failures = 0;
       await sleep(5000);
