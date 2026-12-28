@@ -27,16 +27,17 @@ contas, sem rastreio, sem dados à venda.
 
 ## O problema
 
-Bucareste tem bem mais de um milhão de carros e uma fração disso em lugares de
-estacionamento. Todas as aplicações existentes — a da câmara municipal, as
-privadas, as dos setores — resolvem a mesma coisa: **pagar** um lugar que já
-encontrou. Nenhuma responde à única pergunta que importa numa terça-feira às
-18h30: *onde há um lugar livre agora?* Os contadores de «lugares livres» que
-algumas anunciam cobrem, no máximo, alguns parques com cancela, nunca a rua.
+Bucareste tem bem mais de um milhão de carros e muito menos lugares. As
+aplicações de estacionamento servem sobretudo para **pagar**. Algumas cidades
+mostram os lugares livres dos parques que gerem (por exemplo, com cancela); na
+rua a informação costuma faltar.
 
-O LIBER responde a essa pergunta da única forma possível sem sensores em cada
-lancil: deixando que quem estaciona e quem parte o digam uns aos outros, e
-recordando como eram esses avisos à mesma hora na semana passada.
+O LIBER é antes de mais um **mapa livre do estacionamento na Roménia**, com
+grátis e pago quando se sabe. Os avisos de lugares livres entre condutores são
+uma **experiência**: só funcionam onde há condutores suficientes, e um único
+aviso anónimo aparece “por confirmar”.
+
+O site publicado não tem servidor: não há confirmação, desmentido nem reputação (descritos abaixo só para o servidor próprio); uma célula só se colore a partir de dois avisos da rede. Dificulta os falsos, não os impede.
 
 ## Como funciona
 

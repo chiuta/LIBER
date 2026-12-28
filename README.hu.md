@@ -28,17 +28,17 @@ fiók, nincs követés, nincs eladó adat.
 
 ## A probléma
 
-Bukarestben jóval több mint egymillió autó van, és annak csak a töredékére jut
-parkolóhely. Minden létező alkalmazás — a városé, a magánfejlesztésűek, a
-kerületieké — ugyanazt oldja meg: a már megtalált hely **kifizetését**. Egyik
-sem válaszol az egyetlen kérdésre, ami kedden 18:30-kor számít: *hol van most
-egy szabad hely?* A „szabad helyek” számlálói, amelyekkel némelyik hirdeti
-magát, legfeljebb néhány sorompós parkolót fednek le, az utcát soha.
+Bukarestben jóval több mint egymillió autó van, és sokkal kevesebb parkolóhely.
+A parkolóalkalmazások főként **fizetésre** szolgálnak. Egyes városok mutatják a
+szabad helyeket az általuk kezelt (például sorompós) parkolókban; az utcára
+vonatkozó információ többnyire hiányzik.
 
-A LIBER úgy válaszol erre a kérdésre, ahogyan minden járdaszegélybe épített
-érzékelő nélkül egyedül lehet: hagyja, hogy a parkolók és az elindulók
-elmondják egymásnak, és megjegyzi, milyenek voltak ezek a bejelentések a múlt
-héten ugyanebben az órában.
+A LIBER elsősorban **Románia szabad parkolótérképe**, az ingyenes és fizetős
+jelzéssel, ahol ismert. A sofőrök közötti szabadhely-jelzés **kísérlet**: csak
+ott működik, ahol elegen jeleznek, és egyetlen névtelen jelzés „nem
+megerősített”.
+
+A közzétett oldalnak nincs saját szervere: nincs megerősítés, cáfolat és hírnév (lent csak a saját szerverre vonatkoznak); egy cella csak két hálózati jelzéstől kap színt. Ez nehezíti a hamisítást, de nem akadályozza meg.
 
 ## Hogyan működik
 

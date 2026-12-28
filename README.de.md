@@ -27,17 +27,17 @@ Konten, kein Tracking, keine Daten zum Verkauf.
 
 ## Das Problem
 
-Bukarest hat weit über eine Million Autos und nur einen Bruchteil davon an
-Parkplätzen. Jede bestehende App — die der Stadt, die privaten, die der
-Sektoren — löst dieselbe Aufgabe: das **Bezahlen** eines Platzes, den man
-bereits gefunden hat. Keine beantwortet die einzige Frage, die an einem Dienstag
-um 18:30 Uhr zählt: *Wo ist jetzt ein freier Platz?* Die „freie Plätze“-Zähler,
-mit denen manche werben, decken bestenfalls ein paar Schrankenparkplätze ab,
-nie die Straße.
+Bukarest hat weit über eine Million Autos und viel weniger Parkplätze.
+Park-Apps dienen vor allem zum **Bezahlen**. Manche Städte zeigen freie Plätze
+auf selbst verwalteten Parkplätzen (etwa mit Schranke); für die Straße fehlt die
+Information meist.
 
-LIBER beantwortet diese Frage auf die einzige Weise, die ohne Sensoren in jedem
-Bordstein möglich ist: Wer einparkt und wer wegfährt, sagt es den anderen — und
-LIBER merkt sich, wie diese Meldungen letzte Woche zur selben Stunde aussahen.
+LIBER ist zuerst eine **freie Parkkarte Rumäniens**, mit kostenlos und
+gebührenpflichtig, soweit bekannt. Meldungen freier Plätze zwischen Fahrern sind
+ein **Experiment**: Sie funktionieren nur, wo genug Fahrer melden, und eine
+einzelne anonyme Meldung gilt als „unbestätigt“.
+
+Die veröffentlichte Seite hat keinen eigenen Server: kein Bestätigen, Widersprechen oder Ansehen (unten nur für den eigenen Server beschrieben); eine Zelle wird erst ab zwei Netzmeldungen gefärbt. Das erschwert Fälschungen, verhindert sie nicht.
 
 ## So funktioniert es
 

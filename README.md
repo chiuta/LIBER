@@ -26,16 +26,17 @@ tracking, no data for sale.
 
 ## The problem
 
-Bucharest has well over a million cars and a fraction of that in parking spots.
-Every existing app — the city's own, the private ones, the sector apps — solves
-the same thing: **paying** for a spot you have already found. None of them
-answers the only question that matters at 18:30 on a Tuesday: *where is a free
-spot right now?* The "free spots" counters that some of them advertise cover a
-few barrier car parks at best, never the street.
+Bucharest has well over a million cars and far fewer parking spots. Parking
+apps are mostly built for **paying**. Some cities show free spaces in the car
+parks they manage (for example barrier car parks); for the street the
+information is usually missing.
 
-LIBER answers that question the only way it can be answered without sensors in
-every kerb: by letting the people who are parking and leaving tell each other,
-and by remembering what those reports looked like at the same hour last week.
+LIBER is first of all a **free and open parking map of Romania**, showing free
+and paid where known. Driver-to-driver reporting of free spots is an
+**experiment**: it only works where enough drivers report, and a single
+anonymous report is shown as “not confirmed”.
+
+The published site has no server of its own, so it has no confirm, deny or reputation (described below for self-hosted servers only); a cell is coloured only from two network reports on. This makes faking harder, it cannot stop it.
 
 ## How it works
 

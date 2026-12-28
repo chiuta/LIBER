@@ -27,17 +27,17 @@ conturi, fără urmărire, fără date de vânzare.
 
 ## Problema
 
-Bucureștiul are cu mult peste un milion de mașini și o fracțiune din atât în
-locuri de parcare. Toate aplicațiile existente — cea a Primăriei, cele private,
-cele de sector — rezolvă același lucru: **plata** unui loc pe care deja l-ai
-găsit. Niciuna nu răspunde la singura întrebare care contează marți la 18:30:
-*unde e un loc liber acum?* Contoarele de „locuri libere” cu care se laudă unele
-acoperă cel mult câteva parcări cu barieră, niciodată strada.
+Bucureștiul are cu mult peste un milion de mașini și mult mai puține locuri de
+parcare. Aplicațiile de parcare sunt făcute mai ales pentru **plată**. Unele
+orașe arată locurile libere din parcările pe care le administrează (de exemplu
+cu barieră), iar pe stradă informația lipsește de cele mai multe ori.
 
-LIBER răspunde la această întrebare în singurul mod în care se poate răspunde
-fără senzori în fiecare bordură: lăsându-i pe cei care parchează și pleacă să-și
-spună unii altora și ținând minte cum arătau raportările la aceeași oră
-săptămâna trecută.
+LIBER este în primul rând o **hartă liberă a parcărilor din România**, cu
+gratuit și plătit acolo unde se știe. Raportarea locurilor libere între șoferi
+este un **experiment**: funcționează doar unde sunt destui șoferi care
+raportează, iar un singur raport anonim apare ca „neconfirmat”.
+
+Pe site-ul publicat, fără server propriu, nu există confirmare, infirmare sau reputație (acestea apar mai jos doar pentru serverul propriu); o celulă se colorează abia de la două rapoarte primite din rețea. Pragul îngreunează falsurile, dar nu le poate opri.
 
 ## Cum funcționează
 

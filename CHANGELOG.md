@@ -4,6 +4,13 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## 2026-12-28 — protecție contra rapoartelor false, texte corectate
+
+- O celulă se colorează abia de la două rapoarte din rețea; unul singur apare „neconfirmat”.
+- Cel mult 3 rapoarte de același tip pe celulă în 5 minute.
+- Dovada de lucru urcă de la 12 la 16 biți (rapoartele versiunilor vechi nu mai sunt acceptate).
+- README (8 limbi) și pagina de prezentare: hartă liberă a parcărilor; timpul real este un experiment.
+
 ## Intimitate: relee doar cu acord (2026-12-28)
 
 - Nicio conexiune la releele Nostr înainte de acordul explicit; buton „Pornește rapoartele live”; oprirea din Setări închide conexiunile.

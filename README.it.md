@@ -28,17 +28,17 @@ niente account, niente tracciamento, niente dati in vendita.
 
 ## Il problema
 
-Bucarest ha ben oltre un milione di auto e una frazione di questo numero in
-posti auto. Tutte le app esistenti — quella del comune, quelle private, quelle
-dei settori — risolvono la stessa cosa: **pagare** un posto che hai già trovato.
-Nessuna risponde all'unica domanda che conta un martedì alle 18:30: *dov'è un
-posto libero adesso?* I contatori di «posti liberi» che alcune pubblicizzano
-coprono al massimo qualche parcheggio a sbarra, mai la strada.
+Bucarest ha ben oltre un milione di auto e molti meno posti. Le app di
+parcheggio servono soprattutto a **pagare**. Alcune città mostrano i posti
+liberi nei parcheggi che gestiscono (per esempio a sbarra); per la strada
+l’informazione di solito manca.
 
-LIBER risponde a questa domanda nell'unico modo possibile senza sensori in ogni
-marciapiede: lasciando che chi parcheggia e chi parte se lo dicano a vicenda, e
-ricordando come apparivano quelle segnalazioni alla stessa ora della settimana
-scorsa.
+LIBER è prima di tutto una **mappa libera dei parcheggi in Romania**, con
+gratis e a pagamento dove noto. Le segnalazioni di posti liberi tra
+automobilisti sono un **esperimento**: funzionano solo dove segnalano in
+abbastanza, e una singola segnalazione anonima è “non confermata”.
+
+Il sito pubblicato non ha un server: niente conferma, smentita o reputazione (descritte sotto solo per il server proprio); una cella si colora solo da due segnalazioni di rete. Rende i falsi più difficili, non li impedisce.
 
 ## Come funziona
 

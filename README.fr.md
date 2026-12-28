@@ -28,18 +28,17 @@ pas de comptes, pas de pistage, pas de données à vendre.
 
 ## Le problème
 
-Bucarest compte bien plus d'un million de voitures et une fraction de cela en
-places de stationnement. Toutes les applications existantes — celle de la
-mairie, les privées, celles des arrondissements — résolvent la même chose :
-**payer** une place que vous avez déjà trouvée. Aucune ne répond à la seule
-question qui compte un mardi à 18 h 30 : *où y a-t-il une place libre
-maintenant ?* Les compteurs de « places libres » que certaines affichent
-couvrent au mieux quelques parkings à barrière, jamais la rue.
+Bucarest compte bien plus d’un million de voitures et beaucoup moins de places.
+Les applications de stationnement servent surtout à **payer**. Certaines villes
+montrent les places libres des parkings qu’elles gèrent (à barrière, par
+exemple) ; pour la rue, l’information manque le plus souvent.
 
-LIBER répond à cette question de la seule façon possible sans capteurs dans
-chaque bordure : en laissant ceux qui se garent et qui partent se le dire entre
-eux, et en se souvenant de ce que ces signalements donnaient à la même heure la
-semaine dernière.
+LIBER est d’abord une **carte libre du stationnement en Roumanie**, avec le
+gratuit et le payant quand on le sait. Le signalement des places libres entre
+conducteurs est une **expérience** : il ne fonctionne que là où assez de
+conducteurs signalent, et un signalement anonyme isolé est « non confirmé ».
+
+Le site publié n’a pas de serveur : ni confirmation, ni infirmation, ni réputation (réservées ci-dessous au serveur auto-hébergé) ; une cellule n’est colorée qu’à partir de deux signalements du réseau. Cela gêne la fraude sans l’empêcher.
 
 ## Comment ça marche
 

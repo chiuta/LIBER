@@ -28,17 +28,17 @@ cuentas, sin rastreo, sin datos en venta.
 
 ## El problema
 
-Bucarest tiene bastante más de un millón de coches y una fracción de eso en
-plazas de aparcamiento. Todas las aplicaciones existentes — la del
-ayuntamiento, las privadas, las de los sectores — resuelven lo mismo: **pagar**
-una plaza que ya has encontrado. Ninguna responde a la única pregunta que
-importa un martes a las 18:30: *¿dónde hay un sitio libre ahora?* Los
-contadores de «plazas libres» que algunas anuncian cubren como mucho unos pocos
-aparcamientos con barrera, nunca la calle.
+Bucarest tiene bastante más de un millón de coches y muchas menos plazas. Las
+aplicaciones de aparcamiento sirven sobre todo para **pagar**. Algunas ciudades
+muestran las plazas libres de los aparcamientos que gestionan (por ejemplo, con
+barrera); en la calle la información suele faltar.
 
-LIBER responde a esa pregunta de la única manera posible sin sensores en cada
-bordillo: dejando que quienes aparcan y quienes se van se lo digan unos a
-otros, y recordando cómo eran esos avisos a la misma hora la semana pasada.
+LIBER es ante todo un **mapa libre del aparcamiento en Rumanía**, con gratuito y
+de pago donde se sabe. Los avisos de sitios libres entre conductores son un
+**experimento**: solo funcionan donde avisan suficientes personas, y un aviso
+anónimo aislado aparece «sin confirmar».
+
+El sitio publicado no tiene servidor: no hay confirmación, desmentido ni reputación (descritos abajo solo para el servidor propio); una celda se colorea a partir de dos avisos de la red. Dificulta los falsos, no los impide.
 
 ## Cómo funciona
 
