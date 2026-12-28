@@ -57,6 +57,7 @@ header#top{flex:none;display:flex;align-items:center;justify-content:space-betwe
 .act.leaving{background:var(--orange)}.act.free{background:var(--green)}.act.taken{background:var(--red)}.act.where{background:var(--accent)}
 .act.soon{grid-column:1/-1;min-height:2.6rem;background:var(--brand);border:1px solid rgba(255,255,255,.35)}
 .soonpin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:.78rem;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#cityList{list-style:none;margin:.5rem 0 0;padding:0}#cityList li{margin:.25rem 0}.btn.city{width:100%;justify-content:space-between}.btn.city small{color:var(--muted)}
 .act:active{transform:translateY(1px)}
 footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.3rem .6rem;padding-bottom:calc(.3rem + env(safe-area-inset-bottom));font-size:.7rem;color:var(--muted);background:var(--bg)}
 #bmc{display:none;background:#ffdd00;color:#111;border-radius:999px;padding:.25rem .6rem;text-decoration:none;font-weight:700;white-space:nowrap;align-items:center;gap:.25rem;flex:none}
@@ -158,6 +159,7 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
     <button class="rb" data-act="zoomin" aria-label="+">+</button>
     <button class="rb" data-act="zoomout" aria-label="−">−</button>
     <button class="rb" data-act="locate" data-ia="locate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></button>
+    <button class="rb lbl" data-act="cities" data-ia="cities"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
     <button class="rb" data-act="fit" data-ia="center"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
     <button class="rb" id="totop" data-act="totop" aria-label="↑" hidden><svg viewBox="0 0 24 24"><polyline points="5 14 12 7 19 14"/><line x1="12" y1="7" x2="12" y2="21"/></svg></button>
   </div>
@@ -177,6 +179,14 @@ ul.apps{margin:.2rem 0 .4rem 1.1rem;padding:0}
 </footer>
 
 <div id="toasts" aria-live="polite"></div>
+
+<!-- Orașe -->
+<div class="panel" id="p-cities" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sh"><h2 data-i="cities"></h2><button class="ib" data-close data-ia="close">×</button></div>
+    <div class="body"><input id="cityQ" type="text" autocomplete="off"><ul id="cityList"></ul></div>
+  </div>
+</div>
 
 <!-- Setări -->
 <div class="panel" id="p-settings" role="dialog" aria-modal="true">
@@ -282,6 +292,8 @@ hu: { save:'Mentés', tagline:'Hol van most szabad hely?', leaving:'Most indulok
 };
 const NETTXT = {"ro": {"soon": "Plec în 5 minute", "sNet": "Trimite rapoartele și altor șoferi", "sNetHint": "Prin relee publice Nostr. Devin publice celula (~40 × 55 m), tipul și ora raportului. Releul vede și adresa IP.", "netQ": "Trimiți raportul și altor șoferi? Celula și ora devin publice pe relee Nostr.", "netLive": "Live între șoferi", "soonSent": "Plecarea ta a fost anunțată.", "coming": "Cineva din zonă vine spre locul tău.", "comingBtn": "Vin", "comingSent": "Ai anunțat că vii.", "soonTip": "Se eliberează în ~{n} min", "soonNote": "Nu este o rezervare. Nu folosi telefonul în timp ce conduci.", "hp6": "Fără conturi. Cu partajarea pornită, celula (~40 × 55 m), tipul și ora raportului sunt publice pe relee Nostr, semnate cu o cheie nouă de fiecare dată; releele văd adresa IP. Poți opri partajarea din Setări. Cu un server propriu, se trimit doar lui celula, tipul și un identificator aleatoriu.", "hp7": "Aplicația nu are nevoie de un server al ei: rapoartele circulă prin relee Nostr, iar istoricul este adunat periodic și publicat împreună cu aplicația. Poți folosi și propriul server, punând adresa lui în Setări."}, "en": {"soon": "Leaving in 5 minutes", "sNet": "Share reports with other drivers", "sNetHint": "Through public Nostr relays. The cell (~40 × 55 m), type and time of a report become public. The relay also sees your IP address.", "netQ": "Share this report with other drivers? The cell and time become public on Nostr relays.", "netLive": "Live between drivers", "soonSent": "Your departure was announced.", "coming": "Someone nearby is coming to your spot.", "comingBtn": "I'm coming", "comingSent": "You said you are coming.", "soonTip": "Freeing up in ~{n} min", "soonNote": "This is not a reservation. Do not use your phone while driving.", "hp6": "No accounts. With sharing on, the cell (~40 × 55 m), type and time of a report are public on Nostr relays, signed with a new key every time; relays see your IP address. You can turn sharing off in Settings. With your own server, only the cell, type and a random identifier are sent to it.", "hp7": "The app needs no server of its own: reports travel through Nostr relays, and the history is collected periodically and published with the app. You can also use your own server by entering its address in Settings."}, "fr": {"soon": "Je pars dans 5 minutes", "sNet": "Partager les signalements avec les autres conducteurs", "sNetHint": "Via des relais Nostr publics. La cellule (~40 × 55 m), le type et l’heure deviennent publics. Le relais voit aussi votre adresse IP.", "netQ": "Partager ce signalement avec les autres conducteurs ? La cellule et l’heure deviennent publiques sur des relais Nostr.", "netLive": "En direct entre conducteurs", "soonSent": "Votre départ a été annoncé.", "coming": "Quelqu’un à proximité vient vers votre place.", "comingBtn": "J’arrive", "comingSent": "Vous avez annoncé que vous arrivez.", "soonTip": "Se libère dans ~{n} min", "soonNote": "Ce n’est pas une réservation. N’utilisez pas le téléphone au volant.", "hp6": "Sans compte. Avec le partage activé, la cellule (~40 × 55 m), le type et l’heure sont publics sur des relais Nostr, signés avec une nouvelle clé à chaque fois ; les relais voient votre adresse IP. Le partage se désactive dans les Réglages. Avec votre propre serveur, seuls la cellule, le type et un identifiant aléatoire lui sont envoyés.", "hp7": "L’application n’a pas besoin de serveur propre : les signalements passent par des relais Nostr et l’historique est rassemblé périodiquement puis publié avec l’application. Vous pouvez aussi utiliser votre serveur en indiquant son adresse dans les Réglages."}, "it": {"soon": "Parto tra 5 minuti", "sNet": "Condividi le segnalazioni con altri automobilisti", "sNetHint": "Tramite relay Nostr pubblici. Cella (~40 × 55 m), tipo e ora diventano pubblici. Il relay vede anche il tuo indirizzo IP.", "netQ": "Condividere la segnalazione con altri automobilisti? Cella e ora diventano pubbliche sui relay Nostr.", "netLive": "In diretta tra automobilisti", "soonSent": "La tua partenza è stata annunciata.", "coming": "Qualcuno in zona sta venendo al tuo posto.", "comingBtn": "Arrivo", "comingSent": "Hai avvisato che arrivi.", "soonTip": "Si libera tra ~{n} min", "soonNote": "Non è una prenotazione. Non usare il telefono mentre guidi.", "hp6": "Senza account. Con la condivisione attiva, cella (~40 × 55 m), tipo e ora sono pubblici sui relay Nostr, firmati ogni volta con una chiave nuova; i relay vedono il tuo indirizzo IP. Puoi disattivarla nelle Impostazioni. Con un tuo server, gli vengono inviati solo cella, tipo e un identificatore casuale.", "hp7": "L’app non ha bisogno di un proprio server: le segnalazioni passano per relay Nostr e lo storico viene raccolto periodicamente e pubblicato con l’app. Puoi anche usare un tuo server inserendone l’indirizzo nelle Impostazioni."}, "es": {"soon": "Me voy en 5 minutos", "sNet": "Compartir avisos con otros conductores", "sNetHint": "A través de relés Nostr públicos. La celda (~40 × 55 m), el tipo y la hora se hacen públicos. El relé también ve tu dirección IP.", "netQ": "¿Compartir este aviso con otros conductores? La celda y la hora se hacen públicas en relés Nostr.", "netLive": "En directo entre conductores", "soonSent": "Se ha anunciado tu salida.", "coming": "Alguien cercano va hacia tu plaza.", "comingBtn": "Voy", "comingSent": "Has avisado de que vas.", "soonTip": "Se libera en ~{n} min", "soonNote": "No es una reserva. No uses el teléfono mientras conduces.", "hp6": "Sin cuentas. Con la compartición activada, la celda (~40 × 55 m), el tipo y la hora son públicos en relés Nostr, firmados cada vez con una clave nueva; los relés ven tu dirección IP. Puedes desactivarla en Ajustes. Con tu propio servidor, solo se le envían la celda, el tipo y un identificador aleatorio.", "hp7": "La aplicación no necesita un servidor propio: los avisos circulan por relés Nostr y el historial se recoge periódicamente y se publica con la aplicación. También puedes usar tu servidor indicando su dirección en Ajustes."}, "pt": {"soon": "Saio em 5 minutos", "sNet": "Partilhar avisos com outros condutores", "sNetHint": "Através de relés Nostr públicos. A célula (~40 × 55 m), o tipo e a hora ficam públicos. O relé também vê o seu endereço IP.", "netQ": "Partilhar este aviso com outros condutores? A célula e a hora ficam públicas em relés Nostr.", "netLive": "Em direto entre condutores", "soonSent": "A sua saída foi anunciada.", "coming": "Alguém por perto vem para o seu lugar.", "comingBtn": "Vou já", "comingSent": "Avisou que vai.", "soonTip": "Fica livre em ~{n} min", "soonNote": "Não é uma reserva. Não use o telemóvel enquanto conduz.", "hp6": "Sem contas. Com a partilha ligada, a célula (~40 × 55 m), o tipo e a hora são públicos em relés Nostr, assinados sempre com uma chave nova; os relés veem o seu endereço IP. Pode desligar nas Definições. Com servidor próprio, só lhe são enviados a célula, o tipo e um identificador aleatório.", "hp7": "A aplicação não precisa de servidor próprio: os avisos circulam por relés Nostr e o histórico é recolhido periodicamente e publicado com a aplicação. Também pode usar o seu servidor, indicando o endereço nas Definições."}, "de": {"soon": "Ich fahre in 5 Minuten", "sNet": "Meldungen mit anderen Fahrern teilen", "sNetHint": "Über öffentliche Nostr-Relays. Zelle (~40 × 55 m), Art und Uhrzeit werden öffentlich. Das Relay sieht auch Ihre IP-Adresse.", "netQ": "Meldung mit anderen Fahrern teilen? Zelle und Uhrzeit werden auf Nostr-Relays öffentlich.", "netLive": "Live zwischen Fahrern", "soonSent": "Ihre Abfahrt wurde angekündigt.", "coming": "Jemand in der Nähe kommt zu Ihrem Platz.", "comingBtn": "Ich komme", "comingSent": "Sie haben Ihr Kommen angekündigt.", "soonTip": "Wird in ~{n} Min. frei", "soonNote": "Keine Reservierung. Nutzen Sie das Telefon nicht beim Fahren.", "hp6": "Keine Konten. Ist das Teilen aktiv, sind Zelle (~40 × 55 m), Art und Uhrzeit auf Nostr-Relays öffentlich, jedes Mal mit einem neuen Schlüssel signiert; die Relays sehen Ihre IP-Adresse. In den Einstellungen abschaltbar. Mit eigenem Server erhält nur dieser Zelle, Art und eine zufällige Kennung.", "hp7": "Die App braucht keinen eigenen Server: Meldungen laufen über Nostr-Relays, der Verlauf wird regelmäßig gesammelt und mit der App veröffentlicht. Sie können auch Ihren eigenen Server in den Einstellungen eintragen."}, "hu": {"soon": "5 perc múlva indulok", "sNet": "Jelzések megosztása más sofőrökkel", "sNetHint": "Nyilvános Nostr-reléken keresztül. A cella (~40 × 55 m), a típus és az időpont nyilvánossá válik. A relé az IP-címet is látja.", "netQ": "Megosztod a jelzést más sofőrökkel? A cella és az időpont nyilvános lesz a Nostr-reléken.", "netLive": "Élő kapcsolat a sofőrök között", "soonSent": "Az indulásodat bejelentettük.", "coming": "Valaki a közelből a helyedre tart.", "comingBtn": "Jövök", "comingSent": "Jelezted, hogy jössz.", "soonTip": "Kb. {n} perc múlva felszabadul", "soonNote": "Ez nem helyfoglalás. Vezetés közben ne használd a telefont.", "hp6": "Nincs fiók. Bekapcsolt megosztásnál a cella (~40 × 55 m), a típus és az időpont nyilvános a Nostr-reléken, minden alkalommal új kulccsal aláírva; a relék látják az IP-címet. A Beállításokban kikapcsolható. Saját szerver esetén csak az kapja meg a cellát, a típust és egy véletlen azonosítót.", "hp7": "Az alkalmazásnak nincs szüksége saját szerverre: a jelzések Nostr-reléken terjednek, az előzményeket pedig rendszeresen összegyűjtik és az alkalmazással együtt teszik közzé. Saját szervert is megadhatsz a Beállításokban."}};
 for (const l in NETTXT) Object.assign(I18N[l], NETTXT[l]);
+const CITYTXT = {"ro": {"cities": "Alege orașul", "paid": "Cu plată", "osmNote": "OpenStreetMap: date parțiale, neoficiale", "noPay": "Nu am găsit informații despre plata parcării.", "checkSigns": "Informație orientativă: verifică panourile.", "source": "Sursa"}, "en": {"cities": "Choose a city", "paid": "Paid", "osmNote": "OpenStreetMap: partial, unofficial data", "noPay": "No information found about parking payment.", "checkSigns": "For guidance only: check the signs. Text in Romanian.", "source": "Source"}, "fr": {"cities": "Choisir la ville", "paid": "Payant", "osmNote": "OpenStreetMap : données partielles, non officielles", "noPay": "Aucune information trouvée sur le paiement.", "checkSigns": "Indicatif : vérifiez les panneaux. Texte en roumain.", "source": "Source"}, "it": {"cities": "Scegli la città", "paid": "A pagamento", "osmNote": "OpenStreetMap: dati parziali, non ufficiali", "noPay": "Nessuna informazione sul pagamento.", "checkSigns": "Indicativo: controlla i cartelli. Testo in romeno.", "source": "Fonte"}, "es": {"cities": "Elige la ciudad", "paid": "De pago", "osmNote": "OpenStreetMap: datos parciales, no oficiales", "noPay": "No hay información sobre el pago.", "checkSigns": "Orientativo: comprueba las señales. Texto en rumano.", "source": "Fuente"}, "pt": {"cities": "Escolha a cidade", "paid": "Pago", "osmNote": "OpenStreetMap: dados parciais, não oficiais", "noPay": "Sem informação sobre o pagamento.", "checkSigns": "Indicativo: confirme nos painéis. Texto em romeno.", "source": "Fonte"}, "de": {"cities": "Stadt wählen", "paid": "Kostenpflichtig", "osmNote": "OpenStreetMap: unvollständige, inoffizielle Daten", "noPay": "Keine Angaben zur Bezahlung gefunden.", "checkSigns": "Ohne Gewähr: Schilder beachten. Text auf Rumänisch.", "source": "Quelle"}, "hu": {"cities": "Város választása", "paid": "Fizetős", "osmNote": "OpenStreetMap: részleges, nem hivatalos adatok", "noPay": "Nem találtunk információt a fizetésről.", "checkSigns": "Tájékoztató: nézd meg a táblákat. A szöveg román nyelvű.", "source": "Forrás"}};
+for (const l in CITYTXT) Object.assign(I18N[l], CITYTXT[l]);
 let lang = 'ro';
 function t(k, vars) {
   let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? I18N.ro[k] ?? k;
@@ -419,8 +431,7 @@ async function answerSoon(ref) {
 }
 async function loadHistory() {
   try {
-    const base = location.protocol === 'https:' && location.hostname !== 'app.liber.local' ? '' : 'https://liber.fediverse.ro/app/';
-    const r = await fetch(base + 'history.json'); if (!r.ok) return;
+    const r = await fetch(dataBase() + 'history.json'); if (!r.ok) return;
     history = (await r.json()).cells || {}; renderAll();
   } catch {}
 }
@@ -697,18 +708,52 @@ function loadPaidParking() {
     }).addTo(map);
   }).catch(() => {});
 }
-/* parcări cu plată din OpenStreetMap: date parțiale, neoficiale */
+/* parcări publice din OpenStreetMap, pe județe: se încarcă doar ce e pe ecran; date parțiale, neoficiale */
+const dataBase = () => /^https?:$/.test(location.protocol) && location.hostname !== 'app.liber.local' ? '' : 'https://liber.fediverse.ro/app/';
+let osmIndex = null; const osmLoaded = new Set();
 async function loadOsmParking() {
-  const note = { ro:'OpenStreetMap: date parțiale, neoficiale', en:'OpenStreetMap: partial, unofficial data', fr:'OpenStreetMap : données partielles, non officielles', it:'OpenStreetMap: dati parziali, non ufficiali', es:'OpenStreetMap: datos parciales, no oficiales', pt:'OpenStreetMap: dados parciais, não oficiais', de:'OpenStreetMap: unvollständige, inoffizielle Daten', hu:'OpenStreetMap: részleges, nem hivatalos adatok' };
   try {
-    const r = await fetch('osm-parcari.json'); // generat zilnic la publicare (tools/fetch-osm.mjs)
-    if (!r.ok) return;
-    const c = await r.json();
-    for (const [lat, lon, name, cap] of c.p)
-      L.circleMarker([lat, lon], { radius: 7, color: '#1d4ed8', weight: 2, dashArray: '3 3', fillColor: '#fff', fillOpacity: .8 }).addTo(map)
-        .bindPopup(() => `<b>P ${esc(name)}</b>${cap ? `<br>${cap} 🅿` : ''}<br><small>${esc(note[lang] || note.en)}</small><br><a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`);
+    if (!osmIndex) { const r = await fetch(dataBase() + 'osm/index.json'); if (!r.ok) return; osmIndex = (await r.json()).files || {}; }
+    if (map.getZoom() < 11) return;
+    const v = map.getBounds();
+    for (const [code, f] of Object.entries(osmIndex)) {
+      if (osmLoaded.has(code) || !v.intersects([[f.b[0], f.b[1]], [f.b[2], f.b[3]]])) continue;
+      osmLoaded.add(code);
+      fetch(dataBase() + 'osm/' + code + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(c => {
+        for (const [lat, lon, name, cap, paid] of c.p)
+          L.circleMarker([lat, lon], { radius: paid ? 7 : 5, color: paid ? '#1d4ed8' : '#64748b', weight: 2, dashArray: '3 3', fillColor: '#fff', fillOpacity: .8 }).addTo(map)
+            .bindPopup(() => `<b>P ${esc(name)}</b>${cap ? `<br>${Number(cap)} 🅿` : ''}${paid ? `<br>${esc(t('paid'))}` : ''}<br><small>${esc(t('osmNote'))}</small><br><a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`);
+      }).catch(() => osmLoaded.delete(code));
+    }
   } catch (e) {}
 }
+
+/* ---------- orașe ---------- */
+let cities = null;
+const plain = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+async function openCities() {
+  openPanel('cities'); $('#cityQ').value = '';
+  if (!cities) try { cities = await (await fetch(dataBase() + 'orase.json')).json(); } catch { toast(t('errSend')); return; }
+  listCities();
+}
+function listCities() {
+  const q = plain($('#cityQ').value.trim()), ul = $('#cityList'); ul.innerHTML = '';
+  (cities || []).forEach((c, i) => {
+    if (q && !plain(c[0] + ' ' + c[1]).includes(q)) return;
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="btn city" data-act="city" data-i2="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`;
+    ul.appendChild(li);
+  });
+}
+function goCity(i) {
+  const c = cities && cities[i]; if (!c) return; closePanels();
+  const [name, , lat, lon, pay, url] = c;
+  if (!map) { toast(name + (pay ? ': ' + pay : ''), 12000); return; }
+  map.setView([lat, lon], 15);
+  const info = name === 'București' ? '' : `${esc(pay || t('noPay'))}<br><small>${esc(t('checkSigns'))}</small>${url && /^https?:/.test(url) ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t('source'))}</a>` : ''}`;
+  if (info) L.popup({ maxWidth: 300 }).setLatLng([lat, lon]).setContent(`<div class="pp"><b class="ttl">${esc(name)}</b>${info}</div>`).openOn(map);
+}
+
 function initMap() {
   if (!window.L) { $('#map').hidden = true; $('#fallback').hidden = false; return; }
   map = L.map('map', { zoomControl: false, attributionControl: true, center: BUC, zoom: 15, preferCanvas: true });
@@ -716,7 +761,7 @@ function initMap() {
   canvasR = L.canvas({ padding: .5 }); cellGroup = L.layerGroup().addTo(map);
   loadPaidParking();
   loadOsmParking();
-  map.on('moveend zoomend', () => { renderAll(); scheduleFetch(); });
+  map.on('moveend zoomend', () => { renderAll(); scheduleFetch(); loadOsmParking(); });
   map.on('click', e => openHerePopup(e.latlng));
   drawSpot(); drawSoon();
 }
@@ -820,6 +865,8 @@ function onAct(e) {
       if (map) map.closePopup();
       break;
     case 'where': whereParked(); break;
+    case 'cities': openCities(); break;
+    case 'city': goCity(+d.i2); break;
     case 'soon': announceSoon(); break;
     case 'coming': answerSoon(d.ref); if (map) map.closePopup(); break;
     case 'forget': clearMySpot(); if (map) map.closePopup(); break;
@@ -847,6 +894,7 @@ function onAct(e) {
   }
 }
 document.addEventListener('click', onAct);
+$('#cityQ').addEventListener('input', listCities);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
 $$('.langsel').forEach(s => s.addEventListener('change', e => setLang(e.target.value)));
 $('#aSize').addEventListener('input', e => { a11y.size = +e.target.value; $('#aSizeV').textContent = a11y.size + ' %'; applyA11y(); });

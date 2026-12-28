@@ -8,6 +8,7 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
 ### Adăugat
 - Rapoarte între șoferi fără server propriu, prin relee publice Nostr (cu acord la primul raport; cheie nouă la fiecare raport, dovadă de lucru, expirare 6 h).
+- Acoperire națională: parcările publice din OpenStreetMap pe județe, căutare după oraș cu informații orientative despre plată.
 - „Plec în 5 minute” și răspunsul „Vin”.
 - „Memoria colectivă”: GitHub Actions adună orar rapoartele în `history.json`; sunt publicate doar celulele cu cel puțin 5 rapoarte din 3 zile diferite.
 

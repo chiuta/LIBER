@@ -27,3 +27,11 @@ test('memoria colectivă: publică doar celulele cu destule rapoarte din zile di
   merge(state, [0, 1, 2, 3, 4].map(i => r(i, 'a', i % 3)).concat([0, 1, 2, 3, 4].map(i => r(i, 'b', 0))), now);
   assert.deepEqual(Object.keys(publicView(state).cells), ['a']);
 });
+
+test('OSM: parcarea fără nume primește strada din apropiere; acoperirea include toate județele', async () => {
+  const { toList, COUNTIES } = await import('../tools/fetch-osm.mjs');
+  assert.equal(COUNTIES.length, 42);
+  const p = toList([{ tags: { amenity: 'parking', fee: 'yes' }, lat: 45.1853, lon: 26.0397 },
+    { tags: { highway: 'residential', name: 'Strada Test' }, geometry: [{ lat: 45.1850, lon: 26.0390 }, { lat: 45.1855, lon: 26.0400 }] }]);
+  assert.deepEqual(p[0].slice(2), ['Parcare Strada Test', 0, 1]);
+});

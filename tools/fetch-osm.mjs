@@ -1,59 +1,94 @@
-// LIBER — descarcă din OpenStreetMap parcările cu plată din București. Apache-2.0 — Alexio.
-// Utilizare: node tools/fetch-osm.mjs [iesire.json]   (date © OpenStreetMap, licență ODbL)
-import { writeFileSync } from 'node:fs';
+// LIBER — parcările publice din OpenStreetMap, câte un fișier pe județ. Apache-2.0 — Alexio.
+// Utilizare: node tools/fetch-osm.mjs <director>   (date © OpenStreetMap, licență ODbL)
+// Reîmprospătează doar județele mai vechi de 20 h, în limita a LIBER_BUDGET_MIN minute; restul rămân pentru rularea următoare.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const out = process.argv[2] || 'public/osm-parcari.json';
-// parcările, apoi străzile cu nume aflate la cel mult 200 m de ele
-const q = '[out:json][timeout:60];nwr["amenity"="parking"]["fee"="yes"]["access"!="private"](44.33,25.96,44.55,26.24)->.p;.p out center tags;'
-  + 'way(around.p:200)["highway"~"^(trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian)$"]["name"];out tags geom;';
+// București, Ilfov și împrejurimile primele, apoi restul țării
+export const COUNTIES = 'B IF PH CL AG GR DB IL TR BZ AB AR BC BH BN BR BT BV CJ CS CT CV DJ GJ GL HD HR IS MH MM MS NT OT SB SJ SM SV TL TM VL VN VS'.split(' ');
+const PUBLISHED = 'https://liber.fediverse.ro/app/osm/';
 
-// distanța (în grade de latitudine) de la punct la segmentul a–b
-const K = Math.cos(44.43 * Math.PI / 180);
+function query(c) {
+  const area = c === 'B' ? 'area["ISO3166-2"="RO-B"]->.a;' : `area["ISO3166-2"="RO-${c}"]->.a;`;
+  const filter = c === 'B' ? '["fee"="yes"]["access"!="private"]' : '["access"!~"^(private|no|customers|permit)$"]';
+  return `[out:json][timeout:180];${area}nwr["amenity"="parking"]${filter}(area.a)->.p;.p out center tags;`
+    + 'way(around.p:200)["highway"~"^(trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian)$"]["name"];out tags geom;';
+}
+
+/* indexul segmentelor de stradă pe o grilă, ca să găsim repede strada cea mai apropiată */
+const STEP = .004, K = Math.cos(45.5 * Math.PI / 180);
 function segDist(lat, lon, a, b) {
   const px = (lon - a.lon) * K, py = lat - a.lat, dx = (b.lon - a.lon) * K, dy = b.lat - a.lat;
   const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(px - t * dx, py - t * dy);
 }
-function nearestStreet(lat, lon, streets) {
-  let best = '', min = 200 / 111_200;
-  for (const w of streets) for (let i = 1; i < w.geometry.length; i++) {
-    const d = segDist(lat, lon, w.geometry[i - 1], w.geometry[i]);
-    if (d < min) { min = d; best = w.tags.name; }
+export function toList(elements) {
+  const grid = new Map();
+  for (const w of elements) if (w.tags?.highway && w.geometry) for (let i = 1; i < w.geometry.length; i++) {
+    const a = w.geometry[i - 1], b = w.geometry[i];
+    for (let y = Math.floor(Math.min(a.lat, b.lat) / STEP); y <= Math.floor(Math.max(a.lat, b.lat) / STEP); y++)
+      for (let x = Math.floor(Math.min(a.lon, b.lon) / STEP); x <= Math.floor(Math.max(a.lon, b.lon) / STEP); x++) {
+        const k = y + '_' + x; if (!grid.has(k)) grid.set(k, []); grid.get(k).push([a, b, w.tags.name]);
+      }
   }
-  return best;
+  const nearest = (lat, lon) => {
+    let best = '', min = 200 / 111_200;
+    const y0 = Math.floor(lat / STEP), x0 = Math.floor(lon / STEP);
+    for (let y = y0 - 1; y <= y0 + 1; y++) for (let x = x0 - 1; x <= x0 + 1; x++)
+      for (const [a, b, name] of grid.get(y + '_' + x) || []) { const d = segDist(lat, lon, a, b); if (d < min) { min = d; best = name; } }
+    return best;
+  };
+  return elements.filter(e => e.tags?.amenity === 'parking').map(e => {
+    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
+    if (!lat) return null;
+    const street = e.tags.name ? '' : nearest(lat, lon);
+    return [lat, lon, e.tags.name || (street ? `Parcare ${street}` : 'Parcare'), Number(e.tags.capacity) || 0, e.tags.fee === 'yes' ? 1 : 0];
+  }).filter(Boolean);
 }
 
-async function download() {
+async function download(c) {
   const r = await fetch('https://overpass-api.de/api/interpreter', {
     method: 'POST',
     headers: { 'User-Agent': 'LIBER/1.0 (+https://liber.fediverse.ro)' },
-    body: new URLSearchParams({ data: q }),
-    signal: AbortSignal.timeout(90_000),
+    body: new URLSearchParams({ data: query(c) }),
+    signal: AbortSignal.timeout(200_000),
   });
   if (!r.ok) throw new Error(`Overpass HTTP ${r.status}`);
   const j = await r.json();
-  const streets = j.elements.filter(e => e.tags?.highway && e.geometry);
-  const p = j.elements
-    .filter(e => e.tags?.amenity === 'parking')
-    .map(e => {
-      const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
-      const street = e.tags.name ? '' : nearestStreet(lat, lon, streets);
-      return [lat, lon, e.tags.name || (street && `Parcare ${street}`), Number(e.tags.capacity) || 0];
-    })
-    .filter(x => x[0]);
+  const p = toList(j.elements);
   if (j.remark || !p.length) throw new Error(`răspuns incomplet: ${j.remark || '0 parcări'}`);
   return p;
 }
 
-for (let i = 1; ; i++) {
-  try {
-    const p = await download();
-    writeFileSync(out, JSON.stringify({ at: Date.now(), source: '© OpenStreetMap contributors, ODbL', p }));
-    console.log(`${p.length} parcări → ${out}`);
-    break;
-  } catch (e) {
-    console.error(`încercarea ${i}: ${e.message}`);
-    if (i === 3) process.exit(1);
-    await new Promise(res => setTimeout(res, i * 30_000));
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+const read = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
+function writeIndex(dir) {
+  const files = {};
+  for (const c of COUNTIES) {
+    const d = read(`${dir}/${c}.json`); if (!d?.p?.length) continue;
+    const la = d.p.map(x => x[0]), lo = d.p.map(x => x[1]);
+    files[c] = { b: [Math.min(...la), Math.min(...lo), Math.max(...la), Math.max(...lo)], n: d.p.length, at: d.at };
   }
+  writeFileSync(`${dir}/index.json`, JSON.stringify({ source: '© OpenStreetMap contributors, ODbL', files }));
+  return Object.keys(files).length;
+}
+
+if (process.argv[1]?.endsWith('fetch-osm.mjs')) {
+  const dir = process.argv[2] || 'public/osm';
+  mkdirSync(dir, { recursive: true });
+  const end = Date.now() + (Number(process.env.LIBER_BUDGET_MIN) || 12) * 60_000;
+  let failures = 0;
+  for (const c of COUNTIES) {
+    const file = `${dir}/${c}.json`;
+    let old = read(file);
+    if (!old) try { const r = await fetch(PUBLISHED + c + '.json'); if (r.ok) { old = await r.json(); writeFileSync(file, JSON.stringify(old)); } } catch {}
+    if (old && Date.now() - old.at < 20 * 3600_000) continue;
+    if (Date.now() > end || failures >= 5) continue;
+    try {
+      const p = await download(c);
+      writeFileSync(file, JSON.stringify({ at: Date.now(), p }));
+      console.log(`${c}: ${p.length} parcări`); failures = 0;
+      await sleep(5000);
+    } catch (e) { console.error(`${c}: ${e.message}`); failures++; await sleep(30_000); }
+  }
+  console.log(`județe disponibile: ${writeIndex(dir)}/${COUNTIES.length}`);
 }

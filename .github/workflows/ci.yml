@@ -190,21 +190,18 @@ jobs:
         with:
           node-version: 24
 
-      - name: Parcări din OpenStreetMap
-        env:
-          HOURLY: ${{ github.event.schedule == '41 * * * *' }}
-        run: |
-          # la rularea orară sau dacă Overpass nu răspunde, păstrăm fișierul publicat anterior
-          { [ "$HOURLY" != true ] && node tools/fetch-osm.mjs _pages/app/osm-parcari.json; } \
-            || curl -fsS -o _pages/app/osm-parcari.json https://liber.fediverse.ro/app/osm-parcari.json \
-            || echo "::warning::Fără date OpenStreetMap la această publicare."
-
       - name: Starea memoriei colective
         uses: actions/cache@v4
         with:
           path: .liber-state
           key: liber-state-${{ github.run_id }}
           restore-keys: liber-state-
+
+      - name: Parcări din OpenStreetMap (pe județe)
+        run: |
+          # reîmprospătează treptat județele mai vechi de 20 h; restul vin din cache
+          node tools/fetch-osm.mjs .liber-state/osm || echo "::warning::Fără date noi din OpenStreetMap."
+          mkdir -p _pages/app/osm && cp .liber-state/osm/*.json _pages/app/osm/
 
       - name: Rapoarte de pe releele Nostr → history.json
         run: |
