@@ -4,6 +4,11 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## Toată țara pe hartă (2026-12-28)
+
+- Harta pornește cu toată România; parcările sunt grupate în funcție de zoom (inel colorat după tarif), apoi apar individual de la zoom 14.
+- Surse noi: parcările cu barieră din Cluj-Napoca (Primăria Cluj-Napoca) și străzile cu plată din Arad (Recons, prin arad-parking-data).
+
 ## Contribuții de la utilizatori (2026-12-28)
 
 - Buton „Știu cum se parchează aici”: localitate, informație și fotografia panoului, trimise prin aplicația de e-mail sau mesaje a utilizatorului (fără server).
