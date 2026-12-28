@@ -6,6 +6,8 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
 ## [Nepublicat]
 
+- Informații de parcare adăugate pentru localități rămase fără date, din TPARK, lista Digi și site-urile primăriilor (28.12.2026).
+
 - Străzi din Sectoarele 1 și 5 care trec la parcare de reședință, marcate separat; panou „Reguli pe sectoare” cu surse (verificat 28.12.2026).
 
 - Parcările din OpenStreetMap sunt colorate după tarif (gratuit, plată la sector, plată la Primăria Capitalei, cu plată, necunoscut); în București apar toate parcările publice, plus străzile cu plată anunțate de Sectorul 6.
