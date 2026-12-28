@@ -4,6 +4,10 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## Intimitate: relee doar cu acord (2026-12-28)
+
+- Nicio conexiune la releele Nostr înainte de acordul explicit; buton „Pornește rapoartele live”; oprirea din Setări închide conexiunile.
+
 ## Toată țara pe hartă (2026-12-28)
 
 - Harta pornește cu toată România; parcările sunt grupate în funcție de zoom (inel colorat după tarif), apoi apar individual de la zoom 14.
