@@ -596,11 +596,26 @@ function renderStatus() {
   const col = colors(); $('#lgG').style.background = col.g; $('#lgY').style.background = col.y; $('#lgR').style.background = col.r; $('#lgP').style.background = col.p;
   updateDetUI();
 }
+/* parcările cu plată ale PMB (linii albastre), din parcari.geojson dacă există */
+function loadPaidParking() {
+  fetch('parcari.geojson').then(r => r.ok ? r.json() : null).then(g => {
+    if (!g) return;
+    const nav = (ll) => `<br><a href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat},${ll.lng}" target="_blank" rel="noopener">${esc(t('navigate'))}</a>`;
+    const blue = { color: '#1d4ed8', weight: 4, fillColor: '#2563eb', fillOpacity: .85 };
+    L.geoJSON(g, {
+      style: () => blue,
+      pointToLayer: (f, ll) => L.circleMarker(ll, { ...blue, color: '#fff', weight: 2, radius: 8 }),
+      onEachFeature: (f, l) => l.bindPopup(() => { const p = f.properties || {}, ll = l.getLatLng ? l.getLatLng() : l.getBounds().getCenter();
+        return `<b>P ${esc(p.name || '')}</b>${p.locuri ? `<br>${Number(p.locuri) || ''} 🅿` : ''}${nav(ll)}`; })
+    }).addTo(map);
+  }).catch(() => {});
+}
 function initMap() {
   if (!window.L) { $('#map').hidden = true; $('#fallback').hidden = false; return; }
   map = L.map('map', { zoomControl: false, attributionControl: true, center: BUC, zoom: 15, preferCanvas: true });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   canvasR = L.canvas({ padding: .5 }); cellGroup = L.layerGroup().addTo(map);
+  loadPaidParking();
   map.on('moveend zoomend', () => { renderAll(); scheduleFetch(); });
   map.on('click', e => openHerePopup(e.latlng));
   drawSpot();
