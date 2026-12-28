@@ -4,6 +4,10 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## Contribuții de la utilizatori (2026-12-28)
+
+- Buton „Știu cum se parchează aici”: localitate, informație și fotografia panoului, trimise prin aplicația de e-mail sau mesaje a utilizatorului (fără server).
+
 ## [Nepublicat]
 
 - Informații de parcare adăugate pentru localități rămase fără date, din TPARK, lista Digi și site-urile primăriilor (28.12.2026).
