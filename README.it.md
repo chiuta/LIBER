@@ -2,12 +2,17 @@
 
 # LIBER — dov'è un parcheggio libero *adesso*?
 
-**Versione: 1.0.0 · Ultimo aggiornamento: 27 dicembre 2026**
+**Versione: 1.0.0 · Ultimo aggiornamento: 29 dicembre 2026**
 
-LIBER è un'app comunitaria che mostra, in tempo reale, dove un posto auto è
-*probabilmente* libero. Parte da **Bucarest** — la prima città — ma niente in
-essa è legato a Bucarest: funziona ovunque sulla Terra, in qualsiasi strada, dal
-primo segnalamento in poi.
+LIBER è una mappa comunitaria dei parcheggi, con un modo sperimentale per dire agli altri automobilisti dove un posto è *probabilmente* libero. Copre **la Romania, gli altri paesi dello Spazio economico europeo e la Svizzera**.
+
+- Le posizioni dei parcheggi vengono da **OpenStreetMap**. Fuori dalla Romania sono circa **2,56 milioni**, aggiornate ogni settimana (dati del 29 dicembre 2026).
+- Per la maggior parte (**circa il 72%** fuori dalla Romania) la **tariffa è sconosciuta**. I dati sono parziali e non ufficiali: controlla i cartelli.
+- **I posti liberi in tempo reale dipendono interamente dalle segnalazioni degli utenti.** Dove nessuno segnala, non c’è nulla in diretta.
+- **Solo per la Romania:** dati per distretto, tratti di strada a pagamento, regole dei settori di Bucarest e informazioni locali sul pagamento.
+- L’Irlanda del Nord è inclusa (tramite l’estratto dell’Irlanda); i territori francesi d’oltremare no.
+
+Il sito pubblicato accetta segnalazioni di rete solo nella zona della mappa (un rettangolo da 27° a 81° N e da 32° O a 35° E); un server proprio le accetta ovunque.
 
 È composta da due parti che funzionano anche da sole:
 
@@ -33,7 +38,7 @@ parcheggio servono soprattutto a **pagare**. Alcune città mostrano i posti
 liberi nei parcheggi che gestiscono (per esempio a sbarra); per la strada
 l’informazione di solito manca.
 
-LIBER è prima di tutto una **mappa libera dei parcheggi in Romania**, con
+LIBER è prima di tutto una **mappa libera dei parcheggi in Romania, nel SEE e in Svizzera**, con
 gratis e a pagamento dove noto. Le segnalazioni di posti liberi tra
 automobilisti sono un **esperimento**: funzionano solo dove segnalano in
 abbastanza, e una singola segnalazione anonima è “non confermata”.

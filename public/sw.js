@@ -5,7 +5,7 @@
  * La schimbarea versiunii, cache-urile vechi sunt șterse. */
 'use strict';
 const VERSION = '1.0.0';
-const CACHE = 'liber-' + VERSION + '-25';
+const CACHE = 'liber-' + VERSION + '-27';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './nostr.js', './icon-192.png', './apple-touch-icon.png', './orase.json', './surse.json', './osm/index.json', './osm/B.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.pathname.includes('/api/') || url.pathname === '/health') return; // doar rețea
+  if (url.pathname.includes('/api/') || url.pathname === '/health' || url.pathname.endsWith('/live-eu.json')) return; // doar rețea
   const own = url.origin === self.location.origin;
   const isApp = own && (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/'));
   if (isApp) {

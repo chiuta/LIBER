@@ -2,12 +2,17 @@
 
 # LIBER — ¿dónde hay un sitio para aparcar *ahora mismo*?
 
-**Versión: 1.0.0 · Última actualización: 27 de diciembre de 2026**
+**Versión: 1.0.0 · Última actualización: 29 de diciembre de 2026**
 
-LIBER es una aplicación comunitaria que muestra, en tiempo real, dónde hay
-*probablemente* una plaza de aparcamiento libre. Empieza por **Bucarest** — la
-primera ciudad — pero nada en ella está atado a Bucarest: funciona en cualquier
-lugar del planeta, en cualquier calle, desde el primer aviso en adelante.
+LIBER es un mapa comunitario de aparcamientos, con una forma experimental de avisar a otros conductores de dónde hay *probablemente* un sitio libre. Cubre **Rumanía, los demás países del Espacio Económico Europeo y Suiza**.
+
+- Las ubicaciones de los aparcamientos vienen de **OpenStreetMap**. Fuera de Rumanía hay unos **2,56 millones**, actualizados cada semana (cifras del 29 de diciembre de 2026).
+- En la mayoría (**alrededor del 72 %** fuera de Rumanía) la **tarifa es desconocida**. Los datos son parciales y no oficiales: mira las señales.
+- **Los sitios libres en tiempo real dependen por completo de los avisos de los usuarios.** Donde nadie avisa, no hay nada en directo.
+- **Solo para Rumanía:** datos por distrito, tramos de calle de pago, normas de los sectores de Bucarest e información local de pago.
+- Irlanda del Norte está incluida (mediante el extracto de Irlanda); los territorios franceses de ultramar no.
+
+El sitio publicado solo acepta avisos de la red dentro de la zona del mapa (un rectángulo de 27° a 81° N y de 32° O a 35° E); un servidor propio los acepta en cualquier lugar.
 
 Consta de dos partes que también funcionan por separado:
 
@@ -33,7 +38,7 @@ aplicaciones de aparcamiento sirven sobre todo para **pagar**. Algunas ciudades
 muestran las plazas libres de los aparcamientos que gestionan (por ejemplo, con
 barrera); en la calle la información suele faltar.
 
-LIBER es ante todo un **mapa libre del aparcamiento en Rumanía**, con gratuito y
+LIBER es ante todo un **mapa libre del aparcamiento en Rumanía, el EEE y Suiza**, con gratuito y
 de pago donde se sabe. Los avisos de sitios libres entre conductores son un
 **experimento**: solo funcionan donde avisan suficientes personas, y un aviso
 anónimo aislado aparece «sin confirmar».

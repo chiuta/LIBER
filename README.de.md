@@ -2,12 +2,17 @@
 
 # LIBER — wo ist *jetzt gerade* ein freier Parkplatz?
 
-**Version: 1.0.0 · Letzte Aktualisierung: 27. Dezember 2026**
+**Version: 1.0.0 · Letzte Aktualisierung: 29. Dezember 2026**
 
-LIBER ist eine Community-App, die in Echtzeit zeigt, wo ein Parkplatz
-*wahrscheinlich* frei ist. Sie beginnt mit **Bukarest** — der ersten Stadt —,
-aber nichts an ihr ist an Bukarest gebunden: Sie funktioniert überall auf der
-Welt, in jeder Straße, ab der ersten Meldung.
+LIBER ist eine gemeinschaftliche Parkkarte mit einer experimentellen Möglichkeit, anderen Fahrern zu melden, wo *wahrscheinlich* ein Platz frei ist. Sie deckt **Rumänien, die übrigen Länder des Europäischen Wirtschaftsraums und die Schweiz** ab.
+
+- Die Parkplatzstandorte stammen aus **OpenStreetMap**. Außerhalb Rumäniens sind es etwa **2,56 Millionen**, wöchentlich aktualisiert (Stand 29. Dezember 2026).
+- Bei den meisten (**etwa 72 %** außerhalb Rumäniens) ist der **Tarif unbekannt**. Die Daten sind unvollständig und inoffiziell: Schilder beachten.
+- **Freie Plätze in Echtzeit hängen ganz von den Meldungen der Nutzer ab.** Wo niemand meldet, gibt es nichts Aktuelles zu sehen.
+- **Nur für Rumänien:** Daten nach Kreisen, gebührenpflichtige Straßenabschnitte, Regeln der Bukarester Sektoren und örtliche Zahlungsinformationen.
+- Nordirland ist enthalten (über den Irland-Auszug); die französischen Überseegebiete nicht.
+
+Die veröffentlichte Seite nimmt Netzmeldungen nur innerhalb der Kartenzone an (ein Rechteck von 27° bis 81° N und 32° W bis 35° O); ein eigener Server nimmt sie überall an.
 
 Sie besteht aus zwei Teilen, die auch unabhängig voneinander funktionieren:
 
@@ -32,7 +37,7 @@ Park-Apps dienen vor allem zum **Bezahlen**. Manche Städte zeigen freie Plätze
 auf selbst verwalteten Parkplätzen (etwa mit Schranke); für die Straße fehlt die
 Information meist.
 
-LIBER ist zuerst eine **freie Parkkarte Rumäniens**, mit kostenlos und
+LIBER ist zuerst eine **freie Parkkarte für Rumänien, den EWR und die Schweiz**, mit kostenlos und
 gebührenpflichtig, soweit bekannt. Meldungen freier Plätze zwischen Fahrern sind
 ein **Experiment**: Sie funktionieren nur, wo genug Fahrer melden, und eine
 einzelne anonyme Meldung gilt als „unbestätigt“.

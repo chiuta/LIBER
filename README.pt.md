@@ -2,12 +2,17 @@
 
 # LIBER — onde há um lugar de estacionamento livre *agora*?
 
-**Versão: 1.0.0 · Última atualização: 27 de dezembro de 2026**
+**Versão: 1.0.0 · Última atualização: 29 de dezembro de 2026**
 
-O LIBER é uma aplicação comunitária que mostra, em tempo real, onde um lugar de
-estacionamento está *provavelmente* livre. Começa por **Bucareste** — a primeira
-cidade — mas nada nela está preso a Bucareste: funciona em qualquer ponto da
-Terra, em qualquer rua, a partir do primeiro aviso.
+O LIBER é um mapa comunitário do estacionamento, com uma forma experimental de avisar outros condutores de onde há *provavelmente* um lugar livre. Abrange **a Roménia, os outros países do Espaço Económico Europeu e a Suíça**.
+
+- As localizações dos parques vêm do **OpenStreetMap**. Fora da Roménia são cerca de **2,56 milhões**, atualizadas semanalmente (números de 29 de dezembro de 2026).
+- Na maioria (**cerca de 72%** fora da Roménia) o **tarifário é desconhecido**. Os dados são parciais e não oficiais: veja a sinalização.
+- **Os lugares livres em tempo real dependem totalmente dos avisos dos utilizadores.** Onde ninguém avisa, não há nada em direto.
+- **Apenas para a Roménia:** dados por distrito, troços de rua pagos, regras dos setores de Bucareste e informações locais de pagamento.
+- A Irlanda do Norte está incluída (através do extrato da Irlanda); os territórios ultramarinos franceses não.
+
+O site publicado só aceita avisos da rede dentro da zona do mapa (um retângulo de 27° a 81° N e de 32° O a 35° E); um servidor próprio aceita-os em qualquer lugar.
 
 É composta por duas partes que também funcionam sozinhas:
 
@@ -32,7 +37,7 @@ aplicações de estacionamento servem sobretudo para **pagar**. Algumas cidades
 mostram os lugares livres dos parques que gerem (por exemplo, com cancela); na
 rua a informação costuma faltar.
 
-O LIBER é antes de mais um **mapa livre do estacionamento na Roménia**, com
+O LIBER é antes de mais um **mapa livre do estacionamento na Roménia, no EEE e na Suíça**, com
 grátis e pago quando se sabe. Os avisos de lugares livres entre condutores são
 uma **experiência**: só funcionam onde há condutores suficientes, e um único
 aviso anónimo aparece “por confirmar”.

@@ -26,5 +26,11 @@ Third-party components used by the client application (public/):
   * OpenStreetMap map tiles and data — ODbL 1.0 — https://www.openstreetmap.org/copyright
     © OpenStreetMap contributors
 
+  * City names: GeoNames — CC BY 4.0 — https://www.geonames.org/
+
+  * Parking zones and live free spaces: municipal and national open data,
+    each with its own licence and attribution, shown in the app next to
+    the data (see tools/zones-eu.mjs and tools/live-eu.mjs).
+
 The server (server/) has no third-party runtime dependencies; it uses
 only the Node.js standard library.

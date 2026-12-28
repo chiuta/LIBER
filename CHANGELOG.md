@@ -4,6 +4,13 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## 2026-12-29 — Europa: căutare, zone cu plată, locuri libere
+
+- Căutare de orașe din SEE și Elveția (GeoNames, CC BY 4.0).
+- Zone de parcare din date publice (Berlin, Wien, København, Karlsruhe, München, Grenoble, Helsinki, Țările de Jos).
+- Locuri libere din surse publice (Finlanda, Germania, Gdańsk, Málaga, Tirolul de Sud, Cork), cu ora măsurătorii; valorile vechi sunt ascunse.
+- Texte actualizate pe pagina de prezentare și în README.
+
 ## 2026-12-29 — Spațiul Economic European și Elveția
 
 - Parcările din OpenStreetMap, pe plăci de 1°, actualizate săptămânal.

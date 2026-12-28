@@ -2,12 +2,17 @@
 
 # LIBER — where is a free parking spot *right now*?
 
-**Version: 1.0.0 · Last updated: 27 December 2026**
+**Version: 1.0.0 · Last updated: 29 December 2026**
 
-LIBER is a community app that shows, in real time, where a parking spot is
-*probably* free. It starts with **Bucharest** — the first city — but nothing in
-it is tied to Bucharest: it works anywhere on Earth, on any street, from the
-first report onwards.
+LIBER is a community parking map with an experimental way to tell other drivers where a spot is *probably* free. It covers **Romania, the other countries of the European Economic Area and Switzerland**.
+
+- Parking locations come from **OpenStreetMap**. Outside Romania there are about **2.56 million** of them, refreshed weekly (figures of 29 December 2026).
+- For most of them (**about 72%** outside Romania) the **tariff is unknown**. The data is incomplete and unofficial: check the signs.
+- **Live free spots depend entirely on users reporting them.** Where nobody reports, there is nothing live to show.
+- **Romania only:** county data, paid street sections, Bucharest sector rules and local payment information.
+- Northern Ireland is included (through the Ireland extract); French overseas territories are not.
+
+The published site accepts network reports only inside the map zone (a rectangle from 27° to 81° N and 32° W to 35° E); your own server accepts them anywhere.
 
 It is made of two parts that also work on their own:
 
@@ -31,7 +36,7 @@ apps are mostly built for **paying**. Some cities show free spaces in the car
 parks they manage (for example barrier car parks); for the street the
 information is usually missing.
 
-LIBER is first of all a **free and open parking map of Romania**, showing free
+LIBER is first of all a **free and open parking map of Romania, the EEA and Switzerland**, showing free
 and paid where known. Driver-to-driver reporting of free spots is an
 **experiment**: it only works where enough drivers report, and a single
 anonymous report is shown as “not confirmed”.

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 1 * * *' # zilnic: date noi din OpenStreetMap
-    - cron: '41 * * * *' # orar: rapoartele de pe releele Nostr → history.json
+    - cron: '4,19,34,49 * * * *' # la 15 minute: locuri libere (Europa) și rapoartele Nostr → history.json
 
 permissions:
   contents: read
@@ -135,7 +135,7 @@ jobs:
 
   docker:
     name: Build imagine Docker
-    if: github.event.schedule != '41 * * * *'
+    if: github.event.schedule != '4,19,34,49 * * * *'
     runs-on: ubuntu-26.04
     needs: test
     steps:
@@ -208,6 +208,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download date-europa -p europa.tar.gz && tar xzf europa.tar.gz -C _pages/app/osm || echo "::warning::Fără date pentru Europa."
+
+      - name: Orașe din SEE și Elveția (GeoNames, CC BY 4.0)
+        run: |
+          if [ -z "$(find .liber-state/localitati-eu.json -mmin -10000 2>/dev/null)" ]; then
+            node tools/localitati-eu.mjs .liber-state/localitati-eu.json || echo "::warning::Fără date noi despre orașe."
+          fi
+          [ -f .liber-state/localitati-eu.json ] && cp .liber-state/localitati-eu.json _pages/app/osm/ || echo "::warning::Fără lista de orașe europene."
+
+      - name: Zone de parcare cu plată (SEE + CH)
+        run: |
+          if [ -z "$(find .liber-state/zones/index.json -mmin -10000 2>/dev/null)" ]; then
+            node tools/zones-eu.mjs .liber-state/zones || echo "::warning::Fără date noi despre zone."
+          fi
+          if [ -f .liber-state/zones/index.json ]; then mkdir -p _pages/app/zones && cp .liber-state/zones/*.json _pages/app/zones/; fi
+
+      - name: Locuri libere în timp real (Europa)
+        timeout-minutes: 5
+        run: node tools/live-eu.mjs _pages/app/live-eu.json || echo "::warning::Fără date live pentru Europa."
 
       - name: Rapoarte de pe releele Nostr → history.json
         run: |

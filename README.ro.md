@@ -2,12 +2,17 @@
 
 # LIBER — unde e un loc de parcare liber *acum*?
 
-**Versiune: 1.0.0 · Ultima actualizare: 27 decembrie 2026**
+**Versiune: 1.0.0 · Ultima actualizare: 29 decembrie 2026**
 
-LIBER este o aplicație comunitară care arată, în timp real, unde e *probabil*
-un loc de parcare liber. Începe cu **București** — primul oraș — dar nimic din
-ea nu este legat de București: funcționează oriunde pe Pământ, pe orice stradă,
-de la prima raportare încolo.
+LIBER este o hartă comunitară a parcărilor, cu o modalitate experimentală de a le spune altor șoferi unde e *probabil* un loc liber. Acoperă **România, celelalte țări din Spațiul Economic European și Elveția**.
+
+- Locațiile parcărilor vin din **OpenStreetMap**. În afara României sunt circa **2,56 milioane**, actualizate săptămânal (cifre din 29 decembrie 2026).
+- Pentru cele mai multe (**circa 72%** în afara României) **tariful este necunoscut**. Datele sunt parțiale și neoficiale: verifică panourile.
+- **Locurile libere în timp real depind în întregime de raportările utilizatorilor.** Unde nu raportează nimeni, nu există nimic live de arătat.
+- **Doar pentru România:** datele pe județe, porțiunile de stradă cu plată, regulile pe sectoare din București și informațiile locale de plată.
+- Irlanda de Nord este inclusă (prin extrasul pentru Irlanda); teritoriile franceze de peste mări nu sunt.
+
+Site-ul publicat acceptă rapoarte din rețea doar în zona hărții (un dreptunghi între 27° și 81° N și între 32° V și 35° E); un server propriu le acceptă oriunde.
 
 Este alcătuită din două părți care merg și separat:
 
@@ -32,7 +37,7 @@ parcare. Aplicațiile de parcare sunt făcute mai ales pentru **plată**. Unele
 orașe arată locurile libere din parcările pe care le administrează (de exemplu
 cu barieră), iar pe stradă informația lipsește de cele mai multe ori.
 
-LIBER este în primul rând o **hartă liberă a parcărilor din România**, cu
+LIBER este în primul rând o **hartă liberă a parcărilor din România, SEE și Elveția**, cu
 gratuit și plătit acolo unde se știe. Raportarea locurilor libere între șoferi
 este un **experiment**: funcționează doar unde sunt destui șoferi care
 raportează, iar un singur raport anonim apare ca „neconfirmat”.

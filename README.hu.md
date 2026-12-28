@@ -2,12 +2,17 @@
 
 # LIBER — hol van *most* egy szabad parkolóhely?
 
-**Verzió: 1.0.0 · Utolsó frissítés: 2026. december 27.**
+**Verzió: 1.0.0 · Utolsó frissítés: 2026. december 29.**
 
-A LIBER egy közösségi alkalmazás, amely valós időben mutatja, hol *valószínűleg*
-szabad egy parkolóhely. **Bukaresttel** indul — ez az első város —, de semmi
-sem köti Bukaresthez: a Föld bármely pontján, bármely utcában működik, az első
-bejelentéstől kezdve.
+A LIBER közösségi parkolótérkép, kísérleti lehetőséggel arra, hogy jelezze a többi sofőrnek, hol van *valószínűleg* szabad hely. **Romániát, az Európai Gazdasági Térség többi országát és Svájcot** fedi le.
+
+- A parkolók helye az **OpenStreetMapből** származik. Románián kívül körülbelül **2,56 millió** van, hetente frissítve (2026. december 29-i adatok).
+- A legtöbbnél (Románián kívül **kb. 72%-nál**) a **díjszabás ismeretlen**. Az adatok hiányosak és nem hivatalosak: nézze meg a táblákat.
+- **Az élő szabad helyek teljes egészében a felhasználók jelzéseitől függenek.** Ahol senki sem jelez, nincs mit élőben mutatni.
+- **Csak Romániára:** megyénkénti adatok, fizetős utcaszakaszok, a bukaresti kerületek szabályai és helyi fizetési információk.
+- Észak-Írország benne van (az írországi kivonat révén); a francia tengerentúli területek nincsenek.
+
+A közzétett oldal csak a térképzónán belül fogad el hálózati jelzéseket (a 27° és 81° É, illetve 32° Ny és 35° K közötti téglalapban); a saját szerver bárhol elfogadja őket.
 
 Két részből áll, amelyek külön-külön is működnek:
 
@@ -33,7 +38,7 @@ A parkolóalkalmazások főként **fizetésre** szolgálnak. Egyes városok muta
 szabad helyeket az általuk kezelt (például sorompós) parkolókban; az utcára
 vonatkozó információ többnyire hiányzik.
 
-A LIBER elsősorban **Románia szabad parkolótérképe**, az ingyenes és fizetős
+A LIBER elsősorban **Románia, az EGT és Svájc szabad parkolótérképe**, az ingyenes és fizetős
 jelzéssel, ahol ismert. A sofőrök közötti szabadhely-jelzés **kísérlet**: csak
 ott működik, ahol elegen jeleznek, és egyetlen névtelen jelzés „nem
 megerősített”.
