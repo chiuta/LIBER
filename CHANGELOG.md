@@ -4,6 +4,10 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## 2026-12-28 — contur corect după confirmare
+
+- Celula confirmată nu mai rămâne cu contur punctat.
+
 ## 2026-12-28 — protecție contra rapoartelor false, texte corectate
 
 - O celulă se colorează abia de la două rapoarte din rețea; unul singur apare „neconfirmat”.

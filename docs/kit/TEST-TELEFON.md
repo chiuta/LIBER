@@ -1,5 +1,7 @@
 # Test pe telefoane reale
 
+Ai nevoie de două telefoane și un al treilea dispozitiv. Rapoartele de probă apar pe harta publică: fă testul într-o parcare reală, cu locuri cu adevărat libere.
+
 Android (APK din GitHub) și iOS (PWA din Safari: Partajează → Adaugă pe ecranul principal). Aplicația nativă iOS este nesemnată.
 
 | Pas | Ce trebuie să se întâmple | Android | iOS |
@@ -8,7 +10,8 @@ Android (APK din GitHub) și iOS (PWA din Safari: Partajează → Adaugă pe ecr
 | Înainte de acord | apare butonul „Pornește rapoartele live” | | |
 | „Nu” la partajare | rapoartele rămân numai pe telefon | | |
 | „Da”, apoi „Loc liber aici” | pe al doilea telefon apare contur punctat „neconfirmat” | | |
-| Același raport de pe al doilea telefon | celula devine verde pe ambele, în câteva secunde | | |
+| Același raport de pe al doilea telefon | ambele telefoane văd celula verde (fiecare are și raportul propriu) | | |
+| Al treilea dispozitiv (poate fi un calculator), cu rapoartele pornite | celulă verde plină, fără contur punctat: confirmată din două rapoarte din rețea | | |
 | Timp până la trimitere | sub 5 secunde (dovada de lucru) | | |
 | Locația mea și ghidare | poziție corectă, traseu | | |
 | Fără internet | aplicația se deschide | | |

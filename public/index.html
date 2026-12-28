@@ -877,7 +877,7 @@ function mergedSummaries(bb) {
 function colors() { const hc = document.documentElement.classList.contains('hc'); return hc ? { g: '#00e676', y: '#ffea00', r: '#ff1744', p: '#b0bec5' } : { g: '#2ecc71', y: '#f1c40f', r: '#e74c3c', p: '#5c7a99' }; }
 function colorFor(s) { const c = colors(); if (s.n > 0) return s.score > .3 ? c.g : s.score < -.3 ? c.r : c.y; return s.pred != null ? c.p : null; }
 function styleFor(s) { if (s.unconf && !s.n) return { color: colors().p, weight: 1.5, dashArray: '3 3', fillColor: colors().p, fillOpacity: .08 };
-  const col = colorFor(s); if (!col) return null; if (s.n > 0) return { color: col, weight: 1, fillColor: col, fillOpacity: Math.min(.75, .35 + Math.abs(s.score) * .2) }; return { color: col, weight: .5, fillColor: col, fillOpacity: .08 + .4 * s.pred }; }
+  const col = colorFor(s); if (!col) return null; if (s.n > 0) return { dashArray: null, color: col, weight: 1, fillColor: col, fillOpacity: Math.min(.75, .35 + Math.abs(s.score) * .2) }; return { dashArray: null, color: col, weight: .5, fillColor: col, fillOpacity: .08 + .4 * s.pred }; }
 function ago(ts) { if (!ts) return '—'; const m = (Date.now() - ts) / 60000; if (m < 1) return t('tNow'); if (m < 60) return t('tMin', { n: Math.round(m) }); return t('tH', { n: Math.round(m / 60) }); }
 function cellInfo(s, id) { return `${s.n ? `${esc(t('score'))}: ${s.score.toFixed(2)} · ${s.n} ${esc(t('reports'))}<br>${esc(t('last'))}: ${esc(ago(s.last))}` : esc(t(s.unconf ? 'unconf' : 'noLive'))}${s.pred != null ? `<br>${esc(t('pred'))}: ${Math.round(s.pred * 100)} % (${esc(t('basedOn', { n: s.predN }))})` : ''}`; }
 function drawCell(id, s, flash) {
