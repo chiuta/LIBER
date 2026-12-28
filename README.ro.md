@@ -7,6 +7,7 @@
 LIBER este o hartă comunitară a parcărilor, cu o modalitate experimentală de a le spune altor șoferi unde e *probabil* un loc liber. Acoperă **România, celelalte țări din Spațiul Economic European și Elveția**.
 
 - Locațiile parcărilor vin din **OpenStreetMap**. În afara României sunt circa **2,56 milioane**, actualizate săptămânal (cifre din 29 decembrie 2026).
+- În SEE și Elveția poți căuta orașe (GeoNames, CC BY 4.0), vezi zonele de parcare publicate de peste 120 de localități și, în câteva locuri, locurile libere în timp real, cu ora măsurătorii.
 - Pentru cele mai multe (**circa 72%** în afara României) **tariful este necunoscut**. Datele sunt parțiale și neoficiale: verifică panourile.
 - **Locurile libere în timp real depind în întregime de raportările utilizatorilor.** Unde nu raportează nimeni, nu există nimic live de arătat.
 - **Doar pentru România:** datele pe județe, porțiunile de stradă cu plată, regulile pe sectoare din București și informațiile locale de plată.

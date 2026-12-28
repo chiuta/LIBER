@@ -7,6 +7,7 @@
 LIBER est une carte communautaire du stationnement, avec un moyen expérimental d’indiquer aux autres conducteurs où une place est *probablement* libre. Elle couvre **la Roumanie, les autres pays de l’Espace économique européen et la Suisse**.
 
 - Les emplacements des parkings viennent d’**OpenStreetMap**. Hors Roumanie, il y en a environ **2,56 millions**, actualisés chaque semaine (chiffres du 29 décembre 2026).
+- Dans l'EEE et en Suisse, on peut aussi chercher une ville (GeoNames, CC BY 4.0), voir les zones de stationnement publiées par plus de 120 communes et, à quelques endroits, les places libres en direct avec l'heure de mesure.
 - Pour la plupart (**environ 72 %** hors Roumanie), le **tarif est inconnu**. Les données sont partielles et non officielles : vérifiez les panneaux.
 - **Les places libres en direct dépendent entièrement des signalements des utilisateurs.** Là où personne ne signale, il n’y a rien en direct.
 - **Roumanie uniquement :** données par département, tronçons de rue payants, règles des secteurs de Bucarest et informations locales de paiement.

@@ -7,6 +7,7 @@
 LIBER è una mappa comunitaria dei parcheggi, con un modo sperimentale per dire agli altri automobilisti dove un posto è *probabilmente* libero. Copre **la Romania, gli altri paesi dello Spazio economico europeo e la Svizzera**.
 
 - Le posizioni dei parcheggi vengono da **OpenStreetMap**. Fuori dalla Romania sono circa **2,56 milioni**, aggiornate ogni settimana (dati del 29 dicembre 2026).
+- Nel SEE e in Svizzera puoi anche cercare le città (GeoNames, CC BY 4.0), vedere le zone di sosta pubblicate da oltre 120 comuni e, in alcuni luoghi, i posti liberi in tempo reale con l'ora della misura.
 - Per la maggior parte (**circa il 72%** fuori dalla Romania) la **tariffa è sconosciuta**. I dati sono parziali e non ufficiali: controlla i cartelli.
 - **I posti liberi in tempo reale dipendono interamente dalle segnalazioni degli utenti.** Dove nessuno segnala, non c’è nulla in diretta.
 - **Solo per la Romania:** dati per distretto, tratti di strada a pagamento, regole dei settori di Bucarest e informazioni locali sul pagamento.

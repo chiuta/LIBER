@@ -7,6 +7,7 @@
 LIBER es un mapa comunitario de aparcamientos, con una forma experimental de avisar a otros conductores de dónde hay *probablemente* un sitio libre. Cubre **Rumanía, los demás países del Espacio Económico Europeo y Suiza**.
 
 - Las ubicaciones de los aparcamientos vienen de **OpenStreetMap**. Fuera de Rumanía hay unos **2,56 millones**, actualizados cada semana (cifras del 29 de diciembre de 2026).
+- En el EEE y Suiza también puedes buscar ciudades (GeoNames, CC BY 4.0), ver las zonas de aparcamiento publicadas por más de 120 municipios y, en algunos lugares, las plazas libres en tiempo real con la hora de medición.
 - En la mayoría (**alrededor del 72 %** fuera de Rumanía) la **tarifa es desconocida**. Los datos son parciales y no oficiales: mira las señales.
 - **Los sitios libres en tiempo real dependen por completo de los avisos de los usuarios.** Donde nadie avisa, no hay nada en directo.
 - **Solo para Rumanía:** datos por distrito, tramos de calle de pago, normas de los sectores de Bucarest e información local de pago.

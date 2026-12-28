@@ -7,6 +7,7 @@
 A LIBER közösségi parkolótérkép, kísérleti lehetőséggel arra, hogy jelezze a többi sofőrnek, hol van *valószínűleg* szabad hely. **Romániát, az Európai Gazdasági Térség többi országát és Svájcot** fedi le.
 
 - A parkolók helye az **OpenStreetMapből** származik. Románián kívül körülbelül **2,56 millió** van, hetente frissítve (2026. december 29-i adatok).
+- Az EGT-ben és Svájcban városokat is kereshetsz (GeoNames, CC BY 4.0), láthatod több mint 120 település parkolási zónáit, és néhány helyen a szabad helyeket valós időben, a mérés idejével.
 - A legtöbbnél (Románián kívül **kb. 72%-nál**) a **díjszabás ismeretlen**. Az adatok hiányosak és nem hivatalosak: nézze meg a táblákat.
 - **Az élő szabad helyek teljes egészében a felhasználók jelzéseitől függenek.** Ahol senki sem jelez, nincs mit élőben mutatni.
 - **Csak Romániára:** megyénkénti adatok, fizetős utcaszakaszok, a bukaresti kerületek szabályai és helyi fizetési információk.

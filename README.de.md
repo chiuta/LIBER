@@ -7,6 +7,7 @@
 LIBER ist eine gemeinschaftliche Parkkarte mit einer experimentellen Möglichkeit, anderen Fahrern zu melden, wo *wahrscheinlich* ein Platz frei ist. Sie deckt **Rumänien, die übrigen Länder des Europäischen Wirtschaftsraums und die Schweiz** ab.
 
 - Die Parkplatzstandorte stammen aus **OpenStreetMap**. Außerhalb Rumäniens sind es etwa **2,56 Millionen**, wöchentlich aktualisiert (Stand 29. Dezember 2026).
+- Im EWR und in der Schweiz kann man auch Städte suchen (GeoNames, CC BY 4.0), die von über 120 Gemeinden veröffentlichten Parkzonen sehen und an einigen Orten freie Plätze in Echtzeit mit Messzeit.
 - Bei den meisten (**etwa 72 %** außerhalb Rumäniens) ist der **Tarif unbekannt**. Die Daten sind unvollständig und inoffiziell: Schilder beachten.
 - **Freie Plätze in Echtzeit hängen ganz von den Meldungen der Nutzer ab.** Wo niemand meldet, gibt es nichts Aktuelles zu sehen.
 - **Nur für Rumänien:** Daten nach Kreisen, gebührenpflichtige Straßenabschnitte, Regeln der Bukarester Sektoren und örtliche Zahlungsinformationen.

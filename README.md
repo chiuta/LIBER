@@ -7,6 +7,7 @@
 LIBER is a community parking map with an experimental way to tell other drivers where a spot is *probably* free. It covers **Romania, the other countries of the European Economic Area and Switzerland**.
 
 - Parking locations come from **OpenStreetMap**. Outside Romania there are about **2.56 million** of them, refreshed weekly (figures of 29 December 2026).
+- In the EEA and Switzerland you can also search for towns (GeoNames, CC BY 4.0), see parking zones published by 120+ towns and, in a few places, live free spaces with the time of measurement.
 - For most of them (**about 72%** outside Romania) the **tariff is unknown**. The data is incomplete and unofficial: check the signs.
 - **Live free spots depend entirely on users reporting them.** Where nobody reports, there is nothing live to show.
 - **Romania only:** county data, paid street sections, Bucharest sector rules and local payment information.
