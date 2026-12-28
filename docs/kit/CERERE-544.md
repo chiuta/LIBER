@@ -25,4 +25,4 @@ Cu mulțumiri,
 [Data]
 
 ---
-Termene (art. 7): răspuns în 10 zile sau cel mult 30 de zile, cu înștiințare în primele 10. Începe cu sectoarele Bucureștiului și cu reședințele de județ; apoi localitățile din `localitati-fara-tarif.csv`.
+Termene (art. 7): răspuns în 10 zile sau cel mult 30 de zile, cu înștiințare în primele 10. Începe cu sectoarele Bucureștiului și cu reședințele de județ; apoi localitățile din `localitati-fara-tarif.csv`. Lista pentru prima etapă este `orase-prioritare.csv`. Adresele vin mai ales din Wikidata și pot fi vechi: verifică-le pe site-ul primăriei dacă un mesaj se întoarce sau nu primești număr de înregistrare.
