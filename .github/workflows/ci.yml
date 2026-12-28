@@ -203,6 +203,12 @@ jobs:
           node tools/fetch-osm.mjs .liber-state/osm || echo "::warning::Fără date noi din OpenStreetMap."
           mkdir -p _pages/app/osm && cp .liber-state/osm/*.json _pages/app/osm/
 
+      - name: Parcări SEE și Elveția (din release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download date-europa -p europa.tar.gz && tar xzf europa.tar.gz -C _pages/app/osm || echo "::warning::Fără date pentru Europa."
+
       - name: Rapoarte de pe releele Nostr → history.json
         run: |
           node tools/aggregate.mjs .liber-state/state.json _pages/app/history.json

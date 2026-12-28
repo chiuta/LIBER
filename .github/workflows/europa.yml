@@ -1,0 +1,102 @@
+name: Parcări SEE și Elveția
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 1' # săptămânal
+
+permissions:
+  contents: read
+
+jobs:
+  tara:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4 # cu grijă față de serverul Geofabrik
+      matrix:
+        tara:
+          - europe/liechtenstein
+          - europe/luxembourg
+          - europe/iceland
+          - europe/malta
+          - europe/cyprus
+          - europe/estonia
+          - europe/latvia
+          - europe/lithuania
+          - europe/slovenia
+          - europe/croatia
+          - europe/bulgaria
+          - europe/greece
+          - europe/hungary
+          - europe/slovakia
+          - europe/czech-republic
+          - europe/austria
+          - europe/switzerland
+          - europe/belgium
+          - europe/netherlands
+          - europe/denmark
+          - europe/norway
+          - europe/sweden
+          - europe/finland
+          - europe/ireland-and-northern-ireland
+          - europe/portugal
+          - europe/azores
+          - africa/canary-islands
+          - europe/spain
+          - europe/italy
+          - europe/poland
+          - europe/france
+          - europe/germany
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: osmium
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Parcările din ${{ matrix.tara }}
+        run: |
+          set -euo pipefail
+          nume=$(basename '${{ matrix.tara }}')
+          curl -fsSL --retry 3 -A 'LIBER/1.0 (+https://liber.fediverse.ro)' -o tara.pbf "https://download.geofabrik.de/${{ matrix.tara }}-latest.osm.pbf"
+          osmium tags-filter tara.pbf nwr/amenity=parking -o p.pbf
+          mkdir out
+          osmium export p.pbf -f geojsonseq --add-unique-id=type_id --geometry-types=point,polygon | node tools/europa.mjs convert > "out/$nume.ndjson"
+          wc -l out/*
+          echo "NUME=$nume" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tara-${{ env.NUME }}
+          path: out/
+
+  placi:
+    needs: tara
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tara-*
+          path: in
+          merge-multiple: true
+      - name: Plăci și publicare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # o țară lipsă ar șterge-o de pe hartă: publicăm doar setul complet
+          test "$(ls in/*.ndjson | wc -l)" -eq 32
+          node --max-old-space-size=6000 tools/europa.mjs tiles in eu
+          tar czf europa.tar.gz eu
+          ls -lh europa.tar.gz; du -sh eu
+          gh release view date-europa >/dev/null 2>&1 || gh release create date-europa --title 'Date parcări SEE + CH' --notes '© OpenStreetMap contributors, ODbL' --latest=false
+          gh release upload date-europa europa.tar.gz --clobber
+          gh workflow run ci.yml --ref main || true

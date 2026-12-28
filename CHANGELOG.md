@@ -4,6 +4,11 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## 2026-12-29 — Spațiul Economic European și Elveția
+
+- Parcările din OpenStreetMap, pe plăci de 1°, actualizate săptămânal.
+- Rapoartele sunt acceptate în toată zona, nu doar în România.
+
 ## 2026-12-28 — contur corect după confirmare
 
 - Celula confirmată nu mai rămâne cu contur punctat.

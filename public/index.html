@@ -1013,6 +1013,25 @@ function addParking(c) {
   for (const [lat, lon, name, cap, k, src] of c.p || [])
     parkP.push({ lat, lon, name, cap, k: KCOL[k] ? k : 0, src: c.s && c.s[src] });
 }
+// SEE și Elveția: plăci de 1°, aduse doar pentru zona de pe ecran.
+const EU_ZOOM = 9, euLoaded = new Set(); let euIndex = null, euAsked = false;
+async function loadEurope() {
+  if (!map) return;
+  if (!euAsked) {
+    euAsked = true;
+    try { const r = await fetch(dataBase() + 'osm/eu/index.json'); if (!r.ok) throw 0; euIndex = (await r.json()).tiles; scheduleDraw(); }
+    catch { euAsked = false; return; }
+  }
+  if (!euIndex || map.getZoom() < EU_ZOOM) return;
+  const v = map.getBounds();
+  for (let y = Math.floor(v.getSouth()); y <= Math.floor(v.getNorth()); y++)
+    for (let x = Math.floor(v.getWest()); x <= Math.floor(v.getEast()); x++) {
+      const key = y + '_' + x; if (!euIndex[key] || euLoaded.has(key)) continue;
+      euLoaded.add(key);
+      fetch(dataBase() + 'osm/eu/' + key + '.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+        .then(c => { addParking(c); scheduleDraw(); }).catch(() => euLoaded.delete(key));
+    }
+}
 async function loadOsmParking() {
   if (osmIndex || !map) return;
   osmIndex = {};
@@ -1054,6 +1073,7 @@ function parkBubble(g, zoom) {
 function drawParking() {
   if (!map) return;
   if (!parkGroup) parkGroup = L.layerGroup().addTo(map);
+  loadEurope();
   const z = map.getZoom(), v = map.getBounds().pad(.2), want = new Map();
   if (z >= DOTS_ZOOM) {
     for (const o of parkP) if (v.contains([o.lat, o.lon])) want.set(o, () => parkDot(o));
@@ -1065,8 +1085,15 @@ function drawParking() {
       let g = cells.get(key); if (!g) cells.set(key, g = { n: 0, lat: 0, lon: 0, kinds: KCOL.map(() => 0), one: o });
       g.n++; g.lat += o.lat; g.lon += o.lon; g.kinds[o.k]++;
     }
+    // plăcile încă neaduse apar ca totaluri
+    for (const [tile, [n, lat, lon, ...ks]] of Object.entries(euIndex || {})) {
+      if (euLoaded.has(tile) || !v.contains([lat, lon])) continue;
+      const pt = map.project([lat, lon], z), key = Math.floor(pt.x / CLUSTER_PX) + ':' + Math.floor(pt.y / CLUSTER_PX);
+      let g = cells.get(key); if (!g) cells.set(key, g = { n: 0, lat: 0, lon: 0, kinds: KCOL.map(() => 0), one: null });
+      g.n += n; g.lat += lat * n; g.lon += lon * n; ks.forEach((q, k) => g.kinds[k] += q);
+    }
     for (const [key, g] of cells) {
-      if (g.n === 1) want.set(g.one, () => parkDot(g.one));
+      if (g.n === 1 && g.one) want.set(g.one, () => parkDot(g.one));
       else want.set(`${z}/${key}/${g.n}`, () => parkBubble(g, z));
     }
   }
