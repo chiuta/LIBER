@@ -35,3 +35,4 @@ android/*.keystore
 ios/build/
 ios/Pods/
 ios/*.xcworkspace/xcuserdata/
+.liber-state/

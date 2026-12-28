@@ -9,13 +9,14 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 1 * * *' # zilnic: date noi din OpenStreetMap
+    - cron: '41 * * * *' # orar: rapoartele de pe releele Nostr → history.json
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   test:
@@ -134,6 +135,7 @@ jobs:
 
   docker:
     name: Build imagine Docker
+    if: github.event.schedule != '41 * * * *'
     runs-on: ubuntu-26.04
     needs: test
     steps:
@@ -189,11 +191,24 @@ jobs:
           node-version: 24
 
       - name: Parcări din OpenStreetMap
+        env:
+          HOURLY: ${{ github.event.schedule == '41 * * * *' }}
         run: |
-          # dacă Overpass nu răspunde, păstrăm fișierul publicat anterior
-          node tools/fetch-osm.mjs _pages/app/osm-parcari.json \
+          # la rularea orară sau dacă Overpass nu răspunde, păstrăm fișierul publicat anterior
+          { [ "$HOURLY" != true ] && node tools/fetch-osm.mjs _pages/app/osm-parcari.json; } \
             || curl -fsS -o _pages/app/osm-parcari.json https://liber.fediverse.ro/app/osm-parcari.json \
             || echo "::warning::Fără date OpenStreetMap la această publicare."
+
+      - name: Starea memoriei colective
+        uses: actions/cache@v4
+        with:
+          path: .liber-state
+          key: liber-state-${{ github.run_id }}
+          restore-keys: liber-state-
+
+      - name: Rapoarte de pe releele Nostr → history.json
+        run: |
+          node tools/aggregate.mjs .liber-state/state.json _pages/app/history.json
 
       - uses: actions/configure-pages@v5
 

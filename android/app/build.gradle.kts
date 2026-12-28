@@ -119,7 +119,7 @@ androidComponents {
             sourceDescription.set(webDir.asFile.absolutePath)
             webFiles.from(
                 fileTree(webDir) {
-                    include("index.html", "manifest.webmanifest", "sw.js", "version.json", "*.png", "*.svg", "*.ico", "*.webp")
+                    include("index.html", "nostr.js", "manifest.webmanifest", "sw.js", "version.json", "*.png", "*.svg", "*.ico", "*.webp")
                 }
             )
         }

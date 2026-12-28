@@ -6,11 +6,13 @@ on:
     paths:
       - "android/**"
       - "public/index.html"
+      - "public/nostr.js"
       - ".github/workflows/android.yml"
   pull_request:
     paths:
       - "android/**"
       - "public/index.html"
+      - "public/nostr.js"
   workflow_dispatch:
     inputs:
       version_name:

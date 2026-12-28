@@ -4,6 +4,13 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## [Nepublicat]
+
+### Adăugat
+- Rapoarte între șoferi fără server propriu, prin relee publice Nostr (cu acord la primul raport; cheie nouă la fiecare raport, dovadă de lucru, expirare 6 h).
+- „Plec în 5 minute” și răspunsul „Vin”.
+- „Memoria colectivă”: GitHub Actions adună orar rapoartele în `history.json`; sunt publicate doar celulele cu cel puțin 5 rapoarte din 3 zile diferite.
+
 ## [1.0.0] — 2026-12-27
 
 ### Adăugat
