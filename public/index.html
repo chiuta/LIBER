@@ -735,7 +735,9 @@ async function openCities() {
   openPanel('cities'); $('#cityQ').value = '';
   if (!cities) try { cities = await (await fetch(dataBase() + 'orase.json')).json(); } catch { toast(t('errSend')); return; }
   listCities();
+  if (!localities) try { const r = await fetch(dataBase() + 'osm/localitati.json'); if (r.ok) { localities = (await r.json()).p; listCities(); } } catch {}
 }
+let localities = null;
 function listCities() {
   const q = plain($('#cityQ').value.trim()), ul = $('#cityList'); ul.innerHTML = '';
   (cities || []).forEach((c, i) => {
@@ -744,6 +746,20 @@ function listCities() {
     li.innerHTML = `<button class="btn city" data-act="city" data-i2="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`;
     ul.appendChild(li);
   });
+  if (q.length < 3 || !localities) return;           // sate și restul localităților: doar la căutare
+  const known = new Set((cities || []).map(c => plain(c[0])));
+  let n = 0;
+  for (let i = 0; i < localities.length && n < 40; i++) {
+    const c = localities[i], name = plain(c[0]);
+    if (!name.includes(q) || known.has(name)) continue; n++;
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="btn city" data-act="place" data-i2="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`;
+    ul.appendChild(li);
+  }
+}
+function goPlace(i) {
+  const c = localities && localities[i]; if (!c) return; closePanels();
+  if (map) map.setView([c[2], c[3]], 15);
 }
 function goCity(i) {
   const c = cities && cities[i]; if (!c) return; closePanels();
@@ -867,6 +883,7 @@ function onAct(e) {
     case 'where': whereParked(); break;
     case 'cities': openCities(); break;
     case 'city': goCity(+d.i2); break;
+    case 'place': goPlace(+d.i2); break;
     case 'soon': announceSoon(); break;
     case 'coming': answerSoon(d.ref); if (map) map.closePopup(); break;
     case 'forget': clearMySpot(); if (map) map.closePopup(); break;

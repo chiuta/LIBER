@@ -59,6 +59,30 @@ async function download(c) {
   return p;
 }
 
+/* toate localitățile (orașe, comune, sate), cu județul lor */
+export function toPlaces(elements) {
+  const out = []; let county = '';
+  for (const e of elements) {
+    if (e.type === 'area') county = String(e.tags?.['ISO3166-2'] || '').slice(3);
+    else if (e.tags?.name && e.lat) out.push([e.tags.name, county, +e.lat.toFixed(4), +e.lon.toFixed(4)]);
+  }
+  return out;
+}
+async function places(dir) {
+  const file = `${dir}/localitati.json`;
+  let old = null; try { old = JSON.parse(readFileSync(file, 'utf8')); } catch {}
+  if (old && Date.now() - old.at < 7 * 86400_000) return;
+  const q = '[out:json][timeout:180];area["ISO3166-2"~"^RO-"]->.all;foreach.all->.a(.a out tags;node(area.a)["place"~"^(city|town|village)$"];out;);';
+  try {
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': 'LIBER/1.0 (+https://liber.fediverse.ro)' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(200_000) });
+    if (!r.ok) throw new Error(`Overpass HTTP ${r.status}`);
+    const j = await r.json(), p = toPlaces(j.elements);
+    if (j.remark || p.length < 5000) throw new Error(`răspuns incomplet: ${j.remark || p.length}`);
+    writeFileSync(file, JSON.stringify({ at: Date.now(), p }));
+    console.log(`localități: ${p.length}`);
+  } catch (e) { console.error(`localități: ${e.message}`); }
+}
+
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 const read = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 function writeIndex(dir) {
@@ -77,6 +101,7 @@ if (process.argv[1]?.endsWith('fetch-osm.mjs')) {
   mkdirSync(dir, { recursive: true });
   const end = Date.now() + (Number(process.env.LIBER_BUDGET_MIN) || 12) * 60_000;
   let failures = 0;
+  await places(dir);
   for (const c of COUNTIES) {
     const file = `${dir}/${c}.json`;
     let old = read(file);

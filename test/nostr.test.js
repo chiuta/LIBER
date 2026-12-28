@@ -35,3 +35,8 @@ test('OSM: parcarea fără nume primește strada din apropiere; acoperirea inclu
     { tags: { highway: 'residential', name: 'Strada Test' }, geometry: [{ lat: 45.1850, lon: 26.0390 }, { lat: 45.1855, lon: 26.0400 }] }]);
   assert.deepEqual(p[0].slice(2), ['Parcare Strada Test', 0, 1]);
 });
+
+test('localități: fiecare nod primește județul zonei sale', async () => {
+  const { toPlaces } = await import('../tools/fetch-osm.mjs');
+  assert.deepEqual(toPlaces([{ type: 'area', tags: { 'ISO3166-2': 'RO-PH' } }, { type: 'node', lat: 45.2, lon: 26, tags: { name: 'Sat' } }]), [['Sat', 'PH', 45.2, 26]]);
+});
