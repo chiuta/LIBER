@@ -2,7 +2,7 @@
 /**
  * LIBER — teste de integrare pentru server/server.js (node:test + node:assert, fără dependențe).
  * Fiecare grup pornește propriul server ca proces copil, pe un port liber, cu LIBER_DATA într-un
- * director temporar și LIBER_PUBLIC într-un director gol (ca să nu depindă de public/liber.html).
+ * director temporar și LIBER_PUBLIC într-un director gol (ca să nu depindă de public/index.html).
  *
  *   node --test test/
  */
@@ -452,9 +452,9 @@ describe('rate limit', () => {
 });
 
 describe('fișiere statice', () => {
-  it('servește liber.html din LIBER_PUBLIC; 404 pentru lipsă; traversal blocat; 405/204 pe metode', async () => {
+  it('servește index.html din LIBER_PUBLIC; 404 pentru lipsă; traversal blocat; 405/204 pe metode', async () => {
     const pub = tmp('liber-pub-');
-    fs.writeFileSync(path.join(pub, 'liber.html'), '<!doctype html><title>LIBER test</title>');
+    fs.writeFileSync(path.join(pub, 'index.html'), '<!doctype html><title>LIBER test</title>');
     fs.writeFileSync(path.join(pub, 'x.json'), '{}');
     fs.writeFileSync(path.join(pub, 'manifest.webmanifest'), '{}');
     const S = await startServer({ LIBER_PUBLIC: pub });
@@ -465,7 +465,7 @@ describe('fișiere statice', () => {
       assert.match(r.headers.get('content-type'), /text\/html/);
       assert.equal(r.headers.get('cache-control'), 'no-cache');
       assert.match(r.text, /LIBER test/);
-      r = await get(S.base, '/liber.html');
+      r = await get(S.base, '/index.html');
       assert.equal(r.status, 200);
       r = await get(S.base, '/x.json');
       assert.equal(r.status, 200);
@@ -485,14 +485,14 @@ describe('fișiere statice', () => {
       }
 
       assert.equal((await request(S.base, '/', { method: 'POST' })).status, 405);
-      assert.equal((await request(S.base, '/liber.html', { method: 'DELETE' })).status, 405);
+      assert.equal((await request(S.base, '/index.html', { method: 'DELETE' })).status, 405);
       const o = await request(S.base, '/api/report', { method: 'OPTIONS' });
       assert.equal(o.status, 204);
       assert.equal(o.headers.get('access-control-allow-methods'), 'GET,POST');
     } finally { await S.stop(); }
   });
 
-  it('404 la / când liber.html lipsește', async () => {
+  it('404 la / când index.html lipsește', async () => {
     const S = await startServer({ LIBER_PUBLIC: tmp('liber-empty-') });
     try {
       assert.equal((await get(S.base, '/')).status, 404);

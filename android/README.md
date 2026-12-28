@@ -1,8 +1,8 @@
 # LIBER · Android
 
-Înveliș nativ Kotlin pentru aplicația web **LIBER** (`../public/liber.html`): WebView + detecție pasivă a parcării (serviciu foreground, doar GPS din platformă — fără Google Play Services) + widget Home Screen. Zero biblioteci; Apache-2.0.
+Înveliș nativ Kotlin pentru aplicația web **LIBER** (`../public/index.html`): WebView + detecție pasivă a parcării (serviciu foreground, doar GPS din platformă — fără Google Play Services) + widget Home Screen. Zero biblioteci; Apache-2.0.
 
-Native Kotlin wrapper for the **LIBER** web app (`../public/liber.html`): WebView + opt-in passive parking detection (foreground service, platform GPS only — no Google Play Services) + Home Screen widget. Zero dependencies; Apache-2.0.
+Native Kotlin wrapper for the **LIBER** web app (`../public/index.html`): WebView + opt-in passive parking detection (foreground service, platform GPS only — no Google Play Services) + Home Screen widget. Zero dependencies; Apache-2.0.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@ Native Kotlin wrapper for the **LIBER** web app (`../public/liber.html`): WebVie
 
 ## Cum funcționează / How it works
 
-- **WebView** încarcă `assets/liber.html` sub originea sigură `https://app.liber.local/` (interceptare locală), deci geolocația, `localStorage` și service worker-ul merg ca pe web. `liber.html` **nu se copiază manual**: task-ul Gradle `copyLiberWeb<Variant>` îl ia din `../public/` la fiecare build și oprește build-ul cu un mesaj clar dacă lipsește.
+- **WebView** încarcă `assets/index.html` sub originea sigură `https://app.liber.local/` (interceptare locală), deci geolocația, `localStorage` și service worker-ul merg ca pe web. `index.html` **nu se copiază manual**: task-ul Gradle `copyLiberWeb<Variant>` îl ia din `../public/` la fiecare build și oprește build-ul cu un mesaj clar dacă lipsește.
 - **`window.LiberNative`** (JavascriptInterface): `isNative()`, `getServerUrl()` / `setServerUrl(url)`, `vibrate(ms)`, `share(text)`, `openNavigation(lat, lon)`, plus `startDetection()` / `stopDetection()` / `isDetectionRunning()`, `getParkedPosition()`, `getDeviceId()`, `getAppVersion()`, `setLastPosition(lat, lon)`.
 - **Detecție pasivă** (`DetectionService`, opt-in, aceeași euristică precum în HTML): mers > 3 m/s ≥ 60 s → oprire < 0,5 m/s ≥ 90 s → notificare „Ai parcat aici?” (Da/Nu; fără răspuns, la 30 s → `POST /api/report {type:"taken", auto:true}`) → pornire > 3 m/s ≥ 30 s → `POST {type:"leaving", auto:true}` pentru locul parcat. Semnal GPS pierdut > 3 min în mers → întrebare fără raportare automată (garaj). Serverul primește doar celula (~50 m) și un hash al unui UUID generat o singură dată.
 - **Widget**: numărul de celule cu scor > 0,5 pe 500 m în jurul ultimei poziții cunoscute (`GET /api/cells?bbox=…`), reîmprospătat la ~15 min (AlarmManager inexact) și la 30 min (sistem).
@@ -39,7 +39,7 @@ export LIBER_KEYSTORE=/cale/liber.jks LIBER_KEYSTORE_PASSWORD=… LIBER_KEY_ALIA
 
 ## GitHub Actions
 
-Workflow: `.github/workflows/android.yml` — rulează pe `ubuntu-26.04` cu JDK 21 și Gradle 9.6.0, la push pe `android/**` sau `public/liber.html`, și manual (`workflow_dispatch`, opțional `version_name`). `versionCode` = numărul rulării.
+Workflow: `.github/workflows/android.yml` — rulează pe `ubuntu-26.04` cu JDK 21 și Gradle 9.6.0, la push pe `android/**` sau `public/index.html`, și manual (`workflow_dispatch`, opțional `version_name`). `versionCode` = numărul rulării.
 
 - **Fără secrets** → `assembleDebug`, artefact `LIBER-apk-<run>` cu `app-debug.apk`.
 - **Cu secrets** → `assembleRelease` semnat. Secrets necesare:
@@ -61,7 +61,7 @@ Dacă runner-ul `ubuntu-26.04` nu e încă disponibil în contul tău, schimbă 
 
 ## Verificat / Verified
 
-Proiectul a fost construit cu succes cu AGP 9.5.0 + Gradle 9.6.0 + SDK 36 (`assembleDebug`, `assembleRelease` cu R8, `lintDebug` → 0 erori); metodele `@JavascriptInterface` rămân nemodificate de R8. Lipsa `public/liber.html` oprește build-ul cu mesajul din `copyLiberWeb<Variant>`.
+Proiectul a fost construit cu succes cu AGP 9.5.0 + Gradle 9.6.0 + SDK 36 (`assembleDebug`, `assembleRelease` cu R8, `lintDebug` → 0 erori); metodele `@JavascriptInterface` rămân nemodificate de R8. Lipsa `public/index.html` oprește build-ul cu mesajul din `copyLiberWeb<Variant>`.
 
 ## Permisiuni / Permissions
 

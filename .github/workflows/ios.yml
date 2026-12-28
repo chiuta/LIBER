@@ -61,7 +61,7 @@ jobs:
         run: |
           APP="build/Build/Products/Release-iphoneos/LIBER.app"
           test -d "$APP"
-          test -f "$APP/www/liber.html" && echo "web app bundled" || echo "::warning::public/liber.html not bundled — app will load the online copy"
+          test -f "$APP/www/index.html" && echo "web app bundled" || echo "::warning::public/index.html not bundled — app will load the online copy"
           rm -rf dist && mkdir -p dist/Payload
           cp -R "$APP" dist/Payload/
           (cd dist && zip -qry LIBER-unsigned.ipa Payload)

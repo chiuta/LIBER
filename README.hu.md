@@ -11,7 +11,7 @@ bejelentéstől kezdve.
 
 Két részből áll, amelyek külön-külön is működnek:
 
-- **`public/liber.html`** — egyetlen fájlból álló progresszív webalkalmazás
+- **`public/index.html`** — egyetlen fájlból álló progresszív webalkalmazás
   (PWA): térkép, három nagy gomb, opcionális passzív érzékelő, nyolc nyelv,
   akadálymentesítési panel, automatikus frissítés. Offline és bármilyen
   szerver nélkül is fut (csak helyi előzményekkel), vagy a választott
@@ -133,7 +133,7 @@ fájlban. YunoHoston: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md)
 
 ### Csak az alkalmazás, szerver nélkül
 
-Nyissa meg közvetlenül a `public/liber.html` fájlt, vagy telepítse a
+Nyissa meg közvetlenül a `public/index.html` fájlt, vagy telepítse a
 <https://liber.fediverse.ro> címről. Szerver nélkül is működik: a bejelentések
 helyben maradnak, a heti előzmények a böngészőben épülnek, és később a
 beállítások panelről bármelyik szerverre átirányíthatja.
@@ -159,7 +159,7 @@ referencia `curl` példákkal: [`docs/API.md`](docs/API.md).
 
 | Metódus | Útvonal                  | Cél                                                                     |
 |---------|--------------------------|-------------------------------------------------------------------------|
-| GET     | `/`                      | Az alkalmazás (`public/liber.html`)                                     |
+| GET     | `/`                      | Az alkalmazás (`public/index.html`)                                     |
 | GET     | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
 | GET     | `/api/cells?bbox=s,w,n,e`| A téglalapba eső cellák `score`, `n`, `last`, `pred`, `predN` értékekkel|
 | GET     | `/api/cell/:id`          | Egy cella: összegzés, határok, utolsó 30 esemény, 336 rekeszes előzmény |
@@ -188,7 +188,7 @@ verzió jelent meg (automatikus frissítés).
 ```
 LIBER/
 ├── server/server.js          # a teljes szerver, nulla függőség
-├── public/liber.html         # a teljes alkalmazás, egyetlen fájl
+├── public/index.html         # a teljes alkalmazás, egyetlen fájl
 ├── public/manifest.webmanifest, sw.js
 ├── deploy/                   # systemd, nginx, YunoHost-jegyzetek
 ├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md

@@ -16,7 +16,7 @@ like at the same hour.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  PHONE / BROWSER                          public/liber.html (PWA, 1 file)   │
+│  PHONE / BROWSER                          public/index.html (PWA, 1 file)   │
 │                                                                            │
 │   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌────────────┐  │
 │   │ Leaflet map  │   │ 3 buttons    │   │ Passive      │   │ Local      │  │
@@ -278,7 +278,7 @@ protocol is needed — just the same API read in the other direction.
 ## 12. Code conventions
 
 - One file per component; no build, no transpilation, no dependencies.
-  `node server/server.js` and `liber.html` are all it takes.
+  `node server/server.js` and `index.html` are all it takes.
 - Comments in Romanian in the server (primary audience), API and identifiers
   in English (interoperability).
 - Apache-2.0 licence, licence header in every source file.

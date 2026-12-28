@@ -11,7 +11,7 @@ import android.webkit.JavascriptInterface
  * Punte JavaScript ↔ Android, expusă în aplicația web ca `window.LiberNative`.
  * Metodele sunt apelate de pe un fir de fundal al WebView-ului; tot ce atinge UI trece prin runOnUiThread.
  *
- * Din liber.html:
+ * Din index.html:
  *   if (window.LiberNative?.isNative()) { LiberNative.vibrate(40); LiberNative.openNavigation(lat, lon); … }
  */
 class LiberNative(private val activity: MainActivity) {

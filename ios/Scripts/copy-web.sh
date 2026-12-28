@@ -6,8 +6,8 @@ set -eu
 SRC="${SRCROOT}/../public"
 DST="${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/www"
 
-if [ ! -f "${SRC}/liber.html" ]; then
-  echo "warning: ${SRC}/liber.html not found — LIBER will load the online version (https://liber.fediverse.ro/app/liber.html) instead"
+if [ ! -f "${SRC}/index.html" ]; then
+  echo "warning: ${SRC}/index.html not found — LIBER will load the online version (https://liber.fediverse.ro/app/) instead"
   exit 0
 fi
 

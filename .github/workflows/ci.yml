@@ -118,11 +118,11 @@ jobs:
 
       - name: Verificare pagina principală
         run: |
-          if [ -f public/liber.html ]; then
+          if [ -f public/index.html ]; then
             curl -fsS -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8787/ | tee root.txt
             grep -q '^200 text/html' root.txt
           else
-            echo "::notice::public/liber.html lipsește — pasul este sărit."
+            echo "::notice::public/index.html lipsește — pasul este sărit."
           fi
 
       - name: Oprire server
@@ -170,7 +170,6 @@ jobs:
           rm -rf _pages && mkdir -p _pages
           cp -r site/. _pages/ && mkdir -p _pages/app && cp -r public/. _pages/app/
           # aplicația e sub /app/, site-ul de prezentare în rădăcină
-          cp _pages/app/liber.html _pages/app/index.html
           cp README*.md LICENSE NOTICE CHANGELOG.md _pages/ 2>/dev/null || true
           cp -r docs _pages/docs 2>/dev/null || true
           # version.json pentru auto-update în client
@@ -178,7 +177,7 @@ jobs:
             const pkg = require("./package.json");
             require("fs").writeFileSync("_pages/version.json", JSON.stringify({
               app: "LIBER", version: pkg.version, updatedAt: new Date().toISOString(),
-              url: "https://liber.fediverse.ro/liber.html"
+              url: "https://liber.fediverse.ro/app/"
             }, null, 2));
           '
           sed -i "s/Alexandru-Ionuț Chiuță (Alexio)/Alexio/g" _pages/LICENSE _pages/NOTICE

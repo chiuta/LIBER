@@ -300,7 +300,7 @@ curl -s http://localhost:8787/api/export -o liber-export.json
 ### `GET /` and static files
 
 Anything that is not an API path is served from `LIBER_PUBLIC` (default
-`public/`). `/` maps to `liber.html` with `Cache-Control: no-cache`; other
+`public/`). `/` maps to `index.html` with `Cache-Control: no-cache`; other
 files get `public, max-age=3600`. Path traversal outside the public directory is
 refused with `403`.
 

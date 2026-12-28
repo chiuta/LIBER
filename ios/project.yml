@@ -44,9 +44,9 @@ targets:
       - name: Copy LIBER web app (../public) into the bundle
         script: /bin/sh "${SRCROOT}/Scripts/copy-web.sh"
         inputFiles:
-          - "$(SRCROOT)/../public/liber.html"
+          - "$(SRCROOT)/../public/index.html"
         outputFiles:
-          - "$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/www/liber.html"
+          - "$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/www/index.html"
         basedOnDependencyAnalysis: false
 
 schemes:

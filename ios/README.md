@@ -6,7 +6,7 @@
 
 ## Română
 
-Înveliș nativ iOS (SwiftUI + WKWebView) pentru aplicația LIBER — încarcă `public/liber.html` din bundle și adaugă ce nu poate face un browser: **detecție pasivă în fundal**, notificări locale cu acțiuni, share nativ, navigație către loc, vibrații.
+Înveliș nativ iOS (SwiftUI + WKWebView) pentru aplicația LIBER — încarcă `public/index.html` din bundle și adaugă ce nu poate face un browser: **detecție pasivă în fundal**, notificări locale cu acțiuni, share nativ, navigație către loc, vibrații.
 
 ### Structură
 
@@ -71,7 +71,7 @@ window.addEventListener('liber-native', e => {
 
 ## English
 
-Native iOS shell (SwiftUI + WKWebView) for LIBER — loads `public/liber.html` from the bundle and adds what a browser cannot: **background passive detection**, actionable local notifications, native share, hand-off to navigation apps, haptics.
+Native iOS shell (SwiftUI + WKWebView) for LIBER — loads `public/index.html` from the bundle and adds what a browser cannot: **background passive detection**, actionable local notifications, native share, hand-off to navigation apps, haptics.
 
 ### Build locally
 

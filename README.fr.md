@@ -11,7 +11,7 @@ Terre, dans n'importe quelle rue, dès le premier signalement.
 
 Elle se compose de deux parties qui fonctionnent aussi séparément :
 
-- **`public/liber.html`** — une application web progressive (PWA) en un seul
+- **`public/index.html`** — une application web progressive (PWA) en un seul
   fichier : une carte, trois grands boutons, un détecteur passif optionnel, huit
   langues, un panneau d'accessibilité, mise à jour automatique. Elle fonctionne
   hors ligne et sans aucun serveur (historique local uniquement), ou se connecte
@@ -139,7 +139,7 @@ Sur YunoHost : [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (en roumai
 
 ### Seulement l'application, sans serveur
 
-Ouvrez directement `public/liber.html` ou installez-la depuis
+Ouvrez directement `public/index.html` ou installez-la depuis
 <https://liber.fediverse.ro>. Sans serveur, elle fonctionne quand même : les
 signalements restent locaux, l'historique hebdomadaire se construit dans le
 navigateur, et vous pourrez la pointer plus tard vers n'importe quel serveur
@@ -166,7 +166,7 @@ Référence complète avec exemples `curl` : [`docs/API.md`](docs/API.md).
 
 | Méthode | Chemin                   | Rôle                                                                    |
 |---------|--------------------------|-------------------------------------------------------------------------|
-| GET     | `/`                      | L'application (`public/liber.html`)                                     |
+| GET     | `/`                      | L'application (`public/index.html`)                                     |
 | GET     | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
 | GET     | `/api/cells?bbox=s,w,n,e`| Cellules du rectangle avec `score`, `n`, `last`, `pred`, `predN`        |
 | GET     | `/api/cell/:id`          | Une cellule : résumé, limites, 30 derniers événements, historique 336   |
@@ -195,7 +195,7 @@ version plus récente est publiée (mise à jour automatique).
 ```
 LIBER/
 ├── server/server.js          # tout le serveur, zéro dépendance
-├── public/liber.html         # toute l'application, un seul fichier
+├── public/index.html         # toute l'application, un seul fichier
 ├── public/manifest.webmanifest, sw.js
 ├── deploy/                   # systemd, nginx, notes YunoHost
 ├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md

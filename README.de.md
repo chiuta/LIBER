@@ -11,7 +11,7 @@ Welt, in jeder Straße, ab der ersten Meldung.
 
 Sie besteht aus zwei Teilen, die auch unabhängig voneinander funktionieren:
 
-- **`public/liber.html`** — eine Progressive Web App (PWA) in einer einzigen
+- **`public/index.html`** — eine Progressive Web App (PWA) in einer einzigen
   Datei: eine Karte, drei große Schaltflächen, ein optionaler passiver Detektor,
   acht Sprachen, ein Barrierefreiheits-Panel, automatische Aktualisierung. Sie
   läuft offline und ganz ohne Server (nur lokaler Verlauf) oder verbindet sich
@@ -134,7 +134,7 @@ Auf YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (auf Rumän
 
 ### Nur die App, ohne Server
 
-Öffnen Sie `public/liber.html` direkt oder installieren Sie sie von
+Öffnen Sie `public/index.html` direkt oder installieren Sie sie von
 <https://liber.fediverse.ro>. Ohne Server funktioniert sie trotzdem: Meldungen
 bleiben lokal, der Wochenverlauf wird im Browser aufgebaut, und Sie können sie
 später im Einstellungs-Panel auf einen beliebigen Server zeigen lassen.
@@ -160,7 +160,7 @@ Referenz mit `curl`-Beispielen: [`docs/API.md`](docs/API.md).
 
 | Methode | Pfad                     | Zweck                                                                   |
 |---------|--------------------------|-------------------------------------------------------------------------|
-| GET     | `/`                      | Die App (`public/liber.html`)                                           |
+| GET     | `/`                      | Die App (`public/index.html`)                                           |
 | GET     | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
 | GET     | `/api/cells?bbox=s,w,n,e`| Zellen im Rechteck mit `score`, `n`, `last`, `pred`, `predN`            |
 | GET     | `/api/cell/:id`          | Eine Zelle: Zusammenfassung, Grenzen, letzte 30 Ereignisse, 336er-Verlauf|
@@ -188,7 +188,7 @@ veröffentlicht ist (automatische Aktualisierung).
 ```
 LIBER/
 ├── server/server.js          # der ganze Server, null Abhängigkeiten
-├── public/liber.html         # die ganze App, eine Datei
+├── public/index.html         # die ganze App, eine Datei
 ├── public/manifest.webmanifest, sw.js
 ├── deploy/                   # systemd, nginx, YunoHost-Notizen
 ├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md

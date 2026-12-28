@@ -27,7 +27,7 @@ import java.io.IOException
 import java.util.Locale
 
 /**
- * Învelișul nativ al aplicației LIBER: un WebView care încarcă assets/liber.html
+ * Învelișul nativ al aplicației LIBER: un WebView care încarcă assets/index.html
  * (copiat automat la build din ../public/) sub originea sigură https://app.liber.local,
  * astfel încât geolocația, localStorage și service worker-ul să funcționeze ca pe web.
  */
@@ -35,7 +35,7 @@ class MainActivity : Activity() {
 
     companion object {
         const val APP_HOST = "app.liber.local"
-        const val APP_URL = "https://$APP_HOST/liber.html"
+        const val APP_URL = "https://$APP_HOST/index.html"
         private const val REQ_GEO_WEB = 11
         private const val REQ_DETECTION = 12
         private const val FINE = Manifest.permission.ACCESS_FINE_LOCATION
@@ -83,7 +83,7 @@ class MainActivity : Activity() {
             }
         }
 
-        // Service worker-ul din liber.html (dacă există) primește tot din assets.
+        // Service worker-ul din index.html (dacă există) primește tot din assets.
         ServiceWorkerController.getInstance().setServiceWorkerClient(object : ServiceWorkerClient() {
             override fun shouldInterceptRequest(request: WebResourceRequest): WebResourceResponse? =
                 interceptAsset(request)
@@ -156,7 +156,7 @@ class MainActivity : Activity() {
     private fun interceptAsset(request: WebResourceRequest?): WebResourceResponse? {
         val uri = request?.url ?: return null
         if (uri.host != APP_HOST) return null
-        val path = uri.path.orEmpty().trimStart('/').ifEmpty { "liber.html" }
+        val path = uri.path.orEmpty().trimStart('/').ifEmpty { "index.html" }
         val mime = mimeFor(path)
         val isText = mime.startsWith("text/") || mime.endsWith("json") || mime.endsWith("javascript") || mime.endsWith("xml")
         val headers = mapOf(

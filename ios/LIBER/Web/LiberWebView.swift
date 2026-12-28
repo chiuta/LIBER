@@ -1,11 +1,11 @@
 import SwiftUI
 import WebKit
 
-/// Hosts the single-file web app (www/liber.html, copied from ../public at build time).
+/// Hosts the single-file web app (www/index.html, copied from ../public at build time).
 /// Falls back to the online copy when the bundle does not contain it.
 struct LiberWebView: UIViewRepresentable {
 
-    static let onlineFallback = URL(string: "https://liber.fediverse.ro/app/liber.html")!
+    static let onlineFallback = URL(string: "https://liber.fediverse.ro/app/")!
 
     func makeCoordinator() -> NativeBridge { NativeBridge() }
 

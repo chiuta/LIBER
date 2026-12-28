@@ -4,7 +4,7 @@
  * Node.js ≥ 24, fără dependențe. Apache-2.0 — Alexandru-Ionuț Chiuță (Alexio).
  *
  * API
- *   GET  /                          → aplicația (public/liber.html)
+ *   GET  /                          → aplicația (public/index.html)
  *   GET  /api/version               → { app, version, cellDeg, tau }
  *   GET  /api/cells?bbox=s,w,n,e    → celule cu scor live + predicție istorică
  *   GET  /api/cell/:id              → detalii celulă (evenimente recente, istoric 168h)
@@ -170,12 +170,12 @@ function devHash(dev, ip) {
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
 function serveStatic(req, res, p) {
-  const rel = p === '/' ? '/liber.html' : p;
+  const rel = p === '/' ? '/index.html' : p;
   const file = path.normalize(path.join(CFG.publicDir, rel));
   if (!file.startsWith(path.normalize(CFG.publicDir))) { res.writeHead(403); return res.end(); }
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('404'); }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': rel === '/liber.html' ? 'no-cache' : 'public, max-age=3600', 'Content-Length': st.size });
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': rel === '/index.html' ? 'no-cache' : 'public, max-age=3600', 'Content-Length': st.size });
     fs.createReadStream(file).pipe(res);
   });
 }

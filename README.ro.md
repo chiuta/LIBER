@@ -11,7 +11,7 @@ de la prima raportare încolo.
 
 Este alcătuită din două părți care merg și separat:
 
-- **`public/liber.html`** — o aplicație web progresivă (PWA) într-un singur
+- **`public/index.html`** — o aplicație web progresivă (PWA) într-un singur
   fișier: o hartă, trei butoane mari, un detector pasiv opțional, opt limbi, un
   panou de accesibilitate, auto-update. Rulează offline și fără niciun server
   (doar cu istoric local) sau se conectează la un server LIBER la alegere.
@@ -130,7 +130,7 @@ Pe YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md).
 
 ### Doar aplicația, fără server
 
-Deschide direct `public/liber.html` sau instaleaz-o de la <https://liber.fediverse.ro>.
+Deschide direct `public/index.html` sau instaleaz-o de la <https://liber.fediverse.ro>.
 Fără server funcționează oricum: raportările rămân local, istoricul săptămânal
 se construiește în browser, iar mai târziu o poți îndrepta spre orice server din
 panoul de setări.
@@ -156,7 +156,7 @@ completă cu exemple `curl`: [`docs/API.md`](docs/API.md).
 
 | Metodă | Cale                     | Rol                                                                     |
 |--------|--------------------------|-------------------------------------------------------------------------|
-| GET    | `/`                      | Aplicația (`public/liber.html`)                                         |
+| GET    | `/`                      | Aplicația (`public/index.html`)                                         |
 | GET    | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
 | GET    | `/api/cells?bbox=s,w,n,e`| Celulele din dreptunghi cu `score`, `n`, `last`, `pred`, `predN`        |
 | GET    | `/api/cell/:id`          | O celulă: rezumat, limite, ultimele 30 de evenimente, istoric 336 găleți|
@@ -184,7 +184,7 @@ pe originea ei și se reîncarcă singură când este publicată o versiune mai 
 ```
 LIBER/
 ├── server/server.js          # tot serverul, zero dependențe
-├── public/liber.html         # toată aplicația, un singur fișier
+├── public/index.html         # toată aplicația, un singur fișier
 ├── public/manifest.webmanifest, sw.js
 ├── deploy/                   # systemd, nginx, note YunoHost
 ├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md

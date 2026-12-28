@@ -6,8 +6,8 @@ plugins {
 }
 
 /**
- * Copiază aplicația web (public/liber.html + fișiere auxiliare) în assets la fiecare build.
- * NU copia liber.html manual în src/main/assets — sursa de adevăr este ../public/.
+ * Copiază aplicația web (public/index.html + fișiere auxiliare) în assets la fiecare build.
+ * NU copia index.html manual în src/main/assets — sursa de adevăr este ../public/.
  */
 abstract class CopyLiberWebTask : DefaultTask() {
     @get:InputFiles
@@ -25,9 +25,9 @@ abstract class CopyLiberWebTask : DefaultTask() {
 
     @TaskAction
     fun run() {
-        val html = webFiles.files.firstOrNull { it.name == "liber.html" }
+        val html = webFiles.files.firstOrNull { it.name == "index.html" }
             ?: throw GradleException(
-                "LIBER: lipsește public/liber.html (căutat în ${sourceDescription.getOrElse("../public")}). " +
+                "LIBER: lipsește public/index.html (căutat în ${sourceDescription.getOrElse("../public")}). " +
                     "Aplicația HTML single-file trebuie să existe lângă directorul android/ — " +
                     "ea este copiată automat în assets la build; nu o copia manual."
             )
@@ -119,7 +119,7 @@ androidComponents {
             sourceDescription.set(webDir.asFile.absolutePath)
             webFiles.from(
                 fileTree(webDir) {
-                    include("liber.html", "manifest.webmanifest", "sw.js", "version.json", "*.png", "*.svg", "*.ico", "*.webp")
+                    include("index.html", "manifest.webmanifest", "sw.js", "version.json", "*.png", "*.svg", "*.ico", "*.webp")
                 }
             )
         }

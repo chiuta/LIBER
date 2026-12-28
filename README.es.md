@@ -11,7 +11,7 @@ lugar del planeta, en cualquier calle, desde el primer aviso en adelante.
 
 Consta de dos partes que también funcionan por separado:
 
-- **`public/liber.html`** — una aplicación web progresiva (PWA) en un solo
+- **`public/index.html`** — una aplicación web progresiva (PWA) en un solo
   archivo: un mapa, tres botones grandes, un detector pasivo opcional, ocho
   idiomas, un panel de accesibilidad, actualización automática. Funciona sin
   conexión y sin ningún servidor (solo historial local), o se conecta al
@@ -133,7 +133,7 @@ En YunoHost: [`deploy/yunohost-notes.md`](deploy/yunohost-notes.md) (en rumano).
 
 ### Solo la app, sin servidor
 
-Abre directamente `public/liber.html` o instálala desde
+Abre directamente `public/index.html` o instálala desde
 <https://liber.fediverse.ro>. Sin servidor funciona igualmente: los avisos se
 quedan en local, el historial semanal se construye en el navegador y más tarde
 puedes apuntarla a cualquier servidor desde el panel de ajustes.
@@ -159,7 +159,7 @@ completa con ejemplos `curl`: [`docs/API.md`](docs/API.md).
 
 | Método | Ruta                     | Propósito                                                               |
 |--------|--------------------------|-------------------------------------------------------------------------|
-| GET    | `/`                      | La app (`public/liber.html`)                                            |
+| GET    | `/`                      | La app (`public/index.html`)                                            |
 | GET    | `/api/version`           | `{ app, version, cellDeg, tau, demo }`                                  |
 | GET    | `/api/cells?bbox=s,w,n,e`| Celdas del rectángulo con `score`, `n`, `last`, `pred`, `predN`         |
 | GET    | `/api/cell/:id`          | Una celda: resumen, límites, últimos 30 eventos, historial de 336 cubos |
@@ -187,7 +187,7 @@ reciente (actualización automática).
 ```
 LIBER/
 ├── server/server.js          # todo el servidor, cero dependencias
-├── public/liber.html         # toda la app, un solo archivo
+├── public/index.html         # toda la app, un solo archivo
 ├── public/manifest.webmanifest, sw.js
 ├── deploy/                   # systemd, nginx, notas YunoHost
 ├── docs/API.md, ARCHITECTURE.md, ARHITECTURA.md

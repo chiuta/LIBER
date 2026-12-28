@@ -16,7 +16,7 @@ săptămână de săptămână, cum arăta la aceeași oră.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  TELEFON / BROWSER                        public/liber.html (PWA, 1 fișier) │
+│  TELEFON / BROWSER                        public/index.html (PWA, 1 fișier) │
 │                                                                            │
 │   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌────────────┐  │
 │   │ Hartă Leaflet│   │ 3 butoane    │   │ Detector     │   │ Istoric    │  │
@@ -282,7 +282,7 @@ nevoie de protocol nou — doar de același API citit în sens invers.
 ## 12. Convenții de cod
 
 - Un singur fișier pe componentă; fără build, fără transpilare, fără
-  dependențe. `node server/server.js` și `liber.html` sunt tot ce trebuie.
+  dependențe. `node server/server.js` și `index.html` sunt tot ce trebuie.
 - Comentarii în română în server (publicul principal), API și identificatori în
   engleză (interoperabilitate).
 - Licență Apache-2.0, antet de licență în fiecare fișier sursă.

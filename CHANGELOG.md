@@ -22,7 +22,7 @@ iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
     `/api/stream`, `/api/stats`, `/api/export`, `/health`;
   - **mod demo** (`LIBER_DEMO=1`) cu date simulate în jurul Pieței Universității;
   - servire statică a aplicației din `public/`.
-- **Aplicație PWA single‑file** (`public/liber.html`): hartă Leaflet/OSM, raportări
+- **Aplicație PWA single‑file** (`public/index.html`): hartă Leaflet/OSM, raportări
   active („Plec acum”, „Loc liber aici”, „Am parcat”), detecție pasivă opt‑in din
   senzorii telefonului, „Unde am parcat”, funcționare fără server (istoric local),
   8 limbi, panou de accesibilitate, auto‑update.

@@ -29,7 +29,7 @@ import java.util.concurrent.Executors
  * Detecție pasivă a parcării (opt-in), ca serviciu foreground de tip „location”.
  * Folosește doar LocationManager din platformă (GPS) — fără Google Play Services, trade-free.
  *
- * Euristica (aceeași ca în liber.html):
+ * Euristica (aceeași ca în index.html):
  *   • mers > 3 m/s cel puțin 60 s                      → „în mers”
  *   • apoi < 0,5 m/s cel puțin 90 s                    → notificare „Ai parcat aici?” (Da / Nu);
  *                                                        fără răspuns, la 30 s → POST /api/report { type: taken, auto: true }
