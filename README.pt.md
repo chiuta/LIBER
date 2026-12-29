@@ -4,16 +4,14 @@
 
 **Versão: 1.0.0 · Última atualização: 29 de dezembro de 2026**
 
-O LIBER é um mapa comunitário do estacionamento, com uma forma experimental de avisar outros condutores de onde há *provavelmente* um lugar livre. Abrange **a Roménia, os outros países do Espaço Económico Europeu e a Suíça**.
+O LIBER é um mapa comunitário do estacionamento, com uma forma experimental de avisar outros condutores de onde há *provavelmente* um lugar livre. Cobre **o mundo inteiro**.
 
-- As localizações dos parques vêm do **OpenStreetMap**. Fora da Roménia são cerca de **2,56 milhões**, atualizadas semanalmente (números de 29 de dezembro de 2026).
-- No EEE e na Suíça também pode procurar cidades (GeoNames, CC BY 4.0), ver as zonas de estacionamento publicadas por mais de 120 municípios e, em alguns locais, os lugares livres em tempo real com a hora da medição.
-- Na maioria (**cerca de 72%** fora da Roménia) o **tarifário é desconhecido**. Os dados são parciais e não oficiais: veja a sinalização.
+- As localizações vêm do **OpenStreetMap**: cerca de **5,39 milhões** fora da Roménia, atualizadas mensalmente (números de 29 de dezembro de 2026). Pesquisa de cidades no mundo inteiro (GeoNames, CC BY 4.0).
+- Zonas de estacionamento e lugares livres com hora de medição: só em alguns locais da Europa. O **tarifário é desconhecido** em cerca de **81%** dos parques fora da Roménia: confirme a sinalização.
 - **Os lugares livres em tempo real dependem totalmente dos avisos dos utilizadores.** Onde ninguém avisa, não há nada em direto.
 - **Apenas para a Roménia:** dados por distrito, troços de rua pagos, regras dos setores de Bucareste e informações locais de pagamento.
-- A Irlanda do Norte está incluída (através do extrato da Irlanda); os territórios ultramarinos franceses não.
 
-O site publicado só aceita avisos da rede dentro da zona do mapa (um retângulo de 27° a 81° N e de 32° O a 35° E); um servidor próprio aceita-os em qualquer lugar.
+O site publicado aceita avisos de qualquer parte do mundo.
 
 É composta por duas partes que também funcionam sozinhas:
 
@@ -38,7 +36,7 @@ aplicações de estacionamento servem sobretudo para **pagar**. Algumas cidades
 mostram os lugares livres dos parques que gerem (por exemplo, com cancela); na
 rua a informação costuma faltar.
 
-O LIBER é antes de mais um **mapa livre do estacionamento na Roménia, no EEE e na Suíça**, com
+O LIBER é antes de mais um **mapa livre do estacionamento no mundo inteiro**, com
 grátis e pago quando se sabe. Os avisos de lugares livres entre condutores são
 uma **experiência**: só funcionam onde há condutores suficientes, e um único
 aviso anónimo aparece “por confirmar”.

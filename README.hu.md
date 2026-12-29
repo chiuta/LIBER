@@ -4,16 +4,14 @@
 
 **Verzió: 1.0.0 · Utolsó frissítés: 2026. december 29.**
 
-A LIBER közösségi parkolótérkép, kísérleti lehetőséggel arra, hogy jelezze a többi sofőrnek, hol van *valószínűleg* szabad hely. **Romániát, az Európai Gazdasági Térség többi országát és Svájcot** fedi le.
+A LIBER közösségi parkolótérkép, kísérleti lehetőséggel arra, hogy jelezze a többi sofőrnek, hol van *valószínűleg* szabad hely. **Az egész világot** lefedi.
 
-- A parkolók helye az **OpenStreetMapből** származik. Románián kívül körülbelül **2,56 millió** van, hetente frissítve (2026. december 29-i adatok).
-- Az EGT-ben és Svájcban városokat is kereshetsz (GeoNames, CC BY 4.0), láthatod több mint 120 település parkolási zónáit, és néhány helyen a szabad helyeket valós időben, a mérés idejével.
-- A legtöbbnél (Románián kívül **kb. 72%-nál**) a **díjszabás ismeretlen**. Az adatok hiányosak és nem hivatalosak: nézze meg a táblákat.
+- A helyek az **OpenStreetMap**ből származnak: Románián kívül kb. **5,39 millió**, havonta frissítve (2026. december 29-i adatok). Városkeresés az egész világon (GeoNames, CC BY 4.0).
+- Parkolási zónák és szabad helyek a mérés idejével csak néhány európai helyen vannak. A Románián kívüli parkolók kb. **81%**-ánál a **díjszabás ismeretlen**: nézd a táblákat.
 - **Az élő szabad helyek teljes egészében a felhasználók jelzéseitől függenek.** Ahol senki sem jelez, nincs mit élőben mutatni.
 - **Csak Romániára:** megyénkénti adatok, fizetős utcaszakaszok, a bukaresti kerületek szabályai és helyi fizetési információk.
-- Észak-Írország benne van (az írországi kivonat révén); a francia tengerentúli területek nincsenek.
 
-A közzétett oldal csak a térképzónán belül fogad el hálózati jelzéseket (a 27° és 81° É, illetve 32° Ny és 35° K közötti téglalapban); a saját szerver bárhol elfogadja őket.
+A közzétett oldal a világ bármely részéről fogad jelzéseket.
 
 Két részből áll, amelyek külön-külön is működnek:
 
@@ -39,7 +37,7 @@ A parkolóalkalmazások főként **fizetésre** szolgálnak. Egyes városok muta
 szabad helyeket az általuk kezelt (például sorompós) parkolókban; az utcára
 vonatkozó információ többnyire hiányzik.
 
-A LIBER elsősorban **Románia, az EGT és Svájc szabad parkolótérképe**, az ingyenes és fizetős
+A LIBER elsősorban **az egész világ szabad parkolótérképe**, az ingyenes és fizetős
 jelzéssel, ahol ismert. A sofőrök közötti szabadhely-jelzés **kísérlet**: csak
 ott működik, ahol elegen jeleznek, és egyetlen névtelen jelzés „nem
 megerősített”.

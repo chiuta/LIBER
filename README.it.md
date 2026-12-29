@@ -4,16 +4,14 @@
 
 **Versione: 1.0.0 · Ultimo aggiornamento: 29 dicembre 2026**
 
-LIBER è una mappa comunitaria dei parcheggi, con un modo sperimentale per dire agli altri automobilisti dove un posto è *probabilmente* libero. Copre **la Romania, gli altri paesi dello Spazio economico europeo e la Svizzera**.
+LIBER è una mappa comunitaria dei parcheggi, con un modo sperimentale per dire agli altri automobilisti dove un posto è *probabilmente* libero. Copre **tutto il mondo**.
 
-- Le posizioni dei parcheggi vengono da **OpenStreetMap**. Fuori dalla Romania sono circa **2,56 milioni**, aggiornate ogni settimana (dati del 29 dicembre 2026).
-- Nel SEE e in Svizzera puoi anche cercare le città (GeoNames, CC BY 4.0), vedere le zone di sosta pubblicate da oltre 120 comuni e, in alcuni luoghi, i posti liberi in tempo reale con l'ora della misura.
-- Per la maggior parte (**circa il 72%** fuori dalla Romania) la **tariffa è sconosciuta**. I dati sono parziali e non ufficiali: controlla i cartelli.
+- Le posizioni vengono da **OpenStreetMap**: circa **5,39 milioni** fuori dalla Romania, aggiornate ogni mese (dati del 29 dicembre 2026). Ricerca di città in tutto il mondo (GeoNames, CC BY 4.0).
+- Zone di sosta e posti liberi con ora della misura: solo in alcuni luoghi in Europa. La **tariffa è sconosciuta** per circa l’**81%** dei parcheggi fuori dalla Romania: controlla i cartelli.
 - **I posti liberi in tempo reale dipendono interamente dalle segnalazioni degli utenti.** Dove nessuno segnala, non c’è nulla in diretta.
 - **Solo per la Romania:** dati per distretto, tratti di strada a pagamento, regole dei settori di Bucarest e informazioni locali sul pagamento.
-- L’Irlanda del Nord è inclusa (tramite l’estratto dell’Irlanda); i territori francesi d’oltremare no.
 
-Il sito pubblicato accetta segnalazioni di rete solo nella zona della mappa (un rettangolo da 27° a 81° N e da 32° O a 35° E); un server proprio le accetta ovunque.
+Il sito pubblicato accetta segnalazioni da tutto il mondo.
 
 È composta da due parti che funzionano anche da sole:
 
@@ -39,7 +37,7 @@ parcheggio servono soprattutto a **pagare**. Alcune città mostrano i posti
 liberi nei parcheggi che gestiscono (per esempio a sbarra); per la strada
 l’informazione di solito manca.
 
-LIBER è prima di tutto una **mappa libera dei parcheggi in Romania, nel SEE e in Svizzera**, con
+LIBER è prima di tutto una **mappa libera dei parcheggi di tutto il mondo**, con
 gratis e a pagamento dove noto. Le segnalazioni di posti liberi tra
 automobilisti sono un **esperimento**: funzionano solo dove segnalano in
 abbastanza, e una singola segnalazione anonima è “non confermata”.

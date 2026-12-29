@@ -4,16 +4,14 @@
 
 **Version: 1.0.0 · Last updated: 29 December 2026**
 
-LIBER is a community parking map with an experimental way to tell other drivers where a spot is *probably* free. It covers **Romania, the other countries of the European Economic Area and Switzerland**.
+LIBER is a community parking map with an experimental way to tell other drivers where a spot is *probably* free. It covers **the whole world**.
 
-- Parking locations come from **OpenStreetMap**. Outside Romania there are about **2.56 million** of them, refreshed weekly (figures of 29 December 2026).
-- In the EEA and Switzerland you can also search for towns (GeoNames, CC BY 4.0), see parking zones published by 120+ towns and, in a few places, live free spaces with the time of measurement.
-- For most of them (**about 72%** outside Romania) the **tariff is unknown**. The data is incomplete and unofficial: check the signs.
+- Parking locations come from **OpenStreetMap**. Outside Romania there are about **5.39 million**, refreshed monthly (figures of 29 December 2026). Towns can be searched worldwide (GeoNames, CC BY 4.0).
+- Parking zones (120+ towns) and live free spaces with their measurement time exist only in some European places. For most parkings (**about 81%** outside Romania) the **tariff is unknown**: check the signs.
 - **Live free spots depend entirely on users reporting them.** Where nobody reports, there is nothing live to show.
 - **Romania only:** county data, paid street sections, Bucharest sector rules and local payment information.
-- Northern Ireland is included (through the Ireland extract); French overseas territories are not.
 
-The published site accepts network reports only inside the map zone (a rectangle from 27° to 81° N and 32° W to 35° E); your own server accepts them anywhere.
+The published site accepts network reports from anywhere in the world.
 
 It is made of two parts that also work on their own:
 
@@ -37,7 +35,7 @@ apps are mostly built for **paying**. Some cities show free spaces in the car
 parks they manage (for example barrier car parks); for the street the
 information is usually missing.
 
-LIBER is first of all a **free and open parking map of Romania, the EEA and Switzerland**, showing free
+LIBER is first of all a **free and open parking map of the whole world**, showing free
 and paid where known. Driver-to-driver reporting of free spots is an
 **experiment**: it only works where enough drivers report, and a single
 anonymous report is shown as “not confirmed”.

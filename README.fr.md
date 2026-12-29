@@ -4,16 +4,14 @@
 
 **Version : 1.0.0 · Dernière mise à jour : 29 décembre 2026**
 
-LIBER est une carte communautaire du stationnement, avec un moyen expérimental d’indiquer aux autres conducteurs où une place est *probablement* libre. Elle couvre **la Roumanie, les autres pays de l’Espace économique européen et la Suisse**.
+LIBER est une carte communautaire du stationnement, avec un moyen expérimental d’indiquer aux autres conducteurs où une place est *probablement* libre. Elle couvre **le monde entier**.
 
-- Les emplacements des parkings viennent d’**OpenStreetMap**. Hors Roumanie, il y en a environ **2,56 millions**, actualisés chaque semaine (chiffres du 29 décembre 2026).
-- Dans l'EEE et en Suisse, on peut aussi chercher une ville (GeoNames, CC BY 4.0), voir les zones de stationnement publiées par plus de 120 communes et, à quelques endroits, les places libres en direct avec l'heure de mesure.
-- Pour la plupart (**environ 72 %** hors Roumanie), le **tarif est inconnu**. Les données sont partielles et non officielles : vérifiez les panneaux.
+- Les emplacements viennent d’**OpenStreetMap** : environ **5,39 millions** hors Roumanie, actualisés chaque mois (chiffres du 29 décembre 2026). Recherche de villes dans le monde entier (GeoNames, CC BY 4.0).
+- Zones de stationnement et places libres avec heure de mesure : seulement dans quelques lieux en Europe. Le **tarif est inconnu** pour environ **81 %** des parkings hors Roumanie : vérifiez les panneaux.
 - **Les places libres en direct dépendent entièrement des signalements des utilisateurs.** Là où personne ne signale, il n’y a rien en direct.
 - **Roumanie uniquement :** données par département, tronçons de rue payants, règles des secteurs de Bucarest et informations locales de paiement.
-- L’Irlande du Nord est incluse (via l’extrait Irlande) ; les territoires français d’outre-mer ne le sont pas.
 
-Le site publié n’accepte les signalements du réseau que dans la zone de la carte (un rectangle de 27° à 81° N et de 32° O à 35° E) ; votre propre serveur les accepte partout.
+Le site publié accepte les signalements du monde entier.
 
 Elle se compose de deux parties qui fonctionnent aussi séparément :
 
@@ -39,7 +37,7 @@ Les applications de stationnement servent surtout à **payer**. Certaines villes
 montrent les places libres des parkings qu’elles gèrent (à barrière, par
 exemple) ; pour la rue, l’information manque le plus souvent.
 
-LIBER est d’abord une **carte libre du stationnement en Roumanie, dans l’EEE et en Suisse**, avec le
+LIBER est d’abord une **carte libre du stationnement dans le monde entier**, avec le
 gratuit et le payant quand on le sait. Le signalement des places libres entre
 conducteurs est une **expérience** : il ne fonctionne que là où assez de
 conducteurs signalent, et un signalement anonyme isolé est « non confirmé ».

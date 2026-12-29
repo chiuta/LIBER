@@ -4,16 +4,14 @@
 
 **Versión: 1.0.0 · Última actualización: 29 de diciembre de 2026**
 
-LIBER es un mapa comunitario de aparcamientos, con una forma experimental de avisar a otros conductores de dónde hay *probablemente* un sitio libre. Cubre **Rumanía, los demás países del Espacio Económico Europeo y Suiza**.
+LIBER es un mapa comunitario de aparcamientos, con una forma experimental de avisar a otros conductores de dónde hay *probablemente* un sitio libre. Cubre **todo el mundo**.
 
-- Las ubicaciones de los aparcamientos vienen de **OpenStreetMap**. Fuera de Rumanía hay unos **2,56 millones**, actualizados cada semana (cifras del 29 de diciembre de 2026).
-- En el EEE y Suiza también puedes buscar ciudades (GeoNames, CC BY 4.0), ver las zonas de aparcamiento publicadas por más de 120 municipios y, en algunos lugares, las plazas libres en tiempo real con la hora de medición.
-- En la mayoría (**alrededor del 72 %** fuera de Rumanía) la **tarifa es desconocida**. Los datos son parciales y no oficiales: mira las señales.
+- Las ubicaciones vienen de **OpenStreetMap**: unos **5,39 millones** fuera de Rumanía, actualizados cada mes (cifras del 29 de diciembre de 2026). Búsqueda de ciudades en todo el mundo (GeoNames, CC BY 4.0).
+- Zonas de aparcamiento y plazas libres con hora de medición: solo en algunos lugares de Europa. La **tarifa es desconocida** en cerca del **81 %** de los aparcamientos fuera de Rumanía: mira las señales.
 - **Los sitios libres en tiempo real dependen por completo de los avisos de los usuarios.** Donde nadie avisa, no hay nada en directo.
 - **Solo para Rumanía:** datos por distrito, tramos de calle de pago, normas de los sectores de Bucarest e información local de pago.
-- Irlanda del Norte está incluida (mediante el extracto de Irlanda); los territorios franceses de ultramar no.
 
-El sitio publicado solo acepta avisos de la red dentro de la zona del mapa (un rectángulo de 27° a 81° N y de 32° O a 35° E); un servidor propio los acepta en cualquier lugar.
+El sitio publicado acepta avisos de todo el mundo.
 
 Consta de dos partes que también funcionan por separado:
 
@@ -39,7 +37,7 @@ aplicaciones de aparcamiento sirven sobre todo para **pagar**. Algunas ciudades
 muestran las plazas libres de los aparcamientos que gestionan (por ejemplo, con
 barrera); en la calle la información suele faltar.
 
-LIBER es ante todo un **mapa libre del aparcamiento en Rumanía, el EEE y Suiza**, con gratuito y
+LIBER es ante todo un **mapa libre del aparcamiento en todo el mundo**, con gratuito y
 de pago donde se sabe. Los avisos de sitios libres entre conductores son un
 **experimento**: solo funcionan donde avisan suficientes personas, y un aviso
 anónimo aislado aparece «sin confirmar».

@@ -4,16 +4,14 @@
 
 **Version: 1.0.0 · Letzte Aktualisierung: 29. Dezember 2026**
 
-LIBER ist eine gemeinschaftliche Parkkarte mit einer experimentellen Möglichkeit, anderen Fahrern zu melden, wo *wahrscheinlich* ein Platz frei ist. Sie deckt **Rumänien, die übrigen Länder des Europäischen Wirtschaftsraums und die Schweiz** ab.
+LIBER ist eine gemeinschaftliche Parkkarte mit einer experimentellen Möglichkeit, anderen Fahrern zu melden, wo *wahrscheinlich* ein Platz frei ist. Sie deckt **die ganze Welt** ab.
 
-- Die Parkplatzstandorte stammen aus **OpenStreetMap**. Außerhalb Rumäniens sind es etwa **2,56 Millionen**, wöchentlich aktualisiert (Stand 29. Dezember 2026).
-- Im EWR und in der Schweiz kann man auch Städte suchen (GeoNames, CC BY 4.0), die von über 120 Gemeinden veröffentlichten Parkzonen sehen und an einigen Orten freie Plätze in Echtzeit mit Messzeit.
-- Bei den meisten (**etwa 72 %** außerhalb Rumäniens) ist der **Tarif unbekannt**. Die Daten sind unvollständig und inoffiziell: Schilder beachten.
+- Die Standorte stammen aus **OpenStreetMap**: etwa **5,39 Millionen** außerhalb Rumäniens, monatlich aktualisiert (Stand 29. Dezember 2026). Städtesuche weltweit (GeoNames, CC BY 4.0).
+- Parkzonen und freie Plätze mit Messzeit gibt es nur an einigen Orten in Europa. Bei etwa **81 %** der Parkplätze außerhalb Rumäniens ist der **Tarif unbekannt**: Schilder beachten.
 - **Freie Plätze in Echtzeit hängen ganz von den Meldungen der Nutzer ab.** Wo niemand meldet, gibt es nichts Aktuelles zu sehen.
 - **Nur für Rumänien:** Daten nach Kreisen, gebührenpflichtige Straßenabschnitte, Regeln der Bukarester Sektoren und örtliche Zahlungsinformationen.
-- Nordirland ist enthalten (über den Irland-Auszug); die französischen Überseegebiete nicht.
 
-Die veröffentlichte Seite nimmt Netzmeldungen nur innerhalb der Kartenzone an (ein Rechteck von 27° bis 81° N und 32° W bis 35° O); ein eigener Server nimmt sie überall an.
+Die veröffentlichte Seite nimmt Meldungen aus aller Welt an.
 
 Sie besteht aus zwei Teilen, die auch unabhängig voneinander funktionieren:
 
@@ -38,7 +36,7 @@ Park-Apps dienen vor allem zum **Bezahlen**. Manche Städte zeigen freie Plätze
 auf selbst verwalteten Parkplätzen (etwa mit Schranke); für die Straße fehlt die
 Information meist.
 
-LIBER ist zuerst eine **freie Parkkarte für Rumänien, den EWR und die Schweiz**, mit kostenlos und
+LIBER ist zuerst eine **freie Parkkarte für die ganze Welt**, mit kostenlos und
 gebührenpflichtig, soweit bekannt. Meldungen freier Plätze zwischen Fahrern sind
 ein **Experiment**: Sie funktionieren nur, wo genug Fahrer melden, und eine
 einzelne anonyme Meldung gilt als „unbestätigt“.

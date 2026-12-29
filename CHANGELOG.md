@@ -4,6 +4,12 @@ Toate modificările notabile ale proiectului sunt consemnate aici.
 Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/),
 iar versiunile respectă [Semantic Versioning](https://semver.org/lang/ro/).
 
+## 2026-12-29 — Toată lumea
+
+- 5,39 milioane de parcări OpenStreetMap în afara României; actualizare lunară.
+- Căutare de orașe și rapoarte de oriunde din lume.
+- Animația urcă deasupra textului pe pagina de prezentare.
+
 ## 2026-12-29 — Europa: căutare, zone cu plată, locuri libere
 
 - Căutare de orașe din SEE și Elveția (GeoNames, CC BY 4.0).
